@@ -48,3 +48,12 @@ test('admin usage shows request counts but does not claim neuron consumption',as
  assert.equal(data.aiNeuronsUsed,null);
  assert.equal(data.aiNeuronUsageVerified,false);
 });
+
+test('WRHA requires source excerpts and never accepts other project data',async()=>{
+ const wrha='https://glenroygriffiths876-collab.github.io';
+ assert.equal((await call('wrha-resource-hub',wrha,{message:'diabetes'})).status,400);
+ assert.equal((await call('wrha-resource-hub',origin,{message:'diabetes',sources:[{title:'MOHW manual',page:2,text:'example evidence'}]})).status,403);
+ let prompt='';const env={ENABLE_INFERENCE:'true',QUOTA:{idFromName:()=> 'global',get:()=>({fetch:async()=>new Response(null,{status:204})})},AI:{run:async(_m,p)=>{prompt=JSON.stringify(p.messages);return {response:'Insufficient source evidence'}}}};
+ const response=await call('wrha-resource-hub',wrha,{message:'What is treatment?',sources:[{title:'MOHW manual',page:2,text:'example evidence'}]},env);
+ assert.equal(response.status,200);const data=await response.json();assert.equal(data.tenant,'wrha-resource-hub');assert.equal(data.application,'wrha-resource-hub');assert.match(prompt,/MOHW manual/);assert.doesNotMatch(prompt,/PATH NIS social pension/);
+});
