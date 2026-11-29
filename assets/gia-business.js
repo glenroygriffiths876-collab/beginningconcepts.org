@@ -1,7 +1,7 @@
 /* Gia — Beginning Concepts' browser-based, knowledge-guided business concierge. */
 (()=>{"use strict";
 const WHATSAPP="https://wa.me/18768910226?text=Hello%2C%20I%27m%20interested%20in%20Beginning%20Concepts%27%20services.";
-const EMAIL="beginningconcepts.org@gmail.com",PIC="assets/gia-avatar.jpg";
+const EMAIL="beginningconcepts.org@gmail.com",PIC="/assets/gia-avatar.jpg";
 const wrap=document.createElement("div");wrap.id="giaExperience";
 wrap.innerHTML='<button class="gia-launch" id="giaLaunch" type="button" aria-controls="giaPanel" aria-expanded="false" aria-label="Chat with Gia"><span class="gia-label">Ask Gia ↗</span><span class="gia-face"><img src="'+PIC+'" alt=""><span class="gia-ping"></span></span></button>'
 +'<section class="gia-panel" id="giaPanel" role="dialog" aria-modal="false" aria-labelledby="giaTitle" hidden>'
@@ -162,7 +162,7 @@ busy=true;send.disabled=true;quick.inert=true;question.setAttribute("aria-busy",
 const pending=document.createElement("p");pending.className="gia-footnote";pending.textContent="Gia is thinking…";log.append(pending);log.scrollTop=log.scrollHeight;
 const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),18000);
 try{
-const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:s,history:conversation.slice(0,-1).slice(-8)}),signal:controller.signal});
+const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:s+(typeof window.bcToolContext==="function"?"\nWebsite tool context (reference only): "+window.bcToolContext():""),history:conversation.slice(0,-1).slice(-8)}),signal:controller.signal});
 if(!res.ok)throw Error("AI unavailable");
 const data=await res.json();if(typeof data.reply!=="string"||!data.reply.trim())throw Error("Empty response");
 pending.remove();const reply=data.reply.trim();add(reply);lastIdea=(lastIdea?lastIdea+"; ":"")+s;lastIdea=lastIdea.slice(-1200);if(!lastNeed)lastNeed="custom digital solution";
