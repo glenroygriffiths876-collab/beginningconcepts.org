@@ -28,3 +28,27 @@ jobs:
           JS
       - name: Conversion engine health
         run: curl --fail --show-error --silent --retry 2 --max-time 60 https://bc-converter-production.up.railway.app/
+      - name: Test audio segmentation
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          ffmpeg -v error -f lavfi -i sine=frequency=440:sample_rate=8000 -t 1802 -c:a libmp3lame -b:a 16k fixture.mp3
+          curl --fail --show-error --silent --max-time 180 -F file=@fixture.mp3 -F target=meetingzip https://bc-converter-production.up.railway.app/convert -o result.zip
+          python3 <<'PY'
+          import zipfile,json,subprocess,tempfile,pathlib
+          with zipfile.ZipFile('result.zip') as z:
+              m=json.loads(z.read('manifest.json'))
+              assert m['parts']==2,m
+              names=sorted(n for n in z.namelist() if n.endswith('.mp3'))
+              assert len(names)==2,names
+              durations=[]
+              with tempfile.TemporaryDirectory() as d:
+                  for i,n in enumerate(names):
+                      p=pathlib.Path(d)/f'{i}.mp3'
+                      p.write_bytes(z.read(n))
+                      duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(p)]))
+                      assert 0<duration<=1800,duration
+                      durations.append(duration)
+              assert abs(sum(durations)-1802)<1,durations
+              print('Verified segment durations:',durations)
+          PY
