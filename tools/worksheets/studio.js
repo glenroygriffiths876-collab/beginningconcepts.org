@@ -1,0 +1,23 @@
+'use strict';
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+let questions=[],key='';
+function number(id,min,max){const n=Number($(id).value);if(!Number.isInteger(n)||n<min||n>max)throw Error('Enter a whole number between '+min+' and '+max+' for '+id);return n}
+function node(tag,attrs={},text){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n}
+function render(force=false){try{
+const mode=$('mode').value, math=mode==='math';$('writing').hidden=math;$('math').hidden=!math;
+const [w,h]=$('paper').value==='A4'?[595.28,841.89]:[612,792],margin=42;
+const fragment=document.createDocumentFragment();let page,y,index=0;
+function text(x,y,s,size=14,fill='#172b38'){page.append(node('text',{x,y,'font-size':size,'font-family':'Arial, sans-serif',fill},s))}
+function line(x1,y1,x2,y2,dash=false){page.append(node('line',{x1,y1,x2,y2,stroke:'#537184','stroke-width':0.8,...(dash?{'stroke-dasharray':'4 4'}:{})}))}
+function newPage(title){page=node('svg',{viewBox:'0 0 '+w+' '+h,xmlns:ns,role:'img','aria-label':title+' page '+(++index)});page.append(node('rect',{width:w,height:h,fill:'white'}));text(margin,45,title.slice(0,55),20);text(margin,72,'Name: ____________________   Date: __________',12);text(margin,h-20,'Page '+index,10);fragment.append(page);y=100}
+const title=$('title').value.trim()||'Practice worksheet';newPage(title);
+if(math){const max=number('maximum',2,100),count=number('count',1,120),op=$('operation').value,k=[max,count,op].join('|');if(force||k!==key){key=k;questions=Array.from({length:count},()=>{let a=1+Math.floor(Math.random()*max),b=1+Math.floor(Math.random()*max),answer;if(op==='−'){if(a<b)[a,b]=[b,a];answer=a-b}else if(op==='×')answer=a*b;else if(op==='÷'){answer=a;a*=b}else answer=a+b;return {a,b,op,answer}})}questions.forEach((q,i)=>{if(y+32>h-45)newPage(title);text(margin,y,(i+1)+'.   '+q.a+' '+q.op+' '+q.b+' = __________',18);y+=34});if($('answers').checked){newPage('Answer sheet');questions.forEach((q,i)=>{if(y+24>h-45)newPage('Answer sheet');text(margin,y,(i+1)+'. '+q.a+' '+q.op+' '+q.b+' = '+q.answer,14);y+=24})}}
+else{const size=number('size',18,60),repeat=number('repeat',1,100),dark=number('darkness',8,75)/100,guides=Number($('guides').value),pattern=$('pattern').value;
+let entries=mode==='alphabet'?Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ',c=>c+' '+c.toLowerCase()):mode==='numbers'?Array.from({length:20},(_,i)=>String(i+1)):$('words').value.trim().split(/\n+/).filter(Boolean);
+if(!entries.length)entries=['Practice writing'];if(mode==='name')entries=entries.map(s=>'My name is '+s);
+const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');ctx.font=size+'px Arial';const width=w-2*margin;
+function wrap(s){let result=[],part='';for(const ch of s){if(ctx.measureText(part+ch).width>width-4&&part){result.push(part.trim());part=''}part+=ch}if(part)result.push(part.trim());return result}
+let row=0;for(const entry of entries)for(let i=0;i<repeat;i++){for(const s of wrap(entry)){const baseline=y+size*.85,step=size*1.65;if(y+step>h-42)newPage(title);const b=y+size*.85;if(guides>=3)line(margin,b-size*.73,w-margin,b-size*.73);if(guides>=2)line(margin,b-size*.52,w-margin,b-size*.52,true);line(margin,b,w-margin,b);if(guides===4)line(margin,b+size*.25,w-margin,b+size*.25);if(pattern!=='blank'&&(pattern!=='alternate'||row%2===0)){const opacity=pattern==='fade'?Math.max(.08,dark*(1-i/repeat)):dark;page.append(node('text',{x:margin+2,y:b,'font-family':'Arial, sans-serif','font-size':size,fill:'#000','fill-opacity':opacity},s))}y+=step;row++;if(row>2000)throw Error('Reduce repetitions or text length')}}}
+$('pages').replaceChildren(fragment);let style=$('paperstyle');if(!style){style=document.createElement('style');style.id='paperstyle';document.head.append(style)}style.textContent='@page {size:'+($('paper').value==='A4'?'A4':'letter')+' portrait;margin:0}';$('status').textContent=index+' page'+(index===1?'':'s')+' ready.';
+return true}catch(e){$('status').textContent=e.message;return false}}
+$('editor').addEventListener('submit',e=>{e.preventDefault();render()});$('mode').addEventListener('change',()=>{const m=$('mode').value;$('title').value=({trace:'Handwriting practice',name:'My name',alphabet:'Alphabet practice',numbers:'Number practice',math:'Mathematics practice'})[m];if(m==='alphabet'||m==='numbers')$('repeat').value=1;render()});$('regenerate').onclick=()=>render(true);$('print').onclick=()=>{if(render())window.print()};$('editor').addEventListener('change',()=>render());render();
