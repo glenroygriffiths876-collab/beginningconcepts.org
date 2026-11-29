@@ -1,15 +1,28 @@
-import os,tempfile,subprocess,shutil,threading
+import os,tempfile,subprocess,shutil,threading,time
 from pathlib import Path
 from flask import Flask,request,send_file,jsonify
 app=Flask(__name__)
 app.config['MAX_CONTENT_LENGTH']=1024*1024*1024
 lock=threading.Lock()
+last_requests={}
+@app.before_request
+def protect():
+    if request.method=='POST':
+        if request.headers.get('Origin') not in {'https://beginningconcepts.org','https://www.beginningconcepts.org','https://beginning-concepts-tools-preview.onrender.com'}: return {'error':'Origin not permitted'},403
+        now=time.monotonic()
+        for k,v in list(last_requests.items()):
+            if now-v>60: last_requests.pop(k,None)
+        key=request.headers.get('X-Forwarded-For',request.remote_addr).split(',')[0].strip()
+        if key in last_requests or len(last_requests)>=20: return {'error':'Please wait before another conversion'},429
+        last_requests[key]=now
 @app.get('/')
 def health(): return {'status':'ok','engines':['ffmpeg','libreoffice']}
 @app.after_request
 def cors(r):
-    if request.headers.get('Origin')=='https://beginning-concepts-tools-preview.onrender.com':
+    if request.headers.get('Origin') in {'https://beginningconcepts.org','https://www.beginningconcepts.org','https://beginning-concepts-tools-preview.onrender.com'}:
         r.headers['Access-Control-Allow-Origin']=request.headers['Origin']
+    r.headers['Cache-Control']='no-store'
+    r.headers['Vary']='Origin'
     return r
 @app.post('/convert')
 def convert():
