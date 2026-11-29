@@ -52,8 +52,29 @@ def convert():
                     part.unlink()
                 z.writestr('manifest.json',json.dumps({'parts':count,'duration_seconds':duration,'segment_seconds':1799}))
             cmd=None
-        elif target in {'wav','mp3','flac','ogg','m4a','opus'}:
-            cmd=['ffmpeg','-nostdin','-v','error','-i',str(src),'-map','0:a:0','-vn',str(out)]
+        elif target in {'wav','mp3','flac','ogg','m4a','opus','aac','wma','aiff','ac3','mp4','mov','avi','mkv','webm','wmv','flv','mpeg','mpg','m4v','3gp','ts','gif'}:
+            if src.stat().st_size > 100*1024*1024: raise ValueError('Media limit is 100 MB')
+            if ext not in {'.wav','.mp3','.flac','.ogg','.m4a','.opus','.aac','.wma','.aiff','.ac3','.amr','.mp4','.mov','.avi','.mkv','.webm','.wmv','.flv','.mpeg','.mpg','.m4v','.3gp','.ts','.gif'}: raise ValueError('Unsupported media input')
+            base=['ffmpeg','-nostdin','-v','error','-protocol_whitelist','file,pipe','-threads','1']
+            probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-protocol_whitelist','file,pipe','-show_streams','-show_format','-of','json',str(src)],timeout=20))
+            duration=float(probe['format'].get('duration',0))
+            if not math.isfinite(duration) or not 0<duration<=1800: raise ValueError('Media must be at most 30 minutes')
+            video=any(s.get('codec_type')=='video' and not s.get('disposition',{}).get('attached_pic') for s in probe['streams'])
+            audio=any(s.get('codec_type')=='audio' for s in probe['streams'])
+            if target in {'wav','mp3','flac','ogg','m4a','opus','aac','wma','aiff','ac3'}:
+                if not audio: raise ValueError('No audio stream')
+                cmd=base+['-i',str(src),'-map','0:a:0','-vn',str(out)]
+            else:
+                if not video:
+                    if not audio or target=='gif': raise ValueError('No video stream')
+                    cmd=base+['-f','lavfi','-i','color=c=0x102d43:s=640x360:r=24','-i',str(src),'-map','0:v:0','-map','1:a:0','-shortest']
+                else:
+                    cmd=base+['-i',str(src),'-map','0:v:0','-map','0:a:0?']
+                cmd+=['-filter_threads','1','-vf','scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2','-threads','1']
+                if target=='gif': cmd+=['-an','-t','30','-r','10']
+                if target in {'mp4','mov','m4v'}: cmd+=['-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart']
+                if target=='webm': cmd+=['-c:v','libvpx-vp9','-deadline','realtime','-cpu-used','6','-c:a','libopus']
+                cmd+=['-fs','150M',str(out)]
         elif target in {'pdf','docx','xlsx','pptx','odt','ods','odp'} and ext in {'.doc','.docx','.odt','.rtf','.txt','.html','.xls','.xlsx','.ods','.csv','.ppt','.pptx','.odp'}:
             cmd=['libreoffice','-env:UserInstallation=file://'+folder+'/profile','--headless','--convert-to',target,'--outdir',folder,str(src)]
             out=Path(folder)/('input.'+target)
