@@ -1,0 +1,51 @@
+name: BOJ exchange rates
+on:
+  schedule:
+    - cron: '40 23 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import urllib.request, json, re, datetime
+          from bs4 import BeautifulSoup
+          from pathlib import Path
+          url='https://egate.boj.org.jm/eGate/Default.aspx'
+          html=urllib.request.urlopen(url,timeout=45).read()
+          soup=BeautifulSoup(html,'html.parser')
+          for table in soup.find_all('table'):
+              rows=[[c.get_text(' ',strip=True) for c in row.find_all(['td','th'],recursive=False)] for row in table.find_all('tr')]
+              rates={}
+              date=None
+              for row in rows:
+                  line=' '.join(row)
+                  m=re.search(r'\b\d{1,2} [A-Za-z]{3} \d{4}\b',line)
+                  if m and 'Buy' in line and 'Sell' in line:
+                      date=datetime.datetime.strptime(m.group(),'%d %b %Y').date()
+                  for code in ('USD','CAD','GBP','EURO','EUR'):
+                      if code in row:
+                          nums=[float(x.replace('$','').replace(',','')) for x in row if re.fullmatch(r'\$?[0-9,]+\.\d+',x)]
+                          if len(nums)==2 and all(0<x<1000 for x in nums):
+                              rates['EUR' if code=='EURO' else code]=nums
+              if date and set(rates)=={'USD','CAD','GBP','EUR'}:
+                  break
+          else:
+              raise SystemExit('BOJ table not recognised; preserving previous snapshot')
+          p=Path('tools/boj-rates.json')
+          old=json.loads(p.read_text())
+          if date.isoformat()<old['date'] or date>datetime.date.today():
+              raise SystemExit('Invalid or regressed publication date')
+          p.write_text(json.dumps(dict(date=date.isoformat(),source=url,rates=rates),indent=2)+'\n')
+          PY
+      - run: |
+          git config user.name "BC rate updater"
+          git config user.email "actions@users.noreply.github.com"
+          git add tools/boj-rates.json
+          git diff --cached --quiet || (git commit -m "Refresh BOJ exchange rates" && git push)
