@@ -5,6 +5,11 @@ on:
       - 'tools/**'
       - '.github/workflows/toolbox-qa.yml'
   workflow_dispatch:
+    inputs:
+      stress:
+        description: Run six-hour audio stress test
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -92,4 +97,32 @@ jobs:
           with zipfile.ZipFile('reviewed.docx') as z:
               assert 'Approved correction' in z.read('word/document.xml').decode()
               assert 'PAGE' in z.read('word/footer1.xml').decode()
+          PY
+  stress:
+    if: github.event_name == 'workflow_dispatch' && inputs.stress
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Six-hour synthetic recording
+        run: |
+          ffmpeg -v error -f lavfi -i sine=frequency=440:sample_rate=8000 -t 21599 -c:a libmp3lame -b:a 16k long.mp3
+          curl --fail --show-error --silent --max-time 900 -F file=@long.mp3 -F target=meetingzip https://bc-converter-production.up.railway.app/convert -o long.zip
+          python3 <<'PY'
+          import zipfile,json,subprocess,tempfile,pathlib
+          with zipfile.ZipFile('long.zip') as z:
+              m=json.loads(z.read('manifest.json'))
+              names=sorted(n for n in z.namelist() if n.endswith('.mp3'))
+              assert len(names)==m['parts']==13,m
+              total=0
+              with tempfile.TemporaryDirectory() as d:
+                  for i,n in enumerate(names):
+                      p=pathlib.Path(d)/f'{i}.mp3'
+                      p.write_bytes(z.read(n))
+                      duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(p)]))
+                      assert 0<duration<=1800,duration
+                      total+=duration
+                      p.unlink()
+              assert abs(total-21599)<2,total
+              print('Verified total duration:',total)
           PY
