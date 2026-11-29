@@ -52,3 +52,44 @@ jobs:
               assert abs(sum(durations)-1802)<1,durations
               print('Verified segment durations:',durations)
           PY
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Test mobile transcript workflow
+        run: |
+          python3 -m http.server 8765 >/tmp/toolbox-http.log 2>&1 &
+          node <<'JS'
+          const {chromium,devices}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              const page=await browser.newPage({...devices['Pixel 7']});
+              await page.goto('http://127.0.0.1:8765/tools/');
+              await page.evaluate(()=>openTool('minutes'));
+              await page.locator('#partcount').fill('2');
+              await page.locator('#transcripts').setInputFiles([
+                {name:'Meeting_Part_02.txt',mimeType:'text/plain',buffer:Buffer.from('Second discussion')},
+                {name:'Meeting_Part_01.txt',mimeType:'text/plain',buffer:Buffer.from('First discussion')}
+              ]);
+              await page.locator('#assemble').click();
+              await page.locator('#reviewtranscript').waitFor({state:'visible'});
+              const t=await page.locator('#reviewtranscript').inputValue();
+              if(t.indexOf('First discussion')<0 || t.indexOf('First discussion')>=t.indexOf('Second discussion'))throw Error('Incorrect transcript order');
+              await page.locator('#reviewtranscript').fill(t+'\nApproved correction');
+              await page.locator('#exportreview').click();
+              await page.locator('a[download="complete-transcript.docx"]').waitFor();
+              const bytes=await page.locator('a[download="complete-transcript.docx"]').evaluate(async a=>Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())));
+              require('fs').writeFileSync('reviewed.docx',Buffer.from(bytes));
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          python3 <<'PY'
+          import zipfile
+          with zipfile.ZipFile('reviewed.docx') as z:
+              assert 'Approved correction' in z.read('word/document.xml').decode()
+              assert 'PAGE' in z.read('word/footer1.xml').decode()
+          PY
