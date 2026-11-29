@@ -61,6 +61,11 @@ def convert():
             if not math.isfinite(duration) or not 0<duration<=1800: raise ValueError('Media must be at most 30 minutes')
             video=any(s.get('codec_type')=='video' and not s.get('disposition',{}).get('attached_pic') for s in probe['streams'])
             audio=any(s.get('codec_type')=='audio' for s in probe['streams'])
+            start=float(request.form.get('start') or 0)
+            end=float(request.form.get('end') or duration)
+            if not all(math.isfinite(x) for x in (start,end)) or not 0<=start<end<=duration+0.1: raise ValueError('Invalid trim range')
+            quality=request.form.get('quality','standard')
+            if quality not in {'standard','compact'}: raise ValueError('Invalid quality')
             if target in {'wav','mp3','flac','ogg','m4a','opus','aac','wma','aiff','ac3'}:
                 if not audio: raise ValueError('No audio stream')
                 cmd=base+['-i',str(src),'-map','0:a:0','-vn',str(out)]
@@ -80,7 +85,15 @@ def convert():
             out=Path(folder)/('input.'+target)
             if out==src: raise ValueError('Choose a different format')
         else: raise ValueError('Unsupported conversion pair')
-        if cmd: subprocess.run(cmd,check=True,timeout=600,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        if cmd:
+            if cmd[0]=='ffmpeg' and target!='meetingzip':
+                extra=['-ss',str(start),'-t',str(end-start)]
+                if quality=='compact':
+                    if target in {'mp4','mov','m4v'}: extra+=['-crf','30','-b:a','96k']
+                    elif target=='webm': extra+=['-crf','36','-b:v','0','-b:a','64k']
+                    elif target in {'mp3','aac','m4a','wma','ogg','opus'}: extra+=['-b:a','64k']
+                cmd[-1:-1]=extra
+            subprocess.run(cmd,check=True,timeout=600,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         if not out.is_file() or not out.stat().st_size: raise ValueError('No conversion output')
         stream=open(out,'rb')
         response=send_file(stream,as_attachment=True,download_name='meeting.zip' if target=='meetingzip' else 'converted.'+target)
