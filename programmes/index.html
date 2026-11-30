@@ -48,8 +48,10 @@ html.document-only{background:#e9edf0;scroll-behavior:auto}html.document-only bo
 </style><style>
 /* Immersive reader: native fullscreen where supported, full-viewport fallback everywhere. */
 html.bc-immersive-active,html.bc-immersive-active body{overflow:hidden!important;overscroll-behavior:none}
-#reader.bc-immersive{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#f8f7f4!important;display:block!important;overflow:hidden!important;z-index:2147483000!important}
-#reader.bc-immersive::backdrop{background:#f8f7f4}
+#reader.bc-immersive{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#000!important;display:block!important;overflow:hidden!important;z-index:2147483000!important}
+#reader.bc-immersive::backdrop{background:#000}
+html.bc-immersive-active,html.bc-immersive-active body{background:#000!important}
+#reader.bc-immersive #stage{background:#000!important}
 #reader.bc-immersive #stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;gap:4px;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:transparent!important;touch-action:pan-y pinch-zoom;outline:0}
 #reader.bc-immersive #stage>.sheet{width:var(--bc-page-width,auto)!important;height:var(--bc-page-height,auto)!important;max-width:none!important;max-height:none!important;flex:0 0 auto!important;aspect-ratio:auto!important;box-shadow:none!important;margin:0!important}
 #reader.bc-immersive #stage>.sheet.pdf{display:block!important}
