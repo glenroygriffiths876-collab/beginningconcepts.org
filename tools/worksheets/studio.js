@@ -4,7 +4,7 @@ let questions=[],key='';
 function number(id,min,max){const n=Number($(id).value);if(!Number.isInteger(n)||n<min||n>max)throw Error('Enter a whole number between '+min+' and '+max+' for '+id);return n}
 function node(tag,attrs={},text){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n}
 function render(force=false){try{
-const mode=$('mode').value, math=mode==='math';$('writing').hidden=math;$('math').hidden=!math;
+const mode=$('mode').value, math=mode==='math';for(const id of ['picture','activities','literacy'])$(id).hidden=true;$('writing').hidden=math;$('math').hidden=!math;
 const [w,h]=$('paper').value==='A4'?[595.28,841.89]:[612,792],margin=42;
 const fragment=document.createDocumentFragment();let page,y,index=0;
 function text(x,y,s,size=14,fill='#172b38'){page.append(node('text',{x,y,'font-size':size,'font-family':'Arial, sans-serif',fill},s))}
@@ -19,5 +19,5 @@ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');ctx.fo
 function wrap(s){let result=[],part='';for(const ch of s){if(ctx.measureText(part+ch).width>width-4&&part){result.push(part.trim());part=''}part+=ch}if(part)result.push(part.trim());return result}
 let row=0;for(const entry of entries)for(let i=0;i<repeat;i++){for(const s of wrap(entry)){const step=size*1.65;if(y+step>h-42)newPage(title);const b=y+size*.85;if(guides>=3)line(margin,b-size*.73,w-margin,b-size*.73);if(guides>=2)line(margin,b-size*.52,w-margin,b-size*.52,true);line(margin,b,w-margin,b);if(guides===4)line(margin,b+size*.25,w-margin,b+size*.25);if(pattern!=='blank'&&(pattern!=='alternate'||row%2===0)){const opacity=pattern==='fade'?Math.max(.08,dark*(1-i/repeat)):dark;page.append(node('text',{x:margin+2,y:b,'font-family':'Arial, sans-serif','font-size':size,fill:'#000','fill-opacity':opacity},s))}y+=step;row++;if(row>2000)throw Error('Reduce repetitions or text length')}}}
 $('pages').replaceChildren(fragment);let style=$('paperstyle');if(!style){style=document.createElement('style');style.id='paperstyle';document.head.append(style)}style.textContent='@page {size:'+($('paper').value==='A4'?'A4':'letter')+' portrait;margin:0}';$('status').textContent=index+' page'+(index===1?'':'s')+' ready.';
-return true}catch(e){$('status').textContent=e.message;return false}}
+return true}catch(e){$('pages').replaceChildren();$('status').textContent=e.message;return false}}
 $('editor').addEventListener('submit',e=>{e.preventDefault();render()});$('mode').addEventListener('change',()=>{const m=$('mode').value;$('title').value=({trace:'Handwriting practice',name:'My name',alphabet:'Alphabet practice',numbers:'Number practice',math:'Mathematics practice'})[m]||'Practice worksheet';if(m==='alphabet'||m==='numbers')$('repeat').value=1;render()});$('regenerate').onclick=()=>render(true);$('print').onclick=()=>{if(render())window.print()};$('editor').addEventListener('change',()=>render());render();
