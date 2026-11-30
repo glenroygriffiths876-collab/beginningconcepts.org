@@ -167,7 +167,7 @@ def admin():
         error='Incorrect password.'
     if not session.get('owner'):
         return admin_page("""<section><h2>Owner sign-in</h2><p class="muted">Authorised owner access only.</p>{% if error %}<p class="message">{{error}}</p>{% endif %}<form method="post" action="/admin/"><input type="hidden" name="csrf" value="{{csrf}}"><label>Password<input name="password" type="password" required autocomplete="current-password" maxlength="200"></label><button class="primary">Sign in</button></form></section>""",csrf=admin_csrf(),error=error)
-    return admin_dashboard()
+    return admin_dashboard(session.pop('programme_notice',''))
 def programme_dir():
     root=Path('/data/bc-programmes')
     if not os.path.ismount('/data'): raise OSError('Persistent storage is not mounted')
@@ -191,7 +191,7 @@ def admin_dashboard(message='',url=''):
                 if m: records.append(m)
         records.sort(key=lambda m:m.get('created',''),reverse=True)
     except OSError: ready=False
-    return admin_page("""<section><h2>Digital Programmes</h2><p>Upload an approved PDF and share its digital reader with attendees.</p>{% if message %}<p class="message">{{message}}</p>{% endif %}{% if url %}<p><a class="btn primary" href="{{url}}" target="_blank" rel="noopener">Open programme &amp; download QR</a></p>{% endif %}{% if ready %}<form method="post" action="/admin/publish" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}"><label>Event name<input name="title" maxlength="120" required placeholder="Annual Awards Ceremony"></label><label>Programme PDF (up to 15 MB)<input type="file" name="pdf" accept="application/pdf,.pdf" required></label><label class="check"><input type="checkbox" name="approved" required> I approve this PDF for public viewing.</label><button class="primary">Publish programme</button></form>{% else %}<p class="message">Persistent programme storage is unavailable. Publishing is disabled to prevent lost files.</p>{% endif %}</section><section><h2>Published programmes</h2>{% for m in records %}<p><strong>{{m.title}}</strong><br><a href="{{site}}/programmes/?event={{m.id}}" target="_blank" rel="noopener">Open reader &amp; download QR</a></p>{% else %}<p class="muted">No programmes uploaded through this dashboard yet.</p>{% endfor %}<hr><h2>Open an existing programme</h2><form method="get" action="/admin/open"><label>Programme link name<input name="slug" placeholder="annual-awards-2026" required maxlength="90"></label><button>Open reader &amp; QR</button></form></section><section><form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button>Sign out</button></form></section>""",csrf=admin_csrf(),message=message,url=url,site=SITE,records=records,ready=ready)
+    return admin_page("""<section><h2>Digital Programmes</h2><p>Upload an approved PDF and share its digital reader with attendees.</p>{% if message %}<p class="message">{{message}}</p>{% endif %}{% if url %}<p><a class="btn primary" href="{{url}}" target="_blank" rel="noopener">Open programme &amp; download QR</a></p>{% endif %}{% if ready %}<form method="post" action="/admin/publish" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}"><label>Event name<input name="title" maxlength="120" required placeholder="Annual Awards Ceremony"></label><label>Programme PDF (up to 15 MB)<input type="file" name="pdf" accept="application/pdf,.pdf" required></label><label class="check"><input type="checkbox" name="approved" required> I approve this PDF for public viewing.</label><button class="primary">Publish programme</button></form>{% else %}<p class="message">Persistent programme storage is unavailable. Publishing is disabled to prevent lost files.</p>{% endif %}</section><section><h2>Published programmes</h2>{% for m in records %}<div class="programme-record" style="padding:14px 0;border-bottom:1px solid #ded4c2"><strong>{{m.title}}</strong><div class="row" style="margin-top:8px"><a class="btn" href="{{site}}/programmes/?event={{m.id}}" target="_blank" rel="noopener">Open reader &amp; QR</a><a class="btn" style="background:#fff;color:#922b32;border-color:#d9a6a9" href="/admin/programmes/{{m.id}}/delete" aria-label="Delete {{m.title}}">Delete</a></div></div>{% else %}<p class="muted">No programmes uploaded through this dashboard yet.</p>{% endfor %}<hr><h2>Open an existing programme</h2><form method="get" action="/admin/open"><label>Programme link name<input name="slug" placeholder="annual-awards-2026" required maxlength="90"></label><button>Open reader &amp; QR</button></form></section><section><form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button>Sign out</button></form></section>""",csrf=admin_csrf(),message=message,url=url,site=SITE,records=records,ready=ready)
 @app.get('/admin/open')
 def admin_open():
     if not session.get('owner'): return redirect('/admin/',303)
@@ -232,6 +232,32 @@ def admin_publish():
         return admin_dashboard('Publication failed. Check persistent storage and try again.')
     finally:
         if temp: shutil.rmtree(temp,ignore_errors=True)
+@app.route('/admin/programmes/<slug>/delete',methods=['GET','POST'])
+def admin_delete_programme(slug):
+    if not session.get('owner'): return redirect('/admin/',303)
+    m=programme_meta(slug)
+    if not m: return admin_dashboard('This programme is no longer available.'),404
+    if request.method=='GET':
+        return admin_page("""<section><h2>Delete programme?</h2><p><strong>{{title}}</strong></p><p>This permanently removes the uploaded PDF and stops its event link and QR code from working. Copies already downloaded by attendees cannot be recalled.</p><form method="post" action="/admin/programmes/{{slug}}/delete"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="confirm" value="delete"><div class="row"><a class="btn" href="/admin/">Cancel</a><button type="submit" style="background:#922b32;border-color:#922b32">Delete permanently</button></div></form></section>""",title=m['title'],slug=slug,csrf=admin_csrf())
+    if not admin_post_ok() or request.form.get('confirm')!='delete':
+        return admin_dashboard('Deletion not authorised. Reopen the confirmation and try again.'),403
+    try:
+        with admin_lock:
+            root=programme_dir()
+            if not programme_meta(slug): return admin_dashboard('This programme was already removed.'),404
+            source=root/slug
+            tomb=root/('.deleted-'+secrets.token_hex(16))
+            source.rename(tomb)
+            try:
+                shutil.rmtree(tomb)
+            except OSError:
+                session['programme_notice']='Programme removed from public access. Some storage cleanup remains outstanding.'
+                return redirect('/admin/',303)
+        session['programme_notice']='Programme deleted. Its event link and QR code are no longer active.'
+        return redirect('/admin/',303)
+    except OSError:
+        return admin_dashboard('Unable to delete this programme. Please try again.'),503
+
 @app.get('/public-programmes/<slug>/event.json')
 def public_programme_manifest(slug):
     m=programme_meta(slug)
@@ -240,7 +266,10 @@ def public_programme_manifest(slug):
 @app.get('/public-programmes/<slug>/programme.pdf')
 def public_programme_pdf(slug):
     if not programme_meta(slug): return {'error':'Programme unavailable'},404
-    response=send_file(programme_dir()/slug/'programme.pdf',mimetype='application/pdf',as_attachment=False,conditional=True)
+    try:
+        response=send_file(programme_dir()/slug/'programme.pdf',mimetype='application/pdf',as_attachment=False,conditional=True)
+    except OSError:
+        return {'error':'Programme unavailable'},404
     response.headers['X-Content-Type-Options']='nosniff'
     response.headers['Content-Security-Policy']="sandbox"
     return response
