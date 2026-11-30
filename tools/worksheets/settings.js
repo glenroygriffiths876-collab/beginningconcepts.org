@@ -1,5 +1,5 @@
 'use strict';
-const settingKeys=['mode','title','words','repeat','size','darkness','guides','pattern','operation','maximum','count','answers','paper','caption','picturestyle','activityrows','activitydark','largeprint','contrast','zoom'];
+const settingKeys=['mode','title','words','repeat','size','darkness','guides','pattern','operation','maximum','count','answers','paper','caption','picturestyle','activityrows','activitydark','picturedark','guideShade','largeprint','contrast','zoom'];
 function preferences(){document.body.classList.toggle('largeprint',$('largeprint').checked);document.body.classList.toggle('contrast',$('contrast').checked);$('pages').style.setProperty('--zoom',Number($('zoom').value)/100)}
 for(const id of ['largeprint','contrast','zoom'])$(id).addEventListener('input',preferences);
 $('exportsettings').onclick=()=>{const settings={};for(const id of settingKeys){const e=$(id);settings[id]=e.type==='checkbox'?e.checked:e.value}const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,settings},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='BC-worksheet-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('status').textContent='Settings exported. Images and combined pages are not included.'};
