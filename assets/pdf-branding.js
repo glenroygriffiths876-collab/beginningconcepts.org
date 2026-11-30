@@ -1,0 +1,7 @@
+/* Shared first-party PDF attribution. Original content is never covered. */
+(()=>{const logo='/assets/brand-logo-hd.avif',qr='/assets/beginning-concepts-qr.svg';let cached;
+async function png(url){const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');c.width=600;c.height=Math.round(600*im.naturalHeight/im.naturalWidth);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png')}
+function assets(){return cached||(cached=Promise.all([png(logo),png(qr)]).catch(e=>{cached=null;throw e}))}
+window.bcBrandPDF=async function(doc,{extend=false}={}){const {rgb,StandardFonts}=PDFLib;const [l,q]=await assets(),li=await doc.embedPng(l),qi=await doc.embedPng(q),font=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold);for(const p of doc.getPages()){let {width:w,height:h}=p.getSize();if(extend){p.setSize(w,h+60);p.translateContent(0,60)}const scale=Math.min(1,w/300),x=24*scale,y=8;const navy=rgb(.063,.176,.263),gold=rgb(.714,.541,.271);p.drawLine({start:{x,y:55},end:{x:w-x,y:55},thickness:.65,color:gold});const ld=li.scaleToFit(46*scale,40);p.drawImage(li,{x,y:y+2,width:ld.width,height:ld.height});p.drawText('Created with Beginning Concepts',{x:x+52*scale,y:32,size:9*scale,font:bold,color:navy});p.drawText('beginningconcepts.org',{x:x+52*scale,y:19,size:8*scale,font,color:navy});p.drawImage(qi,{x:w-x-42,y:8,width:42,height:42});}return doc};
+window.bcBrandAssets=assets;
+})();
