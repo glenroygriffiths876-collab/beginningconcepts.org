@@ -57,3 +57,13 @@ test('WRHA requires source excerpts and never accepts other project data',async(
  const response=await call('wrha-resource-hub',wrha,{message:'What is treatment?',sources:[{title:'MOHW manual',page:2,text:'example evidence'}]},env);
  assert.equal(response.status,200);const data=await response.json();assert.equal(data.tenant,'wrha-resource-hub');assert.equal(data.application,'wrha-resource-hub');assert.match(prompt,/MOHW manual/);assert.doesNotMatch(prompt,/PATH NIS social pension/);
 });
+
+test('JASDIS requires source excerpts, accepts section-only evidence and stays tenant isolated',async()=>{
+ const jasdis='https://glenroygriffiths876-collab.github.io';
+ assert.equal((await call('jasdis-study-hub',jasdis,{message:'What is provider referral?'})).status,400);
+ assert.equal((await call('jasdis-study-hub',origin,{message:'What is provider referral?',sources:[{title:'CI Field Guide 2025',section:'Partner notification',text:'Provider referral is an assisted partner notification approach.'}]})).status,403);
+ let prompt='';const env={ENABLE_INFERENCE:'true',QUOTA:{idFromName:()=> 'global',get:()=>({fetch:async()=>new Response(null,{status:204})})},AI:{run:async(_m,p)=>{prompt=JSON.stringify(p.messages);return {response:'Provider referral is supported by the supplied CI Field Guide evidence.'}}}};
+ const response=await call('jasdis-study-hub',jasdis,{message:'What is provider referral?',sources:[{title:'CI Field Guide 2025',section:'Partner notification',text:'Provider referral is an assisted partner notification approach.'}]},env);
+ assert.equal(response.status,200);const data=await response.json();assert.equal(data.tenant,'jasdis-study-hub');assert.equal(data.application,'jasdis-study-hub');assert.equal(data.assistant,'Gia');assert.match(prompt,/CI Field Guide 2025/);assert.match(prompt,/JASDIS/);assert.doesNotMatch(prompt,/PATH.*Conditional cash grants/);
+});
+
