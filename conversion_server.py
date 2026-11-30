@@ -127,7 +127,11 @@ def admin_csrf():
     if 'csrf' not in session: session['csrf']=secrets.token_urlsafe(32)
     return session['csrf']
 def admin_post_ok():
-    return request.headers.get('Origin')==ADMIN_ORIGIN and hmac.compare_digest(request.form.get('csrf',''),session.get('csrf','INVALID')) and bool(session.get('csrf'))
+    origin=request.headers.get('Origin')
+    if origin not in (None,'null',ADMIN_ORIGIN): return False
+    if request.headers.get('Sec-Fetch-Site') in ('cross-site','same-site'): return False
+    token=session.get('csrf')
+    return bool(token) and hmac.compare_digest(request.form.get('csrf',''),token)
 def admin_page(body,**kwargs):
     page="""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Beginning Concepts | Private Administration</title><link rel="icon" type="image/svg+xml" href="https://beginningconcepts.org/assets/bc-app-icon.svg"><link rel="icon" type="image/avif" href="https://beginningconcepts.org/assets/brand-logo-hd.avif"><link rel="apple-touch-icon" href="https://beginningconcepts.org/assets/brand-logo-hd.avif"><style>
     *{box-sizing:border-box}body{margin:0;background:#f7f4ee;color:#102d43;font:16px/1.55 system-ui,sans-serif}main{max-width:760px;margin:6vh auto;padding:20px}.hero{background:linear-gradient(125deg,#082336,#21485c);color:#fff;padding:32px;border:1px solid #c4a065;border-radius:24px;box-shadow:0 18px 45px #102d4320}.hero img{width:65px;height:65px;object-fit:contain;background:#fcfaf6;border-radius:13px;padding:5px}h1{font:500 clamp(29px,6vw,44px) Georgia,serif;margin:12px 0}h2{font:500 28px Georgia,serif}section{background:#fff;border:1px solid #ded4c2;border-radius:18px;margin:18px 0;padding:24px}label{display:grid;gap:6px;margin:14px 0;font-weight:650}input,button,.btn{font:inherit;max-width:100%;padding:12px;border:1px solid #c9b58f;border-radius:10px;color:#102d43}input:not([type=checkbox]){width:100%}button,.btn{display:inline-block;background:#102d43;color:white;text-decoration:none;cursor:pointer;font-weight:700}.primary{background:linear-gradient(110deg,#e5c58c,#faecd0,#d5aa60);color:#102d43}.muted{color:#536779;font-size:14px}.message{padding:12px;border-left:3px solid #b68a45;background:#f5efe5;overflow-wrap:anywhere}.check{display:flex;align-items:flex-start}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.brand{font-size:12px;letter-spacing:.15em;color:#e7c58a;font-weight:700}a{color:inherit}footer{font-size:13px;text-align:center;padding:12px;color:#536779}:focus-visible{outline:3px solid #b68a45;outline-offset:3px}</style></head><body><main><div class="hero"><img src="https://beginningconcepts.org/assets/brand-logo-hd.avif" alt="Beginning Concepts"><p class="brand">PRIVATE ADMINISTRATION</p><h1>Beginning Concepts</h1><p>Owner workspace</p></div>"""+body+"""<footer><a href="https://beginningconcepts.org/">Return to Beginning Concepts</a></footer></main></body></html>"""
@@ -138,15 +142,17 @@ def admin_headers(response):
         response.headers['Cache-Control']='no-store, private'
         response.headers['X-Frame-Options']='DENY'
         response.headers['X-Content-Type-Options']='nosniff'
-        response.headers['Referrer-Policy']='no-referrer'
+        response.headers['Referrer-Policy']='same-origin'
         response.headers['Content-Security-Policy']="default-src 'none'; style-src 'unsafe-inline'; img-src https://beginningconcepts.org; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
     return response
 @app.route('/admin',methods=['GET','POST'])
 @app.route('/admin/',methods=['GET','POST'])
 def admin():
-    error=''
+    error='Your session expired. Please sign in again.' if request.args.get('expired') else ''
     if request.method=='POST':
-        if not admin_post_ok(): return 'Invalid request',403
+        if not admin_post_ok():
+            session.clear()
+            return redirect('/admin/?expired=1',303)
         now=time.monotonic()
         with admin_lock:
             admin_attempts[:]=[t for t in admin_attempts if now-t<900]
@@ -155,6 +161,7 @@ def admin():
         if admin_password_ok(request.form.get('password','')[:200]):
             session.clear()
             session['owner']=True
+            with admin_lock: admin_attempts.clear()
             session.permanent=True
             return redirect('/admin/',303)
         error='Incorrect password.'
