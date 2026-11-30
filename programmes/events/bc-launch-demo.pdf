@@ -3,141 +3,242 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Count 4 /Kids [5 0 R 7 0 R 9 0 R 11 0 R] >>
+<< /Type /Pages /Count 6 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R] >>
 endobj
 3 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
-endobj
-4 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
 5 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 420 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
 endobj
 6 0 obj
-<< /Length 756 >>
-stream
-0.06 0.18 0.26 rg 0 0 420 595 re f
-0.78 0.65 0.42 RG 1 w 18 18 384 559 re S
-0.78 0.65 0.42 RG 0.5 w 26 26 368 543 re S
-0.93 0.83 0.62 rg BT /F2 11 Tf 1 0 0 1 52 535 Tm (BEGINNING CONCEPTS  /  DEMONSTRATION) Tj ET
-0.71 0.54 0.27 RG 0.8 w 52 510 m 368 510 l S
-1 1 1 rg BT /F1 37 Tf 1 0 0 1 52 390 Tm (Ideas into) Tj ET
-0.93 0.83 0.62 rg BT /F1 48 Tf 1 0 0 1 52 335 Tm (action.) Tj ET
-1 1 1 rg BT /F2 14 Tf 1 0 0 1 54 290 Tm (PROFESSIONAL DEVELOPMENT FORUM) Tj ET
-0.93 0.83 0.62 rg BT /F2 12 Tf 1 0 0 1 54 260 Tm (A digital programme demonstration) Tj ET
-0.71 0.54 0.27 RG 0.8 w 52 130 m 368 130 l S
-0.93 0.83 0.62 rg BT /F2 10 Tf 1 0 0 1 52 100 Tm (SAMPLE EVENT  |  JAMAICA  |  2026) Tj ET
-1 1 1 rg BT /F2 9 Tf 1 0 0 1 52 65 Tm (beginningconcepts.org) Tj ET
-endstream
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 450 600] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
 endobj
 7 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 420 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+<< /Length 1609 >>
+stream
+.04 .16 .24 rg 0 0 450 600 re f
+.70 .55 .30 RG .7 w 15 15 420 570 re S
+.70 .55 .30 RG .7 w 22 22 406 556 re S
+.70 .55 .30 RG .32 w 450 600 m 450 540 385 480 300 455 c S
+.70 .55 .30 RG .32 w 435 600 m 435 535.5 377.5 472.5 297 444.5 c S
+.70 .55 .30 RG .32 w 420 600 m 420 531 370 465 294 434 c S
+.70 .55 .30 RG .32 w 405 600 m 405 526.5 362.5 457.5 291 423.5 c S
+.70 .55 .30 RG .32 w 390 600 m 390 522 355 450 288 413 c S
+.70 .55 .30 RG .32 w 375 600 m 375 517.5 347.5 442.5 285 402.5 c S
+.70 .55 .30 RG .32 w 360 600 m 360 513 340 435 282 392 c S
+.70 .55 .30 RG .32 w 345 600 m 345 508.5 332.5 427.5 279 381.5 c S
+.70 .55 .30 RG .32 w 330 600 m 330 504 325 420 276 371 c S
+.70 .55 .30 RG .32 w 315 600 m 315 499.5 317.5 412.5 273 360.5 c S
+.70 .55 .30 RG .32 w 300 600 m 300 495 310 405 270 350 c S
+.70 .55 .30 RG .32 w 285 600 m 285 490.5 302.5 397.5 267 339.5 c S
+.96 .89 .70 rg BT /F2 11 Tf 1 0 0 1 38 548 Tm (THE HORIZON FORUM) Tj ET
+1 1 1 rg BT /F3 58 Tf 1 0 0 1 38 400 Tm (Ideas into) Tj ET
+.96 .89 .70 rg BT /F3 75 Tf 1 0 0 1 38 326 Tm (action.) Tj ET
+.70 .55 .30 RG 2 w 40 299 m 140 299 l S
+.96 .89 .70 rg BT /F2 14 Tf 1 0 0 1 40 269 Tm (INNOVATION  /  LEADERSHIP) Tj ET
+1 1 1 rg BT /F1 13 Tf 1 0 0 1 40 246 Tm (A day of ideas, connection and transformation.) Tj ET
+.96 .89 .70 rg BT /F2 12 Tf 1 0 0 1 40 138 Tm (10 DECEMBER 2026) Tj ET
+1 1 1 rg BT /F1 13 Tf 1 0 0 1 40 115 Tm (Montego Bay, Jamaica) Tj ET
+.70 .55 .30 RG 0.6 w 38 63 m 412 63 l S
+.96 .89 .70 rg BT /F2 8 Tf 1 0 0 1 38 45 Tm (FICTIONAL SHOWCASE  /  BEGINNING CONCEPTS) Tj ET
+.96 .89 .70 rg BT /F2 8 Tf 1 0 0 1 385 45 Tm (01 / 06) Tj ET
+endstream
 endobj
 8 0 obj
-<< /Length 1551 >>
-stream
-0.99 0.98 0.96 rg 0 0 420 595 re f
-0.06 0.18 0.26 rg 0 565 420 30 re f
-1 1 1 rg BT /F2 9 Tf 1 0 0 1 42 576 Tm (BC DIGITAL PROGRAMMES  /  SAMPLE) Tj ET
-0.55 0.39 0.16 rg BT /F2 10 Tf 1 0 0 1 42 520 Tm (01 / MORNING SESSION) Tj ET
-0.06 0.18 0.26 rg BT /F1 31 Tf 1 0 0 1 42 480 Tm (The morning) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 457 m 378 457 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 420 Tm (09:00) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 420 Tm (Registration and welcome) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 403 m 378 403 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 370 Tm (09:30) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 370 Tm (Opening remarks) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 353 m 378 353 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 320 Tm (10:00) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 320 Tm (Keynote presentation) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 303 m 378 303 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 270 Tm (11:00) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 270 Tm (Networking break) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 253 m 378 253 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 220 Tm (11:30) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 220 Tm (Interactive discussion) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 203 m 378 203 l S
-0.06 0.18 0.26 rg BT /F2 10 Tf 1 0 0 1 42 76 Tm (All times shown are illustrative.) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 58 m 378 58 l S
-0.06 0.18 0.26 rg BT /F2 9 Tf 1 0 0 1 42 38 Tm (Powered by Beginning Concepts) Tj ET
-0.06 0.18 0.26 rg BT /F2 9 Tf 1 0 0 1 360 38 Tm (2) Tj ET
-endstream
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 450 600] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
 endobj
 9 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 420 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
-endobj
-10 0 obj
-<< /Length 1374 >>
+<< /Length 1348 >>
 stream
-0.99 0.98 0.96 rg 0 0 420 595 re f
-0.06 0.18 0.26 rg 0 565 420 30 re f
-1 1 1 rg BT /F2 9 Tf 1 0 0 1 42 576 Tm (BC DIGITAL PROGRAMMES  /  SAMPLE) Tj ET
-0.55 0.39 0.16 rg BT /F2 10 Tf 1 0 0 1 42 520 Tm (02 / AFTERNOON SESSION) Tj ET
-0.06 0.18 0.26 rg BT /F1 31 Tf 1 0 0 1 42 480 Tm (The afternoon) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 457 m 378 457 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 420 Tm (12:00) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 420 Tm (Lunch and networking) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 403 m 378 403 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 370 Tm (13:00) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 370 Tm (Panel discussion) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 353 m 378 353 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 320 Tm (14:00) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 320 Tm (Breakout workshops) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 303 m 378 303 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 270 Tm (15:30) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 270 Tm (Closing reflections) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 253 m 378 253 l S
-0.06 0.18 0.26 rg BT /F2 10 Tf 1 0 0 1 42 76 Tm (Thank you for being part of the experience.) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 58 m 378 58 l S
-0.06 0.18 0.26 rg BT /F2 9 Tf 1 0 0 1 42 38 Tm (Powered by Beginning Concepts) Tj ET
-0.06 0.18 0.26 rg BT /F2 9 Tf 1 0 0 1 360 38 Tm (3) Tj ET
+.98 .97 .94 rg 0 0 450 600 re f
+.83 .79 .70 RG .7 w 15 15 420 570 re S
+.04 .16 .24 rg 15 565 420 20 re f
+.96 .89 .70 rg BT /F2 8 Tf 1 0 0 1 37 572 Tm (THE HORIZON FORUM  /  DIGITAL PROGRAMME) Tj ET
+.70 .55 .30 rg 15 15 420 5 re f
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 531 Tm (01  /  WELCOME) Tj ET
+.04 .16 .24 rg BT /F3 32 Tf 1 0 0 1 38 484 Tm (A new horizon) Tj ET
+.70 .55 .30 RG 2 w 38 461 m 112 461 l S
+.32 .39 .42 rg BT /F1 12 Tf 1 0 0 1 38 438 Tm (An immersive day of bold thinking, collaborative) Tj ET
+.32 .39 .42 rg BT /F1 12 Tf 1 0 0 1 38 421 Tm (learning and practical ideas for a changing world.) Tj ET
+.83 .79 .70 RG 0.6 w 38 405 m 412 405 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 388 Tm (01) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 388 Tm (Connect across disciplines) Tj ET
+.83 .79 .70 RG 0.6 w 38 357 m 412 357 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 340 Tm (02) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 340 Tm (Discover new approaches) Tj ET
+.83 .79 .70 RG 0.6 w 38 309 m 412 309 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 292 Tm (03) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 292 Tm (Turn insight into action) Tj ET
+.83 .79 .70 RG 0.6 w 38 63 m 412 63 l S
+.32 .39 .42 rg BT /F2 8 Tf 1 0 0 1 38 45 Tm (FICTIONAL SHOWCASE  /  BEGINNING CONCEPTS) Tj ET
+.32 .39 .42 rg BT /F2 8 Tf 1 0 0 1 385 45 Tm (02 / 06) Tj ET
 endstream
 endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 450 600] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
 11 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 420 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+<< /Length 1787 >>
+stream
+.98 .97 .94 rg 0 0 450 600 re f
+.83 .79 .70 RG .7 w 15 15 420 570 re S
+.04 .16 .24 rg 15 565 420 20 re f
+.96 .89 .70 rg BT /F2 8 Tf 1 0 0 1 37 572 Tm (THE HORIZON FORUM  /  DIGITAL PROGRAMME) Tj ET
+.70 .55 .30 rg 15 15 420 5 re f
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 531 Tm (02  /  AGENDA AM) Tj ET
+.04 .16 .24 rg BT /F3 32 Tf 1 0 0 1 38 484 Tm (Morning sessions) Tj ET
+.70 .55 .30 RG 2 w 38 461 m 112 461 l S
+.32 .39 .42 rg BT /F1 12 Tf 1 0 0 1 38 438 Tm (Main auditorium  |  8:30 AM - 12:00 PM) Tj ET
+.83 .79 .70 RG 0.6 w 38 405 m 412 405 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 388 Tm (08:30) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 388 Tm (Registration and networking) Tj ET
+.83 .79 .70 RG 0.6 w 38 357 m 412 357 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 340 Tm (09:00) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 340 Tm (Opening remarks) Tj ET
+.83 .79 .70 RG 0.6 w 38 309 m 412 309 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 292 Tm (09:20) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 292 Tm (Keynote - Leading through change) Tj ET
+.83 .79 .70 RG 0.6 w 38 261 m 412 261 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 244 Tm (10:15) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 244 Tm (Coffee and connections) Tj ET
+.83 .79 .70 RG 0.6 w 38 213 m 412 213 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 196 Tm (10:45) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 196 Tm (Panel - The future of work) Tj ET
+.83 .79 .70 RG 0.6 w 38 165 m 412 165 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 148 Tm (11:40) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 148 Tm (Audience dialogue) Tj ET
+.83 .79 .70 RG 0.6 w 38 63 m 412 63 l S
+.32 .39 .42 rg BT /F2 8 Tf 1 0 0 1 38 45 Tm (FICTIONAL SHOWCASE  /  BEGINNING CONCEPTS) Tj ET
+.32 .39 .42 rg BT /F2 8 Tf 1 0 0 1 385 45 Tm (03 / 06) Tj ET
+endstream
 endobj
 12 0 obj
-<< /Length 1188 >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 450 600] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 1494 >>
 stream
-0.99 0.98 0.96 rg 0 0 420 595 re f
-0.06 0.18 0.26 rg 0 565 420 30 re f
-1 1 1 rg BT /F2 9 Tf 1 0 0 1 42 576 Tm (BC DIGITAL PROGRAMMES  /  SAMPLE) Tj ET
-0.55 0.39 0.16 rg BT /F2 10 Tf 1 0 0 1 42 520 Tm (03 / A NOTE OF THANKS) Tj ET
-0.06 0.18 0.26 rg BT /F1 31 Tf 1 0 0 1 42 480 Tm (Until next time.) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 457 m 378 457 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 420 Tm (01) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 420 Tm (Keep exploring.) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 403 m 378 403 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 370 Tm (02) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 370 Tm (Keep learning.) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 353 m 378 353 l S
-0.55 0.39 0.16 rg BT /F2 11 Tf 1 0 0 1 42 320 Tm (03) Tj ET
-0.06 0.18 0.26 rg BT /F2 13 Tf 1 0 0 1 112 320 Tm (Keep bringing ideas to life.) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 303 m 378 303 l S
-0.06 0.18 0.26 rg BT /F2 10 Tf 1 0 0 1 42 76 Tm (A fictional sample programme for demonstration.) Tj ET
-0.71 0.54 0.27 RG 0.8 w 42 58 m 378 58 l S
-0.06 0.18 0.26 rg BT /F2 9 Tf 1 0 0 1 42 38 Tm (Powered by Beginning Concepts) Tj ET
-0.06 0.18 0.26 rg BT /F2 9 Tf 1 0 0 1 360 38 Tm (4) Tj ET
+.98 .97 .94 rg 0 0 450 600 re f
+.83 .79 .70 RG .7 w 15 15 420 570 re S
+.04 .16 .24 rg 15 565 420 20 re f
+.96 .89 .70 rg BT /F2 8 Tf 1 0 0 1 37 572 Tm (THE HORIZON FORUM  /  DIGITAL PROGRAMME) Tj ET
+.70 .55 .30 rg 15 15 420 5 re f
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 531 Tm (03  /  FEATURED VOICES) Tj ET
+.04 .16 .24 rg BT /F3 32 Tf 1 0 0 1 38 484 Tm (Ideas that matter) Tj ET
+.70 .55 .30 RG 2 w 38 461 m 112 461 l S
+.32 .39 .42 rg BT /F1 12 Tf 1 0 0 1 38 438 Tm (Meet our illustrative speaker faculty.) Tj ET
+.83 .79 .70 RG 0.6 w 38 405 m 412 405 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 388 Tm (KEYNOTE) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 388 Tm (Dr. Maya Bennett - Strategy & innovation) Tj ET
+.83 .79 .70 RG 0.6 w 38 357 m 412 357 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 340 Tm (PANEL) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 340 Tm (Adrian Clarke - Digital transformation) Tj ET
+.83 .79 .70 RG 0.6 w 38 309 m 412 309 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 292 Tm (PANEL) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 292 Tm (Leah Morgan - Human-centred design) Tj ET
+.83 .79 .70 RG 0.6 w 38 261 m 412 261 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 244 Tm (MODERATOR) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 244 Tm (Jordan Ellis - Learning & development) Tj ET
+.83 .79 .70 RG 0.6 w 38 63 m 412 63 l S
+.32 .39 .42 rg BT /F2 8 Tf 1 0 0 1 38 45 Tm (FICTIONAL SHOWCASE  /  BEGINNING CONCEPTS) Tj ET
+.32 .39 .42 rg BT /F2 8 Tf 1 0 0 1 385 45 Tm (04 / 06) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 450 600] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 1602 >>
+stream
+.98 .97 .94 rg 0 0 450 600 re f
+.83 .79 .70 RG .7 w 15 15 420 570 re S
+.04 .16 .24 rg 15 565 420 20 re f
+.96 .89 .70 rg BT /F2 8 Tf 1 0 0 1 37 572 Tm (THE HORIZON FORUM  /  DIGITAL PROGRAMME) Tj ET
+.70 .55 .30 rg 15 15 420 5 re f
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 531 Tm (04  /  AGENDA PM) Tj ET
+.04 .16 .24 rg BT /F3 32 Tf 1 0 0 1 38 484 Tm (Afternoon sessions) Tj ET
+.70 .55 .30 RG 2 w 38 461 m 112 461 l S
+.32 .39 .42 rg BT /F1 12 Tf 1 0 0 1 38 438 Tm (Workshop rooms  |  12:00 PM - 4:00 PM) Tj ET
+.83 .79 .70 RG 0.6 w 38 405 m 412 405 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 388 Tm (12:00) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 388 Tm (Networking lunch) Tj ET
+.83 .79 .70 RG 0.6 w 38 357 m 412 357 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 340 Tm (13:00) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 340 Tm (Design thinking lab) Tj ET
+.83 .79 .70 RG 0.6 w 38 309 m 412 309 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 292 Tm (14:15) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 292 Tm (Breakout - From ideas to impact) Tj ET
+.83 .79 .70 RG 0.6 w 38 261 m 412 261 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 244 Tm (15:15) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 244 Tm (Action planning and reflection) Tj ET
+.83 .79 .70 RG 0.6 w 38 213 m 412 213 l S
+.70 .55 .30 rg BT /F2 10 Tf 1 0 0 1 38 196 Tm (16:00) Tj ET
+.04 .16 .24 rg BT /F1 13 Tf 1 0 0 1 132 196 Tm (Closing remarks) Tj ET
+.83 .79 .70 RG 0.6 w 38 63 m 412 63 l S
+.32 .39 .42 rg BT /F2 8 Tf 1 0 0 1 38 45 Tm (FICTIONAL SHOWCASE  /  BEGINNING CONCEPTS) Tj ET
+.32 .39 .42 rg BT /F2 8 Tf 1 0 0 1 385 45 Tm (05 / 06) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 450 600] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 1660 >>
+stream
+.04 .16 .24 rg 0 0 450 600 re f
+.70 .55 .30 RG .7 w 15 15 420 570 re S
+.70 .55 .30 RG .7 w 22 22 406 556 re S
+.70 .55 .30 RG .32 w 450 600 m 450 540 385 480 300 455 c S
+.70 .55 .30 RG .32 w 435 600 m 435 535.5 377.5 472.5 297 444.5 c S
+.70 .55 .30 RG .32 w 420 600 m 420 531 370 465 294 434 c S
+.70 .55 .30 RG .32 w 405 600 m 405 526.5 362.5 457.5 291 423.5 c S
+.70 .55 .30 RG .32 w 390 600 m 390 522 355 450 288 413 c S
+.70 .55 .30 RG .32 w 375 600 m 375 517.5 347.5 442.5 285 402.5 c S
+.70 .55 .30 RG .32 w 360 600 m 360 513 340 435 282 392 c S
+.70 .55 .30 RG .32 w 345 600 m 345 508.5 332.5 427.5 279 381.5 c S
+.70 .55 .30 RG .32 w 330 600 m 330 504 325 420 276 371 c S
+.70 .55 .30 RG .32 w 315 600 m 315 499.5 317.5 412.5 273 360.5 c S
+.70 .55 .30 RG .32 w 300 600 m 300 495 310 405 270 350 c S
+.70 .55 .30 RG .32 w 285 600 m 285 490.5 302.5 397.5 267 339.5 c S
+.96 .89 .70 rg BT /F2 10 Tf 1 0 0 1 38 530 Tm (05  /  KEEP THE CONVERSATION GOING) Tj ET
+1 1 1 rg BT /F3 44 Tf 1 0 0 1 38 405 Tm (Beyond today.) Tj ET
+.70 .55 .30 RG 2 w 38 379 m 115 379 l S
+1 1 1 rg BT /F1 15 Tf 1 0 0 1 38 343 Tm (Great ideas become meaningful when we act.) Tj ET
+.96 .89 .70 rg BT /F2 15 Tf 1 0 0 1 38 285 Tm (01   TAKE ONE INSIGHT) Tj ET
+.96 .89 .70 rg BT /F2 15 Tf 1 0 0 1 38 244 Tm (02   MAKE ONE CONNECTION) Tj ET
+.96 .89 .70 rg BT /F2 15 Tf 1 0 0 1 38 203 Tm (03   COMMIT TO ONE ACTION) Tj ET
+.96 .89 .70 rg BT /F3 24 Tf 1 0 0 1 38 125 Tm (Think bigger. Build better.) Tj ET
+.70 .55 .30 RG 0.6 w 38 63 m 412 63 l S
+.96 .89 .70 rg BT /F2 8 Tf 1 0 0 1 38 45 Tm (FICTIONAL SHOWCASE  /  BEGINNING CONCEPTS) Tj ET
+.96 .89 .70 rg BT /F2 8 Tf 1 0 0 1 385 45 Tm (06 / 06) Tj ET
 endstream
 endobj
 xref
-0 13
+0 18
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000134 00000 n 
-0000000206 00000 n 
-0000000276 00000 n 
-0000000412 00000 n 
-0000001218 00000 n 
-0000001354 00000 n 
-0000002956 00000 n 
-0000003093 00000 n 
-0000004519 00000 n 
-0000004657 00000 n 
+0000000149 00000 n 
+0000000219 00000 n 
+0000000294 00000 n 
+0000000366 00000 n 
+0000000512 00000 n 
+0000002172 00000 n 
+0000002318 00000 n 
+0000003717 00000 n 
+0000003865 00000 n 
+0000005704 00000 n 
+0000005852 00000 n 
+0000007398 00000 n 
+0000007546 00000 n 
+0000009200 00000 n 
+0000009348 00000 n 
 trailer
-<< /Size 13 /Root 1 0 R >>
+<< /Size 18 /Root 1 0 R >>
 startxref
-5897
+11060
 %%EOF
