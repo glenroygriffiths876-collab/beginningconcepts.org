@@ -168,8 +168,30 @@ def admin():
     if not session.get('owner'):
         return admin_page("""<section><h2>Owner sign-in</h2><p class="muted">Authorised owner access only.</p>{% if error %}<p class="message">{{error}}</p>{% endif %}<form method="post" action="/admin/"><input type="hidden" name="csrf" value="{{csrf}}"><label>Password<input name="password" type="password" required autocomplete="current-password" maxlength="200"></label><button class="primary">Sign in</button></form></section>""",csrf=admin_csrf(),error=error)
     return admin_dashboard()
+def programme_dir():
+    root=Path('/data/bc-programmes')
+    if not os.path.ismount('/data'): raise OSError('Persistent storage is not mounted')
+    root.mkdir(parents=True,exist_ok=True)
+    return root
+def programme_meta(slug):
+    if not re.fullmatch(r'live-[a-z0-9-]{3,80}',slug): return None
+    try:
+        root=programme_dir()/slug
+        m=json.loads((root/'event.json').read_text(encoding='utf-8'))
+        if m.get('id')==slug and m.get('published') is True and (root/'programme.pdf').is_file(): return m
+    except (OSError,ValueError): pass
+    return None
 def admin_dashboard(message='',url=''):
-    return admin_page("""<section><div class="row"><h2>Digital Programmes</h2></div><p>Publish approved event programmes and generate attendee QR codes.</p>{% if message %}<p class="message">{{message}}</p>{% endif %}{% if url %}<p><a class="btn primary" href="{{url}}" target="_blank" rel="noopener">Open event reader &amp; download QR</a></p>{% endif %}{% if direct %}<form method="post" action="/admin/publish" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}"><label>Event name<input name="title" maxlength="120" required></label><label>Approved programme PDF (15 MB maximum)<input type="file" name="pdf" accept="application/pdf,.pdf" required></label><label class="check"><input type="checkbox" name="approved" required> I have permission to publish this document publicly.</label><button class="primary">Publish programme</button></form>{% else %}<p class="muted">Direct server publishing is not connected yet. Use your signed-in GitHub account to upload the approved PDF.</p><a class="btn primary" href="{{repo}}/upload/main/programmes/events" target="_blank" rel="noopener">Upload approved PDF</a><p class="muted">Name the file with lowercase letters, numbers and hyphens (e.g. annual-awards-2026.pdf).</p>{% endif %}<hr><h2>Open an existing programme</h2><form method="get" action="/admin/open"><label>Programme filename or link name<input name="slug" placeholder="annual-awards-2026" required maxlength="90"></label><button>Open reader &amp; QR</button></form><p><a href="{{repo}}/tree/main/programmes/events" target="_blank" rel="noopener">Manage published programmes</a></p></section><section><h2>Website</h2><p><a href="{{site}}/programmes/" target="_blank" rel="noopener">Public programme service</a></p><form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button>Sign out</button></form></section>""",csrf=admin_csrf(),direct=bool(os.environ.get('BC_PROGRAMMES_GITHUB_TOKEN')),message=message,url=url,site=SITE,repo=REPO)
+    records=[]
+    ready=True
+    try:
+        for path in programme_dir().iterdir():
+            if path.is_dir():
+                m=programme_meta(path.name)
+                if m: records.append(m)
+        records.sort(key=lambda m:m.get('created',''),reverse=True)
+    except OSError: ready=False
+    return admin_page("""<section><h2>Digital Programmes</h2><p>Upload an approved PDF and share its digital reader with attendees.</p>{% if message %}<p class="message">{{message}}</p>{% endif %}{% if url %}<p><a class="btn primary" href="{{url}}" target="_blank" rel="noopener">Open programme &amp; download QR</a></p>{% endif %}{% if ready %}<form method="post" action="/admin/publish" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}"><label>Event name<input name="title" maxlength="120" required placeholder="Annual Awards Ceremony"></label><label>Programme PDF (up to 15 MB)<input type="file" name="pdf" accept="application/pdf,.pdf" required></label><label class="check"><input type="checkbox" name="approved" required> I approve this PDF for public viewing.</label><button class="primary">Publish programme</button></form>{% else %}<p class="message">Persistent programme storage is unavailable. Publishing is disabled to prevent lost files.</p>{% endif %}</section><section><h2>Published programmes</h2>{% for m in records %}<p><strong>{{m.title}}</strong><br><a href="{{site}}/programmes/?event={{m.id}}" target="_blank" rel="noopener">Open reader &amp; download QR</a></p>{% else %}<p class="muted">No programmes uploaded through this dashboard yet.</p>{% endfor %}<hr><h2>Open an existing programme</h2><form method="get" action="/admin/open"><label>Programme link name<input name="slug" placeholder="annual-awards-2026" required maxlength="90"></label><button>Open reader &amp; QR</button></form></section><section><form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button>Sign out</button></form></section>""",csrf=admin_csrf(),message=message,url=url,site=SITE,records=records,ready=ready)
 @app.get('/admin/open')
 def admin_open():
     if not session.get('owner'): return redirect('/admin/',303)
@@ -181,34 +203,52 @@ def admin_logout():
     if not admin_post_ok(): return 'Invalid request',403
     session.clear()
     return redirect('/admin/',303)
-def admin_git(path,method='GET',data=None):
-    token=os.environ.get('BC_PROGRAMMES_GITHUB_TOKEN')
-    if not token: raise ValueError('Publishing is not configured')
-    req=urllib.request.Request(API+path,data=json.dumps(data).encode() if data is not None else None,headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'Beginning-Concepts-Admin'},method=method)
-    with urllib.request.urlopen(req,timeout=40) as response: return json.load(response)
+
 @app.post('/admin/publish')
 def admin_publish():
     if not session.get('owner'): return redirect('/admin/',303)
     if request.content_length is None or request.content_length>16*1024*1024: return admin_dashboard('Upload a PDF smaller than 15 MB.'),413
-    if not admin_post_ok(): return 'Invalid request',403
-    if not os.environ.get('BC_PROGRAMMES_GITHUB_TOKEN'): return admin_dashboard('Direct publishing is not connected.')
+    if not admin_post_ok(): return admin_dashboard('Your session expired. Sign out and sign in again.'),403
     title=request.form.get('title','').strip()[:120]
-    slug=re.sub('[^a-z0-9]+','-',title.lower()).strip('-')[:70]
     f=request.files.get('pdf')
-    if not title or len(slug)<3 or not f or not request.form.get('approved'): return admin_dashboard('Complete all fields and confirm approval.')
+    if not title or not f or not request.form.get('approved'): return admin_dashboard('Complete all fields and approve publication.')
     data=f.read(15*1024*1024+1)
-    if len(data)>15*1024*1024 or not data.startswith(b'%PDF-'): return admin_dashboard('Choose a valid PDF smaller than 15 MB.')
+    if len(data)>15*1024*1024 or not data.startswith(b'%PDF-') or b'%%EOF' not in data[-2048:]: return admin_dashboard('Choose a valid PDF smaller than 15 MB.')
+    slug='live-'+(re.sub('[^a-z0-9]+','-',title.lower()).strip('-')[:55] or 'event')+'-'+secrets.token_hex(8)
+    temp=None
     try:
-        # Unique ID avoids overwriting existing programmes.
-        slug+='-'+secrets.token_hex(4)
-        head=admin_git('/git/ref/heads/main')['object']['sha']
-        tree=admin_git('/git/commits/'+head)['tree']['sha']
-        path='programmes/events/'+slug+'.pdf'
-        blob=admin_git('/git/blobs','POST',{'content':base64.b64encode(data).decode(),'encoding':'base64'})['sha']
-        manifest=json.dumps({'id':slug,'title':title,'pdf':'/'+path,'published':True,'download':True})
-        new_tree=admin_git('/git/trees','POST',{'base_tree':tree,'tree':[{'path':path,'mode':'100644','type':'blob','sha':blob},{'path':'programmes/events/'+slug+'.json','mode':'100644','type':'blob','content':manifest}]})['sha']
-        commit=admin_git('/git/commits','POST',{'message':'Publish event programme: '+slug,'tree':new_tree,'parents':[head]})['sha']
-        admin_git('/git/refs/heads/main','PATCH',{'sha':commit,'force':False})
-        return admin_dashboard('Committed. Check the event reader after deployment before sharing the QR.',SITE+'/programmes/?event='+slug)
-    except (urllib.error.URLError,ValueError,KeyError,TimeoutError):
-        return admin_dashboard('Publishing failed or branch changed. No new event link was confirmed. Please check the repository and retry.')
+        root=programme_dir()
+        with admin_lock:
+            used=sum(p.stat().st_size for p in root.glob('*/programme.pdf'))
+            if used+len(data)>400*1024*1024: return admin_dashboard('Programme storage is full. Contact the administrator.')
+            temp=Path(tempfile.mkdtemp(prefix='.upload-',dir=root))
+            (temp/'programme.pdf').write_bytes(data)
+            manifest={'id':slug,'title':title,'pdf':ADMIN_ORIGIN+'/public-programmes/'+slug+'/programme.pdf','published':True,'download':True,'created':str(time.time())}
+            (temp/'event.json').write_text(json.dumps(manifest),encoding='utf-8')
+            temp.rename(root/slug)
+            temp=None
+        return admin_dashboard('Programme published. Open its reader and download the QR code.',SITE+'/programmes/?event='+slug)
+    except OSError:
+        return admin_dashboard('Publication failed. Check persistent storage and try again.')
+    finally:
+        if temp: shutil.rmtree(temp,ignore_errors=True)
+@app.get('/public-programmes/<slug>/event.json')
+def public_programme_manifest(slug):
+    m=programme_meta(slug)
+    if not m: return {'error':'Programme unavailable'},404
+    return jsonify(m)
+@app.get('/public-programmes/<slug>/programme.pdf')
+def public_programme_pdf(slug):
+    if not programme_meta(slug): return {'error':'Programme unavailable'},404
+    response=send_file(programme_dir()/slug/'programme.pdf',mimetype='application/pdf',as_attachment=False,conditional=True)
+    response.headers['X-Content-Type-Options']='nosniff'
+    response.headers['Content-Security-Policy']="sandbox"
+    return response
+@app.after_request
+def programme_public_headers(response):
+    if request.path.startswith('/public-programmes/'):
+        if request.headers.get('Origin') in (SITE,'https://www.beginningconcepts.org'):
+            response.headers['Access-Control-Allow-Origin']=request.headers['Origin']
+            response.headers['Access-Control-Expose-Headers']='Accept-Ranges, Content-Length, Content-Range'
+        response.headers['Vary']='Origin'
+    return response
