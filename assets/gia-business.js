@@ -1,15 +1,18 @@
 /* Gia — Beginning Concepts' browser-based, knowledge-guided business concierge. */
 (()=>{"use strict";
+const worksheetMode=location.pathname.startsWith("/tools/worksheets");
+const worksheetHelp=[[/lighter|dark|pale|faint|guideline/i,"Open More handwriting settings and adjust tracing darkness or guideline darkness. Lower values make the printed marks paler."],[/name/i,"Choose Name practice, enter the name in Practice text, then select Preview. The worksheet adds My name is automatically."],[/full|half|fade|repeat|independent|entire/i,"Choose Handwriting or Alphabet, then select Full line, Half line, Gradual fade or Independent practice. Repetitions and extra blank lines are in More handwriting settings."],[/addition|math|subtract|multiply|divide/i,"Choose Arithmetic, select the operation, maximum operand and number of questions, then Preview."],[/picture|photo|image/i,"Choose Picture and word, upload pictures and enter one label per line in upload order. Preview before downloading."],[/download|print|pdf/i,"Select Preview, then Download PDF or Print. Your worksheet is generated on your device."],[/support|disab|learn|child|writing/i,"Try larger letters, full-line repetition and a small number of practice rows. Adjust the tracing darkness so pencil marks are easy to see. Gradual fade can offer less tracing assistance when appropriate."]];
+function worksheetReply(s){return worksheetHelp.find(([p])=>p.test(s))?.[1]||"Choose a worksheet, personalise the content, then select Preview and Download PDF. Ask me about tracing, names, pictures, maths or printing."}
 const WHATSAPP="https://wa.me/18768910226?text=Hello%2C%20I%27m%20interested%20in%20Beginning%20Concepts%27%20services.";
 const EMAIL="beginningconcepts.org@gmail.com",PIC="/assets/gia-avatar.jpg";
 const wrap=document.createElement("div");wrap.id="giaExperience";
 wrap.innerHTML='<button class="gia-launch" id="giaLaunch" type="button" aria-controls="giaPanel" aria-expanded="false" aria-label="Chat with Gia"><span class="gia-label">Ask Gia ↗</span><span class="gia-face"><img src="'+PIC+'" alt=""><span class="gia-ping"></span></span></button>'
 +'<section class="gia-panel" id="giaPanel" role="dialog" aria-modal="false" aria-labelledby="giaTitle" hidden>'
-+'<div class="gia-head"><img src="'+PIC+'" alt=""><div class="gia-head-copy"><h2 id="giaTitle">Gia</h2><p>Business &amp; digital solutions guide</p></div><button class="gia-close" id="giaClose" type="button" aria-label="Close Gia chat">×</button></div>'
++'<div class="gia-head"><img src="'+PIC+'" alt=""><div class="gia-head-copy"><h2 id="giaTitle">Gia</h2><p>'+(worksheetMode?'Learning Studio guide':'Business &amp; digital solutions guide')+'</p></div><button class="gia-close" id="giaClose" type="button" aria-label="Close Gia chat">×</button></div>'
 +'<a href="'+WHATSAPP+'" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:9px;background:#e9f6ed;color:#145c35;font-weight:700;text-decoration:none">Talk to a Human · WhatsApp ↗</a>'
 +'<div class="gia-chat" id="giaMessages" role="log" aria-label="Conversation with Gia" aria-live="polite"></div>'
 +'<div class="gia-tools" id="giaQuick" aria-label="Suggestions"></div>'
-+'<div class="gia-input"><form id="giaForm"><label class="sr" for="giaQuestion">Message Gia</label><input id="giaQuestion" maxlength="600" autocomplete="off" placeholder="Ask Gia about your idea..." required><button class="gia-send" type="submit" aria-label="Send message">➤</button></form><p class="gia-footnote">Messages may be processed by Cloudflare AI. Avoid sensitive information. Enquiries are sent only when you approve an email draft.</p></div></section>';
++'<div class="gia-input"><form id="giaForm"><label class="sr" for="giaQuestion">Message Gia</label><input id="giaQuestion" maxlength="600" autocomplete="off" placeholder="Ask Gia about your idea..." required><button class="gia-send" type="submit" aria-label="Send message">➤</button></form><p class="gia-footnote">'+(worksheetMode?'Worksheet help stays in this browser. Avoid entering private information.':'Messages may be processed by Cloudflare AI. Avoid sensitive information. Enquiries are sent only when you approve an email draft.')+'</p></div></section>';
 document.body.append(wrap);
 const panel=document.getElementById("giaPanel"),launcher=document.getElementById("giaLaunch"),close=document.getElementById("giaClose"),log=document.getElementById("giaMessages"),quick=document.getElementById("giaQuick"),question=document.getElementById("giaQuestion");
 let first=true,returnFocus=null,brief=null;
@@ -37,9 +40,9 @@ const briefQuestions=[
 ];
 function add(text,person="gia",action){conversation.push({role:person==="user"?"user":"assistant",content:text});if(conversation.length>20)conversation.shift();let row=document.createElement("div");row.className="gia-line "+(person==="user"?"gia-user":"gia-agent");if(person!=="user"){let img=document.createElement("img");img.src=PIC;img.alt="";img.className="gia-mini";row.append(img)}let bubble=document.createElement("div");bubble.className="gia-msg";bubble.textContent=text;if(action){const link=document.createElement("a");link.href=action.href;link.textContent=action.label;link.className="gia-email";if(/^https:\/\//.test(action.href)){link.target="_blank";link.rel="noopener noreferrer"}bubble.append(document.createElement("br"),link)}row.append(bubble);log.append(row);log.scrollTop=log.scrollHeight}
 function chips(arr){quick.replaceChildren();arr.forEach(([label,key])=>{let b=document.createElement("button");b.type="button";b.className="gia-chip";b.textContent=label;b.dataset.giaTopic=key;quick.append(b)})}
-function options(){chips([["Websites","websites"],["Apps","apps"],["AI & Gia","ai"],["Learning","learning"],["Our work","work"],["Pricing","cost"],["Project brief","brief"]])}
+function options(){if(worksheetMode){chips([["Tracing help","tracing"],["Name practice","name"],["Maths","math"],["Pictures","pictures"],["Download PDF","download"]]);return}chips([["Websites","websites"],["Apps","apps"],["AI & Gia","ai"],["Learning","learning"],["Our work","work"],["Pricing","cost"],["Project brief","brief"]])}
 function mail(subject,body){return "mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)}
-function open(){returnFocus=document.activeElement;panel.hidden=false;launcher.setAttribute("aria-expanded","true");if(first){first=false;add("Hello! I'm Gia, your Beginning Concepts digital guide. ✨\n\nI can explain our custom websites, apps, Gia assistants and learning tools—or help you prepare a project enquiry. What would you like to build?");options()}question.focus()}
+function open(){returnFocus=document.activeElement;panel.hidden=false;launcher.setAttribute("aria-expanded","true");if(first){first=false;if(worksheetMode){add("Hello! I’m Gia. I can help you create, personalise and download worksheets.");options();question.focus();return}add("Hello! I'm Gia, your Beginning Concepts digital guide. ✨\n\nI can explain our custom websites, apps, Gia assistants and learning tools—or help you prepare a project enquiry. What would you like to build?");options()}question.focus()}
 function hide(){panel.hidden=true;launcher.setAttribute("aria-expanded","false");(returnFocus?.focus?returnFocus:launcher).focus()}
 launcher.addEventListener("click",()=>panel.hidden?open():hide());close.addEventListener("click",hide);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.stopPropagation();hide()}});
@@ -47,7 +50,7 @@ document.querySelectorAll("[data-gia-open]").forEach(b=>b.addEventListener("clic
 function startBrief(){brief=lastNeed?{step:1,values:{service:lastNeed+" — "+lastIdea}}:{step:0,values:{}};add("I'll prepare an enquiry with you, one step at a time. Nothing is sent automatically.");add(briefQuestions[brief.step][1]);chips([["Cancel brief","cancel"]])}
 function endBrief(){const a=brief.values,body="Hello Beginning Concepts,\n\nI would like to discuss a project.\n\nType of project: "+a.service+"\nGoal and audience: "+a.goal+"\nImportant features: "+a.features+"\nPreferred timeframe: "+a.timing+"\n\nPlease let me know the next steps.\nThank you.";
 add("Here's the project brief I've prepared:\n\n"+body+"\n\nSelect the email draft below, review it and send it when you're ready.","gia",{label:"Open email draft ↗",href:mail("New project enquiry | Beginning Concepts",body)});brief=null;chips([["Start another brief","brief"],["Services","services"],["Contact","contact"]])}
-function topic(key,echo=false){if(echo)add(key==="brief"?"Start a project enquiry":key,"user");
+function topic(key,echo=false){if(worksheetMode){if(echo)add(key,"user");add(worksheetReply(key));return}if(echo)add(key==="brief"?"Start a project enquiry":key,"user");
 if(key==="cost"){pricing=null;priceFlow("");return}
 if(key==="cancel-pricing"){priceFlow("cancel");return}
 if(key==="brief"){pricing=null;startBrief();return}
@@ -71,7 +74,7 @@ function usdAmount(jmd){return "US$"+Math.round(jmd*usdRate).toLocaleString("en-
 function dualPrice(jmd){return "J$"+jmd.toLocaleString("en-JM")+" (approx. "+usdAmount(jmd)+")"}
 function updateOfferCurrency(){const el=document.getElementById("bcOfferUSD");if(el){el.textContent="≈ "+usdAmount(10000);el.title=fxLive?"Indicative daily exchange rate":"Illustrative fallback rate: J$160 per US$1"}}
 updateOfferCurrency();
-(async()=>{try{const res=await fetch("https://open.er-api.com/v6/latest/USD",{signal:AbortSignal.timeout(6000)});if(!res.ok)return;const data=await res.json();const rate=Number(data.rates?.JMD);if(data.result==="success"&&rate>100&&rate<300){usdRate=1/rate;fxLive=true;updateOfferCurrency()}}catch(_){}})();
+(async()=>{if(worksheetMode)return;try{const res=await fetch("https://open.er-api.com/v6/latest/USD",{signal:AbortSignal.timeout(6000)});if(!res.ok)return;const data=await res.json();const rate=Number(data.rates?.JMD);if(data.result==="success"&&rate>100&&rate<300){usdRate=1/rate;fxLive=true;updateOfferCurrency()}}catch(_){}})();
 
 function pricingKind(s){return /online store|e.commerce|shopping cart|checkout/.test(s)?"shop":/chatbot|chat bot|ai assistant/.test(s)?"ai":/educational game|learning game|\bgame\b/.test(s)?"game":/course|training/.test(s)?"course":/\bapp(s|lication)?\b/.test(s)?"app":/professional website/.test(s)?"professional":/small business website|multi.page/.test(s)?"business":/website|web site|webpage|restaurant|salon|barber|landing page/.test(s)?"website":null}
 function priceFlow(input){
@@ -130,12 +133,12 @@ const send=document.querySelector(".gia-send");
 const allowedLinks=["https://beginningconcepts.org/","https://beginningconcepts.org/shop/?v=design-studio","https://beginningconcepts.org/course-demo/","https://beginningconcepts.org/game-demo/index.html","https://waps.beginningconcepts.org/","https://hstu-repository.moh.gov.jm/","https://hanoverjpa.com/","https://velora.beginningconcepts.org/"];
 const voice=document.createElement("button");voice.type="button";voice.className="gia-chip";voice.textContent="Read replies aloud";voice.setAttribute("aria-pressed","false");
 let speak=false;
-if("speechSynthesis" in window){document.querySelector(".gia-input").prepend(voice);voice.addEventListener("click",()=>{speak=!speak;voice.setAttribute("aria-pressed",String(speak));voice.textContent=speak?"Stop reading replies":"Read replies aloud";if(!speak)window.speechSynthesis.cancel()})}
+if("speechSynthesis" in window && !worksheetMode){document.querySelector(".gia-input").prepend(voice);voice.addEventListener("click",()=>{speak=!speak;voice.setAttribute("aria-pressed",String(speak));voice.textContent=speak?"Stop reading replies":"Read replies aloud";if(!speak)window.speechSynthesis.cancel()})}
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 const mic=document.createElement("button");mic.type="button";mic.className="gia-mic";mic.setAttribute("aria-label","Dictate message");mic.title="Dictate message";mic.setAttribute("aria-pressed","false");
 const micIcon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>';
 const stopIcon='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
-mic.innerHTML=micIcon;send.before(mic);
+mic.innerHTML=micIcon;if(!worksheetMode)send.before(mic);
 const dictationStatus=document.createElement("p");dictationStatus.className="gia-dictation-status";dictationStatus.setAttribute("role","status");dictationStatus.hidden=true;document.getElementById("giaForm").after(dictationStatus);
 let activeRecognition=null;
 function status(message){dictationStatus.textContent=message;dictationStatus.hidden=!message}
@@ -155,7 +158,7 @@ try{rec.start()}catch(_){resetMic();status("Unable to start microphone. Please t
 close.addEventListener("click",()=>{if(activeRecognition)activeRecognition.stop()});
 launcher.addEventListener("click",()=>{if(panel.hidden&&activeRecognition)activeRecognition.stop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeRecognition)activeRecognition.stop()});
-async function askAI(s){
+async function askAI(s){if(worksheetMode){add(worksheetReply(s));options();return}
 if(!brief&&(pricing||/\b(how much|costs?|prices?|pricing|quotes?|quotation|budget|afford|fees?|rates?|charge|estimate|usd|jmd|us dollars|american dollars)\b/i.test(s))){priceFlow(s);return}
 if(brief||/\b(start|prepare|create|write|make)\b.*\b(brief|enquiry|project inquiry)\b/i.test(s)){respond(s);return}
 busy=true;send.disabled=true;quick.inert=true;question.setAttribute("aria-busy","true");
