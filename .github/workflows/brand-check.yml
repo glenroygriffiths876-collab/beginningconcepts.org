@@ -1,0 +1,13 @@
+name: Mandatory branding check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  favicon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify official logo on every HTML page
+        run: python3 scripts/check_branding.py
