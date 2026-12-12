@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 50% 25%,#30376b,transparent 65%),radial-gradient(#364066 1px,transparent 1px) 0 0/23px 23px,#090e21;color:white;min-height:100svh;display:grid;place-items:center;font:600 14px system-ui}
-main{width:min(96vw,55svh,520px);min-width:min(325px,96vw);padding:10px 0 20px;container-type:inline-size}
+main{width:min(96vw,55svh,520px);min-width:min(277px,96vw);padding:10px 0 20px;container-type:inline-size}
 nav,header,footer,.pad,.tools{display:flex;justify-content:space-between;align-items:center}
 nav{margin:0 2% 3%;font-size:clamp(12px,3cqw,15px)}
 a{color:#dae3ff;text-decoration:none}
@@ -31,7 +31,7 @@ button.down,article button:active{translate:0 .8cqw;filter:brightness(.8)}
 .tools button:before{content:'';display:block;margin:auto auto 1.6cqw;width:13cqw;height:3.5cqw;background:#596081;border-radius:20px;box-shadow:0 3px #2a304e,inset 0 2px #8088a8}
 .tools:after{content:'';width:17cqw;height:8cqw;position:absolute;right:3%;background:repeating-linear-gradient(90deg,#626b92 0 1.5cqw,transparent 1.5cqw 3.6cqw);transform:rotate(-25deg)}
 aside{text-align:center;color:#b8c3ec;font:500 12px system-ui;margin-top:26px}
-@media(pointer:coarse){aside{display:none}}
+@media(pointer:fine){main{width:min(96vw,calc(67svh - 116px),520px)}aside{margin-top:10px}}@media(pointer:coarse){aside{display:none}}@media(max-height:640px) and (orientation:portrait){main{width:min(96vw,50svh);padding:4px 0}aside{display:none}#dock button{padding:7px 9px}}
 @media(orientation:landscape) and (max-height:560px){main{width:min(98vw,194svh);padding:0}nav{margin:0 3%}article{padding:1.5%;border-radius:4cqw;position:relative}.screen{width:53%;margin:auto;padding:1%;border-radius:2.5cqw}header,footer,aside{display:none}.pad{position:absolute;inset:0 1% 8%;pointer-events:none}.pad button{pointer-events:auto}.cross{width:20cqw;height:20cqw}.cross button{font-size:2cqw}.actions{padding:1%;gap:1cqw}.actions button{width:8cqw;height:8cqw;font-size:4cqw}.tools{position:absolute;bottom:3%;right:3%;gap:2cqw}.tools:after,.tools button:before{display:none}.tools button{font-size:1.7cqw}#help{font-size:1.65cqw;margin:1% 0;min-height:0}}
 nav a{margin-right:auto}nav button{padding:7px 9px;margin-left:5px}nav button[aria-pressed=true]{color:#76ffe2;border-color:#5bcebd}nav{font-size:clamp(11px,3.25cqw,15px)}@media(max-width:340px){nav button{padding:6px}}
 </style></head><body>
