@@ -170,6 +170,16 @@ body.home footer.wrap{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 @media(max-width:350px){.bc-product{gap:5px;padding:10px 6px}.bc-product-icon{width:30px;height:30px}.bc-product strong{font-size:11px}.bc-product small{font-size:9px}.bc-p-arrow{display:none}.home .bc-h-copy h1{font-size:37px}}
 @media(prefers-reduced-motion:reduce){.bc-product:hover .bc-p-arrow{transform:none}}
 
+
+/* Use established portfolio branding, never simulated interfaces. Fixed art dimensions prevent stretching. */
+.home .bc-case-art.bc-logo-art{height:clamp(160px,21vw,270px);min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #ded9ce;background:radial-gradient(ellipse at 50% 45%,#fff,#f0ece2)}
+.home .bc-logo-art:before{inset:15%;border-color:#b8a98d36;transform:rotate(-18deg) scale(1.2)}
+.home .bc-logo-art .bc-art-label{color:#5d6b70;z-index:1}
+.home .bc-logo-display{position:absolute;inset:28px 12% 12px;display:grid;place-items:center;min-width:0;min-height:0}
+.home .bc-logo-display img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-height:132px;max-width:300px;object-fit:contain}
+.home .bc-logo-hstu{background:radial-gradient(ellipse at 50% 45%,#fff,#e5eeeb)}
+.home .bc-logo-hstu .bc-logo-display img{width:clamp(65px,10vw,125px);height:clamp(65px,10vw,125px);max-width:100%;max-height:100%}
+@media(max-width:760px){.home .bc-case-art.bc-logo-art{height:clamp(108px,32vw,180px)}.home .bc-logo-display{inset:25px 12% 12px}.home .bc-logo-display img{max-height:78px}.home .bc-logo-hstu .bc-logo-display img{width:65px;height:65px}}
 </style>
 <link rel="icon" type="image/avif" href="/assets/brand-logo-hd.avif">
 </head><body class="home">
@@ -215,9 +225,9 @@ body.home footer.wrap{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 </nav></section>
 <section class="bc-feature" aria-labelledby="bc-selected"><div class="bc-feature-head"><div><div class="bc-label">Selected work</div><h2 id="bc-selected">Design with purpose.</h2></div><a class="bc-all" href="/our-work/">All projects <span aria-hidden="true">↗</span></a></div>
 <div class="bc-showcase">
-<a class="bc-case" href="https://waps.beginningconcepts.org/"><div class="bc-case-art" aria-hidden="true"><span class="bc-art-label">01 · Learning</span><div class="bc-device"><div class="bc-device-bar"><i></i><i></i><i></i><b>WAPS COMMUNICATION</b></div><div class="bc-ui"><div><span class="bc-ui-brand">WAPS</span><b class="bc-ui-title">Every voice matters.</b><span class="bc-ui-sub">Learn. Connect. Communicate.</span><span class="bc-ui-pill">Explore activities</span></div><div class="bc-symbols"><span><b>☺</b>Feelings</span><span><b>▣</b>Choices</span><span><b>✋</b>Help</span><span><b>★</b>Play</span></div></div></div><div class="bc-phone"><strong>My choices</strong><span>☺ Happy</span><span>★ Play</span><span>✋ Help</span></div></div><div class="bc-case-caption"><div><strong>WAPS Communication</strong><small>Accessible learning &amp; communication</small></div><span class="bc-case-arrow" aria-hidden="true">↗</span></div></a>
-<a class="bc-case" href="https://hstu-repository.moh.gov.jm/"><div class="bc-case-art bc-health" aria-hidden="true"><span class="bc-art-label">02 · Public health</span><div class="bc-device"><div class="bc-device-bar"><i></i><i></i><i></i><b>HSTU RESOURCE REPOSITORY</b></div><div class="bc-health-ui"><div class="bc-health-brand"><img src="/assets/portfolio-hstu.png" alt="" width="192" height="192" loading="lazy"><span>HSTU<br><small>RESOURCE LIBRARY</small></span></div><b class="bc-ui-title">Knowledge within reach.</b><div class="bc-search-art"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>Explore resources</span></div><div class="bc-docs-art"><span>▤<br>Guidelines</span><span>▤<br>Reports</span><span>▤<br>Resources</span></div></div></div></div><div class="bc-case-caption"><div><strong>HSTU Repository</strong><small>Public-health information &amp; resources</small></div><span class="bc-case-arrow" aria-hidden="true">↗</span></div></a>
-</div><p class="bc-visual-note">Illustrative project previews · Select to explore the live apps.</p></section>
+<a class="bc-case" href="https://waps.beginningconcepts.org/"><div class="bc-case-art bc-logo-art bc-logo-waps"><span class="bc-art-label">01 · Learning</span><div class="bc-logo-display"><img src="/assets/portfolio-waps.svg" alt="WAPS logo" width="1200" height="560" loading="lazy" decoding="async"></div></div><div class="bc-case-caption"><div><strong>WAPS Communication</strong><small>Accessible learning &amp; communication</small></div><span class="bc-case-arrow" aria-hidden="true">↗</span></div></a>
+<a class="bc-case" href="https://hstu-repository.moh.gov.jm/"><div class="bc-case-art bc-logo-art bc-logo-hstu"><span class="bc-art-label">02 · Public health</span><div class="bc-logo-display"><img src="/assets/portfolio-hstu.png" alt="HSTU logo" width="192" height="192" loading="lazy" decoding="async"></div></div><div class="bc-case-caption"><div><strong>HSTU Repository</strong><small>Public-health information &amp; resources</small></div><span class="bc-case-arrow" aria-hidden="true">↗</span></div></a>
+</div></section>
 <section class="bc-invite" aria-labelledby="bc-invite-title"><div><h2 id="bc-invite-title">Make your next idea extraordinary.</h2><p>Your brand, your vision, your own domain.</p></div><a class="bc-primary" href="/contact/">Start a project <span aria-hidden="true">↗</span></a></section>
 </div></main>
 <footer class="wrap"><span>© <span id="year">2026</span> Beginning Concepts</span>
