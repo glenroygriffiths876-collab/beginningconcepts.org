@@ -28,7 +28,7 @@ function validate(q){
 function safeConfig(q){
  // Store only fields intended for the published learner app. PDF bytes belong in private R2.
  const pick=(obj,keys)=>Object.fromEntries(keys.filter(k=>obj[k]!==undefined).map(k=>[k,obj[k]]));
- return {...pick(q,['title','brand','description','color','pass','tries','cert','wording','signer','border','logo','signature','photo','illustration','illustrationAlt']),items:q.items.map(r=>pick(r,['title','module','text','question','options','correct','readingId','readingPages','lessonPdfId','video','photo','illustration','illustrationAlt'])),library:(q.library||[]).map(d=>pick(d,['id','title','kind','pages','note','filename']))};
+ return {...pick(q,['title','brand','description','color','pass','tries','cert','wording','signer','border','logo','certificateLogo','signature','photo','illustration','illustrationAlt']),items:q.items.map(r=>pick(r,['title','module','text','question','options','correct','readingId','readingPages','lessonPdfId','video','photo','illustration','illustrationAlt'])),library:(q.library||[]).map(d=>pick(d,['id','title','kind','pages','note','filename']))};
 }
 async function courseFor(env,id,person){const c=await one(env,'SELECT * FROM courses WHERE id=?',id);if(!c)return null;const enrolled=await one(env,'SELECT 1 AS ok FROM enrollments WHERE learner_id=? AND course_id=? AND revision=?',person.id,id,c.revision);return enrolled?{...c,q:JSON.parse(c.config)}:null}
 async function grades(env,c,person){return all(env,'SELECT unit,MAX(score) AS score,COUNT(*) AS attempts FROM attempts WHERE learner_id=? AND course_id=? AND revision=? GROUP BY unit',person.id,c.id,c.revision)}
