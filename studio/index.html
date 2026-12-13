@@ -1,17 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design Studio · Beginning Concepts</title>
-<link rel="stylesheet" href="studio.css?v=3"></head><body>
+<link rel="stylesheet" href="studio.css?v=4"></head><body>
 <header><a href="/" class="logo"><img alt="" src="/assets/brand-logo-hd.avif"><span>Beginning Concepts<b>Design Studio</b></span></a>
 <div class="tools"><button id="undo" aria-label="Undo">↶ Undo</button><button id="redo" aria-label="Redo">↷ Redo</button><button id="menu" aria-expanded="false">Menu ☰</button></div>
-<div id="drawer" hidden><label>What are you making?<select id="kind"><option value="website">Website</option><option value="shop">Online store</option><option value="course">Course</option><option value="arcade">Arcade</option></select></label><button id="save">Download my design</button><button id="openFile">Open a saved design</button><input id="file" hidden type="file" accept=".json"><a id="demo">Try the sample ↗</a><button id="restart">Choose another template</button><a href="/">Back to Beginning Concepts</a></div></header>
+<div id="drawer" hidden><label>What are you making?<select id="kind"><option value="website">Website</option><option value="shop">Online store</option><option value="course">Course</option><option value="arcade">Arcade</option></select></label><button id="library">My designs</button><button id="keep">Save a copy</button><button id="save">Download my design</button><button id="openFile">Open a saved design</button><input id="file" hidden type="file" accept=".json"><a id="demo">Try the sample ↗</a><button id="restart">Choose another template</button><a href="/">Back to Beginning Concepts</a></div></header>
 <main><div id="gallery"></div>
-<div id="work" hidden><aside><div class="track"><div id="progress"></div></div><div class="line"><b id="step"></b><span id="status" role="status"></span></div><div id="jump"></div><div id="controls"></div></aside>
-<section id="stage"><div class="line"><b>Live preview</b><select id="size" aria-label="Preview width"><option value="100%">Full width</option><option value="768px">Tablet</option><option value="390px">Phone</option></select><button id="expand">Expand ↗</button></div><iframe id="frame" title="Interactive design preview" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-modals"></iframe></section>
+<div id="work" hidden><aside><div class="track"><div id="progress"></div></div><div class="line"><b id="step"></b><span id="status" role="status"></span></div><div id="jump"></div><div id="controls"></div><button id="keepNow">Save a copy</button></aside>
+<section id="stage"><div class="line"><button id="tapEdit">Tap to edit</button><button id="styleNow">Styles</button><button id="stageQuote">Quote</button><select id="size" aria-label="Preview width"><option value="100%">Full width</option><option value="768px">Tablet</option><option value="390px">Phone</option></select><button id="expand">Expand ↗</button></div><div id="how" hidden>Tap an outlined area to change it. Select Test design to try links and buttons.</div><iframe id="frame" title="Interactive design preview" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-modals"></iframe></section>
 <footer><button id="back">← Back</button><button id="preview">Preview</button><button id="next" class="primary">Next →</button></footer></div>
 </main>
 <div id="toast" hidden role="status"></div>
 <button hidden id="request"></button>
-<dialog id="sample"><div class="line"><b id="sampleTitle"></b><button id="cancelSample">← Designs</button></div><iframe id="sampleFrame" title="Try this design" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-modals"></iframe><div class="line"><button id="editSample">Personalise</button><button id="useAsIs" class="primary">Get a quote</button></div></dialog>
+<dialog id="collection"><div class="line"><h2>My designs</h2><button data-dismiss>Close</button></div><p>Stored on this device. Download a copy to keep it elsewhere.</p><div id="stored"></div></dialog>
+<dialog id="sheet"><div class="line"><h2 id="sheetTitle"></h2><button data-dismiss>Cancel</button></div><form id="smallEdit"><div id="fields"></div><p id="editNote" role="status"></p><button class="primary" id="apply">Save change</button></form></dialog>
+<dialog id="compare"><div class="line"><b>Compare designs</b><button data-dismiss>Close</button></div><div id="pair"></div></dialog>
+<dialog id="palette"><div class="line"><h2>Try a new look</h2><button data-dismiss>Close</button></div><p>Your pictures and words stay in place. Use Undo to go back.</p><div id="looks"></div></dialog>
+<dialog id="sample"><div class="line"><b id="sampleTitle"></b><button id="favTry" aria-label="Save favourite">♡</button><button id="cancelSample">← Designs</button></div><iframe id="sampleFrame" title="Try this design" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-modals"></iframe><div class="line"><button id="prevTry" aria-label="Previous design">‹</button><button id="editSample">Personalise</button><button id="useAsIs" class="primary">Get a quote</button><button id="nextTry" aria-label="Next design">›</button></div></dialog>
 <dialog id="dialog"><button style="float:right" id="close">Close</button><h2 id="dtitle">Request a quote</h2>
 <form id="form"><p id="price"></p><p id="quickNote">We’ll use this example as a starting point. You can supply your own words and photos later.</p>
 <label>Your name<input required name="contact" autocomplete="name" maxlength="120"></label>
@@ -20,4 +24,4 @@
 <details><summary>Anything else you need? (optional)</summary><label>Message<textarea name="notes" maxlength="1900" placeholder="What would you like us to change?"></textarea></label></details>
 <label class="check"><input required type="checkbox">I have permission to share these files and agree to Beginning Concepts storing my design and contact details for this quote.</label><p>Send directly to Beginning Concepts. No payment or separate email is needed.</p><button class="primary" id="send">Send my request</button></form>
 <p id="message" role="status"></p><div id="result"></div></dialog>
-<script src="render.js?v=3"></script><script src="studio.js?v=3"></script></body></html>
+<script src="render.js?v=3"></script><script src="studio.js?v=4"></script></body></html>

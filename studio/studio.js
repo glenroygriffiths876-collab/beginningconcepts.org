@@ -126,15 +126,241 @@ function notify(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout
 function menu(show){$('drawer').hidden=!show;$('menu').setAttribute('aria-expanded',show)}
 $('menu').onclick=()=>menu($('drawer').hidden)
 document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)})
+const byId=id=>document.getElementById(id)
+const icons={
+ heart:'M12 21 3.2 12.2C-2 6 6 0 12 6c6-6 14 0 8.8 6.2Z',
+ search:'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0ZM15 15l6 6',
+ edit:'M4 16 17 3l4 4-13 13-5 1ZM14 6l4 4',
+ eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+ folder:'M2 6Q2 4 4 4H9L11 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z',
+ plus:'M12 4v16M4 12h16',
+ paint:'M3 5h18v7H3ZM18 12v3h-6v6',
+ arrow:'M4 12h16m-7-7 7 7-7 7'
+}
+function icon(k){return `<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`}
+let heartOnly=false,brandLogo='',editing=false,editIndex=-1,editKey='',changePhoto,activeFrame=0
+let libraryOpen=false
+const favourites={}
+function fav(){
+ if(!favourites[kind]){
+ let a=[]
+ try{a=JSON.parse(localStorage.getItem(key()+'.hearts')||'[]')}catch{}
+ favourites[kind]=new Set(Array.isArray(a)?a.filter(i=>Number.isInteger(i)&&i>=0&&i<count()):[])
+ }
+ return favourites[kind]
+}
+function count(){return {website:presets,course:subjects,shop:stores,arcade:gameSets}[kind].length}
+function flipHeart(i){
+ const set=fav()
+ if(set.has(i))set.delete(i);else set.add(i)
+ try{localStorage.setItem(key()+'.hearts',JSON.stringify([...set]))}catch{notify('Saved for this visit only.')}
+ if(!set.size)heartOnly=false
+ cards()
+}
+function nameOf(i){return {website:presets,course:subjects,shop:stores,arcade:gameSets}[kind][i][['website','arcade'].includes(kind)?0:1]}
+function updateShortlist(){
+ $('starred').innerHTML=icon('heart')+' Saved ('+fav().size+')'
+ $('starred').setAttribute('aria-pressed',heartOnly)
+ $('compareBtn').hidden=fav().size<2
+ $('headingList').textContent=heartOnly?'Your favourites':query?'Search results':group?'Matching designs':'Explore designs'
+ $('found').textContent=$('choices').querySelectorAll('article').length+' designs'
+}
+function either(i,j){
+ const ids=[...fav()]
+ $('pair').innerHTML=[i,j].map((n,side)=>`<div><div class="line"><select aria-label="Design ${side+1}" data-side="${side}">${ids.map(id=>`<option value="${id}" ${n===id?'selected':''}>${esc(nameOf(id))}</option>`).join('')}</select><button data-use="${n}">Choose</button></div><iframe title="${esc(nameOf(n))}" sandbox="allow-scripts"></iframe></div>`).join('')
+ ;[i,j].forEach((n,x)=>$('pair').querySelectorAll('iframe')[x].srcdoc=frameHTML(example(n)))
+ if(!$('compare').open)$('compare').showModal()
+}
+$('pair').onchange=e=>{
+ const ids=Array.from($('pair').querySelectorAll('select'),s=>+s.value)
+ if(ids[0]===ids[1])ids[1-Number(e.target.dataset.side)]=[...fav()].find(x=>x!==ids[0])
+ either(...ids)
+}
+$('pair').onclick=e=>{const i=e.target.closest('[data-use]')?.dataset.use;if(i!==undefined){$('compare').close();choose(+i)}}
+$('compare').onclose=()=>$('pair').replaceChildren()
+function adjacent(offset){
+ const choices=Array.from($('choices').querySelectorAll('[data-view]'),b=>+b.dataset.view)
+ if(choices.length)showTrial(choices[(choices.indexOf(trialIndex)+offset+choices.length)%choices.length])
+}
+$('prevTry').onclick=()=>adjacent(-1)
+$('nextTry').onclick=()=>adjacent(1)
+$('favTry').onclick=()=>{flipHeart(trialIndex);$('favTry').setAttribute('aria-pressed',fav().has(trialIndex))}
+document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+async function snapshots(){const a=await disk('get','bc-copies');return Array.isArray(a)?a:[]}
+let savingCopy=false
+async function archive(q=p){
+ if(savingCopy)return false
+ savingCopy=true
+ try{
+ const all=await snapshots()
+ if(all[0]&&JSON.stringify(all[0].data)===JSON.stringify(q))return true
+ if(all.length>=20)throw Error('Full')
+ all.unshift({data:q,time:Date.now()})
+ await disk('put','bc-copies',all)
+ return true
+ }catch{return false}finally{savingCopy=false}
+}
+async function keep(){
+ if(!saved)return
+ if(await archive())notify('Copy saved. Find it under My designs.')
+ else {saveFile(p,'BC-'+kind+'-'+Date.now());notify('Your copy was downloaded instead.')}
+}
+async function preserve(){
+ if(!saved)return true
+ if(await archive())return true
+ return confirm('Could not save a copy on this device. Replace the current draft anyway? Choose Cancel to download it first.')
+}
+async function collection(){
+ menu(false);$('stored').textContent='Opening…'
+ if(!$('collection').open)$('collection').showModal()
+ try{
+ const entries=await snapshots()
+ $('stored').innerHTML=entries.map(({data:q,time})=>`<article class="snapshot">${scene(q,true)}<div><b>${esc(q.brand||q.title)}</b><p>${titles[q.kind]} · ${new Date(time).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</p><div class="wrap"><button data-copy="${time}" class="primary">Open</button><button data-down="${time}">Download</button><button class="danger" data-delete="${time}">Remove</button></div></div></article>`).join('')||'<div class="box">Choose Personalise, then Save a copy. Previous drafts also appear here when you start another design of the same type.</div>'
+ }catch{$('stored').textContent='Your browser could not open local storage. You can still download your work.'}
+}
+$('stored').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return
+ const a=await snapshots(),d=b.dataset,entry=a.find(x=>x.time===Number(d.copy||d.down||d.delete))
+ if(!entry)return
+ if(d.down)return saveFile(entry.data,'BC-'+entry.time)
+ if(d.delete){if(confirm('Remove this saved copy from this device?')){await disk('put','bc-copies',a.filter(x=>x!==entry));collection()}return}
+ if(!(await preserve()))return
+ if(kind!==entry.data.kind){
+ const other=entry.data.kind,k='bc.studio.v1.'+other
+ let old=pendingDrafts.get(k)
+ try{const raw=localStorage.getItem(k);if(!old&&raw)old=raw==='disk'?await disk('get',k):JSON.parse(raw)}catch{}
+ if(valid(old)&&!await archive(old)&&!confirm('Could not save a copy. Replace the active '+titles[other]+' draft with this copy?'))return
+ }
+ persist();$('collection').close();kind=entry.data.kind;p=entry.data;reset()
+}
+$('library').onclick=collection
+$('keep').onclick=()=>{menu(false);keep()}
+$('keepNow').onclick=keep
+const themes=[
+ ['Coastal','cinema','#075c62','0',2,'grid'],['Editorial','magazine','#733c43','0',0,'plain'],['Studio','stripe','#342082','1',1,'grid'],['Garden','arch','#215241','0',2,'list'],['Cocoa','postcard','#6f3625','2',1,'plain'],['Orchid','portrait','#792855','0',2,'grid'],['City','bold','#182943','1',0,'list'],['Gallery','center','#282e36','0',0,'plain'],['Clear sky','split','#1b50a0','1',1,'grid'],['Sunset','cover','#a64018','2',2,'list']]
+function styled(i){
+ const [name,l,color,font,curve,cards]=themes[i],q={...p,color,font,curve,cards}
+ layout(q,l);return q
+}
+function looksMenu(){
+ $('looks').innerHTML=themes.map(([label],i)=>`<button data-theme="${i}">${scene(styled(i))}<b>${label}</b></button>`).join('')
+ $('palette').showModal()
+}
+$('looks').onclick=e=>{
+ const i=e.target.closest('[data-theme]')?.dataset.theme;if(i===undefined)return
+ record();p=styled(+i);$('palette').close();draw();update()
+}
+$('palette').onclose=()=>$('looks').replaceChildren()
+$('styleNow').onclick=looksMenu
+
+function toolsInside(token,scroll){
+ const css=document.createElement('style')
+ css.textContent='[data-pencil]{outline:1.5px dashed #1065ba;outline-offset:2px;cursor:pointer!important;position:relative;min-height:32px;min-width:36px;padding-right:30px!important;overflow-wrap:anywhere;border-radius:5px;box-shadow:0 0 0 3px #fff9}[data-pencil]:hover,[data-pencil]:focus{outline:3px solid #0063ef;background-color:#70aaf540}[data-pencil]::after{content:"✎";position:absolute;right:0;top:0;z-index:5;background:#114fb4;color:white;font:bold 18px system-ui;line-height:26px;text-align:center;width:26px;height:26px;border-radius:50%;border:2px solid white}[data-pencil="photo"]{position:absolute;inset:auto 14px 14px auto!important;color:white!important;background:#102a43!important;padding:12px!important;z-index:5}[data-pencil="photo"]::after{display:none}main{position:relative}#list article{padding:18px!important}#list article img{pointer-events:none}'
+ document.head.append(css)
+ const mark=(el,key,index=-1)=>{
+ if(!el)return
+ el.dataset.pencil=key;el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Edit '+key)
+ function change(e){e.preventDefault();e.stopPropagation();parent.postMessage({token,key,index,y:window.scrollY},'*')}
+ el.addEventListener('click',change,true)
+ el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key))change(e)})
+ }
+ for(const [sel,key] of [['header strong','brand'],['.intro small','tag'],['h1','title'],['.intro p','description'],['#go','button'],['footer b','footer'],['.cert h2','cert'],['.cert h2:nth-of-type(2)','learner'],['.cert h3','title']])mark(document.querySelector(sel),key)
+ const main=document.querySelector('main')
+ const photo=document.createElement('button');photo.textContent='Change picture';main.append(photo);mark(photo,'photo')
+ document.querySelectorAll('#list .grid article').forEach((el,i)=>mark(el,'item',i))
+ const course=document.querySelector('#list form')
+ if(course){
+ const current=document.querySelector('#list progress').value-1
+ mark(document.querySelector('#list h2'),'item',current)
+ mark(document.querySelector('#list article'),'item',current)
+ mark(course,'item',current)
+ const outline=document.querySelector('details')
+ if(outline){
+ outline.open=true
+ outline.querySelectorAll('li').forEach((row,i)=>{row.style.margin='12px 0';mark(row,'item',i)})
+ }
+ }
+ else mark(document.querySelector('#list h2'),'heading')
+ if(scroll)window.addEventListener('load',()=>window.scrollTo(0,scroll))
+}
+let yKeep=0
+function toggleEdits(){
+ editing=!editing;yKeep=0
+ refreshTool()
+}
+function refreshTool(){
+ $('tapEdit').setAttribute('aria-pressed',editing)
+ $('tapEdit').innerHTML=editing?icon('eye')+' Test design':icon('edit')+' Tap to edit'
+ $('how').hidden=!editing
+ update()
+}
+$('tapEdit').onclick=toggleEdits
+$('stageQuote').onclick=()=>{if(editing){editing=false;refreshTool()}if(document.body.classList.contains('wide'))expand();$('request').click()}
+const copyNames={brand:'Name and logo',tag:'Small heading',title:'Headline',description:'Introduction',button:'Main button',footer:'Footer',photo:'Cover picture',heading:'Section heading',cert:'Certificate title',learner:'Sample learner name',item:'Edit details'}
+window.addEventListener('message',event=>{
+ const v=event.data
+ if(!editing||inGallery||event.source!==$('frame').contentWindow||!v||v.token!==activeFrame||!Object.hasOwn(copyNames,v.key)||$('sheet').open)return
+ if(v.key==='item'&&(!Number.isInteger(v.index)||!p.items[v.index]||kind==='arcade')){if(kind==='arcade'){editing=false;if(document.body.classList.contains('wide'))expand();go(2);refreshTool()}return}
+ yKeep=Number(v.y)||0;editKey=v.key;editIndex=v.key==='item'?v.index:-1;changePhoto=undefined
+ $('sheetTitle').textContent=copyNames[v.key]
+ $('apply').disabled=false;$('editNote').textContent=''
+ const i=editIndex, f=(k,label,t='')=>field(k,label,t,i)
+ let html=''
+ if(i>=0)html=f('title',kind==='shop'?'Product name':kind==='course'?'Lesson name':'Title')+f('text','Description','area')+(kind==='shop'?f('price','Price in J$','number'):'')
+ else if(editKey==='photo')html=''
+ else html=f(editKey,copyNames[editKey],editKey==='description'?'area':'')+(editKey==='button'&&kind==='website'?f('url','Open this link (optional)','url'):'')
+ if(i>=0&&kind==='course')html+=f('module','Module')+f('question','Quiz question (optional)')+f('options','Answers, one per line','area')+f('correct','Number of the correct answer','number')
+ if(i>=0||['brand','photo'].includes(editKey)){
+ const logo=editKey==='brand'
+ html+=`<label class="upload">${icon('plus')} ${logo?'Choose logo':'Choose a photo'}<input id="uploadNow" type="file" accept="image/*"></label><div id="chosenPic"></div>`
+ if(!logo)html+=`<div class="photos">${photos.map((name,n)=>`<button type="button" data-pic="${n}" aria-label="${esc(name)}"><img alt="" src="photos/${n}.webp"></button>`).join('')}</div>`
+ }
+ $('fields').innerHTML=html
+ $('sheet').showModal();$('sheet').scrollTop=0
+ const t=$('fields').querySelector('[data-key]');if(t){t.focus();t.select()}
+})
+$('fields').onclick=e=>{
+ const b=e.target.closest('[data-pic]');if(!b)return
+ changePhoto=+b.dataset.pic
+ $('fields').querySelectorAll('[data-pic]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ $('editNote').textContent=photos[changePhoto]+' selected'
+}
+$('fields').onchange=async e=>{
+ const el=e.target;if(el.id!=='uploadNow'||!el.files.length)return
+ $('apply').disabled=true;$('editNote').textContent='Preparing your picture…'
+ try{
+ const data=await upload(el.files[0],false)
+ if(!el.isConnected)return
+ changePhoto=data
+ $('chosenPic').innerHTML=`<img alt="Selected picture" src="${data}">`
+ $('editNote').textContent='Picture ready'
+ $('fields').querySelectorAll('[data-pic]').forEach(x=>x.setAttribute('aria-pressed',false))
+ }catch{$('editNote').textContent='Could not open this picture. Try a smaller JPEG or PNG.'}
+ finally{if(el.isConnected)$('apply').disabled=false}
+}
+$('smallEdit').onsubmit=e=>{
+ e.preventDefault()
+ const fields=[...$('fields').querySelectorAll('[data-key]')]
+ if(fields.some(el=>['title','brand','price'].includes(el.dataset.key)&&!el.value.trim())){$('editNote').textContent='Please fill in the name or price.';return}
+ record()
+ const item=editIndex<0?p:p.items[editIndex]
+ fields.forEach(el=>item[el.dataset.key]=el.value)
+ if(typeof changePhoto==='number'){item.tile=changePhoto;delete item.photo}
+ if(typeof changePhoto==='string')item[editKey==='brand'?'logo':'photo']=changePhoto
+ $('sheet').close();draw();update()
+}
+$('sheet').onclose=()=>$('fields').replaceChildren()
+
+
 let query='',own='',trial=null,trialIndex=-1
 function gallery(){
- inGallery=true;menu(false);$('work').hidden=true;$('gallery').hidden=false;$('undo').hidden=$('redo').hidden=true;$('save').hidden=!saved;$('restart').hidden=true
+ inGallery=true;editing=false;$('keep').hidden=!saved;menu(false);$('work').hidden=true;$('gallery').hidden=false;$('undo').hidden=$('redo').hidden=true;$('save').hidden=!saved;$('restart').hidden=true
  const name=titles[kind]
  $('gallery').innerHTML=`<div class="switcher">${Object.entries(titles).map(([v,t])=>`<button aria-pressed="${v===kind}" data-kind="${v}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
  ${saved?`<div class="resume"><span>Continue your design<br><b>${esc(p.brand||p.title)}</b></span><button class="primary" id="resume">Continue →</button></div>`:''}
- <div class="introbox"><div><h1>${kind==='arcade'?'Pick your games.':kind==='course'?'What will you teach?':kind==='shop'?'What do you sell?':'Find your style.'}</h1><p>Tap a design to see it in full. Request it as it is or change any details first.</p><a href="/${samples[kind]}/" target="_blank" rel="noopener">${kind==='arcade'?'Play the games':'Try a sample '+name} ↗</a></div><div><label>See your name on the designs<input id="own" value="${esc(own)}" placeholder="Your business name (optional)" maxlength="120"></label></div></div>
- ${kind!=='arcade'?`<input type="search" id="find" aria-label="Find a design" placeholder="${kind==='website'?'Search for bakery, taxi, hotel…':'Search designs…'}" value="${esc(query)}">`:''}
- <div id="filters" class="wrap filters"></div><div class="cards" id="choices"></div><div id="lastRef"></div>`
+ <div class="welcome"><div><small>BEGINNING CONCEPTS &nbsp; / &nbsp; DESIGN STUDIO</small><h1>${kind==='website'?'Your business, online.':kind==='course'?'Share what you know.':kind==='shop'?'Open your storefront.':'Build your arcade.'}</h1><p>Pick a design. Make it yours or ask us to finish it.</p><a href="/${samples[kind]}/" target="_blank" rel="noopener">${kind==='arcade'?'Play the games':'Try a sample '+name} ↗</a></div><div class="personal"><label for="own">Try your name on every design</label><input id="own" value="${esc(own)}" placeholder="Enter a business name" maxlength="120"></div></div>
+ <div class="shelf"><div class="search">${icon('search')}<input type="search" id="find" aria-label="Find a design" placeholder="${kind==='website'?'Search bakery, taxi, hotel…':'Search '+name+' designs'}" value="${esc(query)}"></div><button id="starred"></button><button id="compareBtn" class="primary">Compare</button><button id="mine">${icon('folder')} My designs</button></div>
+  <div id="filters" class="wrap filters"></div><div class="line catalogue"><h2 id="headingList"></h2><small id="found"></small></div><div class="cards" id="choices"></div><div id="lastRef"></div>`
  cards()
  try{const ref=localStorage.getItem(key()+'.receipt');if(/^BC-[A-Z]{3}-[A-F0-9]{12}$/.test(ref))$('lastRef').textContent='Last confirmed request on this device · '+ref}catch{}
 }
@@ -149,29 +375,33 @@ function cards(){
  $('filters').innerHTML=kind==='website'?groups.map(([label],i)=>`<button data-group="${i}" aria-pressed="${i===group}">${label}</button>`).join(''):''
  const hints={0:'excursion tourism',1:'pastry cakes cupcakes',2:'salon nails hair',3:'doctor clinic healthcare',4:'real estate rental',5:'business professional',6:'nonprofit',7:'school',8:'photographer',10:'builder contractor',11:'food jerk',12:'gym trainer',13:'shop bags',16:'airbnb rental villa',20:'gardener',24:'hair salon barber',25:'taxi bus transport driver cab',26:'travel accommodation',28:'flowers',30:'clothes boutique',31:'car mechanic garage',32:'band artist musician',33:'worship ministry pastor',35:'massage',37:'jewelry',38:'electrician',39:'accountant finance'}
  $('choices').innerHTML=choices.map((a,i)=>{
+ if(heartOnly&&!fav().has(i))return ''
  if(group&&!groups[group][1].includes(i))return ''
  if(query&&!(a.join(' ')+' '+(kind==='website'?hints[i]||'':'')).toLowerCase().includes(query.toLowerCase().trim()))return ''
  const q=example(i),label=kind==='arcade'||kind==='website'?a[0]:a[1]
- return `<article class="design"><button class="template" data-view="${i}" aria-label="Preview ${esc(label)}">${scene(q)}<div class="cardfoot">${esc(label)}<b>Preview ↗</b></div></button><button class="custom" data-start="${i}">Personalise →</button></article>`
+ return `<article class="design"><button class="love" aria-label="Favourite ${esc(label)}" data-fav="${i}" aria-pressed="${fav().has(i)}">${icon('heart')}</button><button class="template" data-view="${i}" aria-label="Preview ${esc(label)}">${scene(q)}<div class="cardfoot">${esc(label)}<b>${icon('eye')} Preview</b></div></button><button class="custom" data-start="${i}">${icon('edit')} Personalise</button></article>`
  }).join('')||'<div class="box"><h3>No matching designs yet</h3><p>You can change the pictures and wording on any design.</p><button id="resetSearch">Show all designs</button></div>'
+ updateShortlist()
 }
 $('gallery').oninput=e=>{
- if(e.target.id==='find'){query=e.target.value;group=0;cards()}
+ if(e.target.id==='find'){heartOnly=false;query=e.target.value;group=0;cards()}
  if(e.target.id==='own'){own=e.target.value;cards()}
 }
 function frameHTML(q){
  const data=JSON.stringify(q).replaceAll('<','\\u003c')
- return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body><script>(${render.toString()})(${data})<\/script>`
+ return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body><script>(${render.toString()})(${data});${editing?`(${toolsInside.toString()})(${activeFrame},${Number(yKeep)||0})`:''}<\/script>`
 }
 function showTrial(i){
  trialIndex=i;trial=example(i)
+ $('prevTry').hidden=$('nextTry').hidden=$('choices').querySelectorAll('[data-view]').length<2
+ $('favTry').innerHTML=icon('heart');$('favTry').setAttribute('aria-pressed',fav().has(i))
  $('sampleFrame').srcdoc=frameHTML(trial)
  $('sampleTitle').textContent=trial.brand||'Blank canvas'
  $('useAsIs').hidden=!trial.title
  if(!$('sample').open)$('sample').showModal()
 }
-function choose(i){
- if(saved&&!confirm('Replace your current '+titles[kind]+' draft? Use Undo to restore it during this visit.'))return
+async function choose(i){
+ if(saved&&!(await preserve()))return
  if(saved)record()
  p=example(i);saved=true;$('sample').close();go(0)
 }
@@ -181,10 +411,16 @@ $('useAsIs').onclick=()=>ask(trial,true)
 $('gallery').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset
+ if(b.id==='mine')return collection()
+ if(d.fav!==undefined){flipHeart(+d.fav);return}
+ if(b.id==='compareBtn')return either(...[...fav()].slice(0,2))
+ if(b.id==='starred'){
+ if(!fav().size){notify('Tap the heart on a design to save it here.');return}
+ query='';$('find').value='';group=0;heartOnly=!heartOnly;cards();return}
  if(d.kind){if(d.kind!==kind){persist();kind=d.kind;loadDraft();window.scrollTo(0,0)}return}
  if(d.view!==undefined)return showTrial(+d.view)
  if(d.start!==undefined)return choose(+d.start)
- if(d.group!==undefined||b.id==='resetSearch'){group=+d.group||0;query='';$('find').value='';cards();return}
+ if(d.group!==undefined||b.id==='resetSearch'){heartOnly=false;group=+d.group||0;query='';$('find').value='';cards();return}
  if(b.id==='resume')go(0)
 }
 
@@ -224,7 +460,7 @@ function persist(){
  }
 }
 async function loadDraft(){
- query='';own='';clearTimeout(timer)
+ query='';heartOnly=false;clearTimeout(timer)
  const k=key()
  p=fresh(kind);saved=false;group=0
  let q=pendingDrafts.get(k)
@@ -241,8 +477,8 @@ async function loadDraft(){
 
 function reset(edit=true){
  menu(false);historyBack=[];future=[];tab=0;last='';$('kind').value=kind;$('demo').href='/'+samples[kind]+'/';$('demo').target='_blank'
- history.replaceState(null,'','?v=3&type='+kind)
- if(edit){saved=true;go(0)}else gallery()
+ history.replaceState(null,'','?v=4&type='+kind)
+ editing=false;heartOnly=false;if(edit){saved=true;go(0)}else gallery()
 }
 function steps(){return ['Name','Look',{shop:'Products',course:'Lessons',arcade:'Games',website:'Sections'}[kind],...(kind==='course'?['Certificate']:[]),'Review']}
 function go(i){
@@ -257,7 +493,7 @@ $('next').onclick=()=>{if(tab===steps().length-1)return $('request').click()
  if(!checkStep())return; if(tab===2&&!p.items.length){notify('Please add at least one item first.');return}
  go(tab+1)}
 $('jump').onclick=e=>{const n=e.target.dataset.step;if(n!==undefined&&(+n<=tab||checkStep()))go(+n)}
-function expand(){const wide=document.body.classList.toggle('wide');$('expand').textContent=wide?'← Keep editing':'Expand ↗';update()}
+function expand(){const wide=document.body.classList.toggle('wide');$('expand').textContent=wide?'Done':'Expand ↗';editing=false;refreshTool()}
 $('expand').onclick=$('preview').onclick=expand
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);if(document.body.classList.contains('wide'))expand()}})
 
@@ -270,10 +506,15 @@ function move(a,b){if(!a.length)return;b.push(p);p=a.pop();last='';draw();update
 $('undo').onclick=()=>move(historyBack,future)
 $('redo').onclick=()=>move(future,historyBack)
 function update(){
- mini();revision++;$('undo').disabled=!historyBack.length;$('redo').disabled=!future.length
+ mini();revision++;activeFrame=revision
+ $('how').hidden=!editing
+ $('tapEdit').setAttribute('aria-pressed',editing)
+ $('tapEdit').textContent=editing?'Test design':'Tap to edit'
+ $('keep').hidden=!saved
+ $('keepNow').innerHTML=icon('folder')+' Save a copy';$('undo').disabled=!historyBack.length;$('redo').disabled=!future.length
  clearTimeout(timer);timer=setTimeout(persist,350)
  const data=JSON.stringify({...p,startLesson:0,showCert:kind==='course'&&tab===3}).replaceAll('<','\\u003c')
- $('frame').srcdoc=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body><script>(${render.toString()})(${data})<\/script>`
+ $('frame').srcdoc=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body><script>(${render.toString()})(${data});${editing?`(${toolsInside.toString()})(${activeFrame},${Number(yKeep)||0})`:''}<\/script>`
 }
 window.addEventListener('pagehide',persist)
 $('kind').onchange=e=>{persist();kind=e.target.value;loadDraft()}
@@ -323,7 +564,7 @@ function draw(){
  }else{
  h=`<h2>Ready for a quote?</h2><p>Check your design and tell us what else you need. You can ask for changes later.</p><div class="box"><strong>${esc(p.brand)}</strong><p>${esc(p.title)}</p><button id="review">Preview my ${titles[kind]} ↗</button></div><h3>Optional extras</h3><p>We’ll price these separately before development.</p>`+options[kind].map((t,i)=>`<label class="check"><input type="checkbox" data-feature="${i}" ${p.features.includes(t)?'checked':''}>${t}</label>`).join('')+'<h3>Change something?</h3><div class="wrap">'+names.slice(0,-1).map((t,i)=>`<button data-jump="${i}">${t}</button>`).join('')+'</div><p>Get a quote to send your design to Beginning Concepts. No payment is required.</p>'
  }
- $('controls').innerHTML=h
+ $('controls').innerHTML=(tab===0?'<button id="direct">'+icon('edit')+' Edit on the design</button>':'')+(tab===1?'<button id="chooseStyle">'+icon('paint')+' Try a complete style</button>':'')+h
 }
 
 async function upload(file,pdf){
@@ -336,6 +577,8 @@ async function upload(file,pdf){
 $('controls').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset,i=+d.i
+ if(b.id==='direct'){if(!document.body.classList.contains('wide'))expand();toggleEdits();return}
+ if(b.id==='chooseStyle')return looksMenu()
  if(b.id==='review')return expand()
  if(d.jump!==undefined)return go(+d.jump)
  if(d.choice){
@@ -463,7 +706,7 @@ $('file').onchange=async e=>{
  try{
  if(f.size>24000000)throw Error()
  const q=JSON.parse(await f.text());if(!valid(q))throw Error()
- if(!confirm('Replace your saved '+q.kind+' draft with this project?'))return
+ if(kind===q.kind){if(!(await preserve()))return}else if(!confirm('Open this saved '+q.kind+' design in place of its current draft?'))return
  persist();kind=q.kind;for(const k of ['contact','phone','email','notes','ref','showCert'])delete q[k]
  p=q;reset()
  }catch{alert('Choose a valid Beginning Concepts project JSON file under 24 MB.')}
