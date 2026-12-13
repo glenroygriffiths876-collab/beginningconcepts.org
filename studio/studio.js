@@ -483,10 +483,10 @@ async function loadDraft(){
 
 function reset(edit=true){
  menu(false);historyBack=[];future=[];tab=0;last='';$('kind').value=kind;$('demo').href='/'+samples[kind]+'/';$('demo').target='_blank'
- history.replaceState(null,'','?v=5&type='+kind)
+ history.replaceState(null,'','?v=7&type='+kind)
  editing=false;heartOnly=false;if(edit){saved=true;go(0)}else gallery()
 }
-function steps(){return ['Name','Look',{shop:'Products',course:'Lessons',arcade:'Games',website:'Sections'}[kind],...(kind==='course'?['Certificate']:[]),'Review']}
+function steps(){return ['Name','Look',{shop:'Products',course:'Lessons',arcade:'Games',website:'Sections'}[kind],...(kind==='course'?['Reading library','Certificate']:[]),'Review']}
 function go(i){
  menu(false);inGallery=false;tab=i;selected=0;$('work').hidden=false;$('gallery').hidden=true
  for(const id of ['save','undo','redo','restart'])$(id).hidden=false
@@ -506,7 +506,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);if(docu
 function record(id=''){
  if(!id||last!==id||Date.now()-lastTime>750){historyBack.push(p);if(historyBack.length>24)historyBack.shift()}
  last=id;lastTime=Date.now();future=[]
- p={...p,items:p.items.map(x=>({...x}))}
+ p={...p,items:p.items.map(x=>({...x})),...(p.library?{library:p.library.map(x=>({...x}))}:{})}
 }
 function move(a,b){if(!a.length)return;b.push(p);p=a.pop();last='';draw();update()}
 $('undo').onclick=()=>move(historyBack,future)
@@ -519,7 +519,7 @@ function update(){
  $('keep').hidden=!saved
  $('keepNow').innerHTML=icon('folder')+' Save a copy';$('undo').disabled=!historyBack.length;$('redo').disabled=!future.length
  clearTimeout(timer);timer=setTimeout(persist,350)
- const data=JSON.stringify({...p,startLesson:kind==='course'?selected:0,editingCourse:kind==='course'&&editing&&tab===2,showCert:kind==='course'&&tab===3}).replaceAll('<','\\u003c')
+ const data=JSON.stringify({...p,startLesson:kind==='course'?selected:0,editingCourse:kind==='course'&&editing&&tab===2,showLibrary:kind==='course'&&tab===3,showCert:kind==='course'&&tab===4}).replaceAll('<','\\u003c')
  $('frame').srcdoc=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body><script>(${render.toString()})(${data});${editing?`(${toolsInside.toString()})(${activeFrame},${Number(yKeep)||0})`:''}<\/script>`
 }
 window.addEventListener('pagehide',persist)
@@ -561,11 +561,13 @@ function draw(){
  h+=p.items.map((r,i)=>{
  const f=(k,t,y)=>field(k,t,y,i),ans=String(r.options||'').split('\n')
  const quiz=course?`<details ${r.question?'open':''}><summary>Quiz question (optional)</summary>${f('question','Ask a question')}<p>Tick the correct answer.</p>${Array.from({length:Math.max(2,ans.length)},(_,j)=>`<div class="line"><input type="radio" aria-label="Mark answer ${j+1} correct" name="right${i}" data-key="correct" data-i="${i}" value="${j+1}" ${r.correct==j+1?'checked':''}><input style="width:90%" aria-label="Answer ${j+1}" placeholder="Answer ${j+1}" value="${esc(ans[j])}" data-answer="${j}" data-i="${i}"></div>`).join('')}<div class="wrap"><button data-op="answer" data-i="${i}">+ Answer</button><button data-op="true" data-i="${i}">True / False</button><button data-op="clearQuiz" data-i="${i}">Clear quiz</button></div></details>`:''
- return `<details data-row="${i}" class="rowedit" ${selected===i?'open':''}><summary>${i+1}. ${esc(r.title||'New '+unit)}</summary>${kind==='website'?f('type','What is this section for?', [['text','Service or information'],['faq','Frequently asked question'],['quote','Customer review']]):''}${f('title',shop?'Product name':course?'Lesson name':r.type==='faq'?'Question':r.type==='quote'?'Customer name':'Section name')}${shop?f('price','Price in Jamaican dollars','number'):''}${f('text',course?'What should the learner read?':r.type==='faq'?'Answer':r.type==='quote'?'What did they say?':'Description','area')}${pick('photo','a picture',i)}${Number.isInteger(r.tile)&&!r.photo?`<button class="removeStock" data-op="stock" data-i="${i}">Remove sample picture</button>`:''}${kind==='website'?box('Add a price or link',f('amount','Price or short note')+f('action','Link text')+f('link','Web address (https://)','url')):''}${quiz}${box('More options',f('module',course?'Module name':shop?'Category':'Small heading')+f('video','Video link (https://)','url')+(course?pick('pdf','a PDF',i):'')+`<div class="wrap"><button data-op="up" data-i="${i}" ${i?'':'disabled'}>↑ Up</button><button data-op="down" data-i="${i}" ${i===p.items.length-1?'disabled':''}>↓ Down</button><button data-op="copy" data-i="${i}">Duplicate</button></div>`)}<button class="danger" data-op="delete" data-i="${i}">Remove ${unit}</button></details>`
+ return `<details data-row="${i}" class="rowedit" ${selected===i?'open':''}><summary>${i+1}. ${esc(r.title||'New '+unit)}</summary>${kind==='website'?f('type','What is this section for?', [['text','Service or information'],['faq','Frequently asked question'],['quote','Customer review']]):''}${f('title',shop?'Product name':course?'Lesson name':r.type==='faq'?'Question':r.type==='quote'?'Customer name':'Section name')}${shop?f('price','Price in Jamaican dollars','number'):''}${f('text',course?'What should the learner read?':r.type==='faq'?'Answer':r.type==='quote'?'What did they say?':'Description','area')}${pick('photo','a picture',i)}${Number.isInteger(r.tile)&&!r.photo?`<button class="removeStock" data-op="stock" data-i="${i}">Remove sample picture</button>`:''}${kind==='website'?box('Add a price or link',f('amount','Price or short note')+f('action','Link text')+f('link','Web address (https://)','url')):''}${quiz}${box('More options',f('module',course?'Module name':shop?'Category':'Small heading')+f('video','Video link (https://)','url')+(course?pick('pdf','a lesson PDF',i)+f('readingId','Assigned library document',[['','None'],...(p.library||[]).map(d=>[d.id,d.title])])+f('readingPages','Assigned pages (e.g. 25–32)'):'')+`<div class="wrap"><button data-op="up" data-i="${i}" ${i?'':'disabled'}>↑ Up</button><button data-op="down" data-i="${i}" ${i===p.items.length-1?'disabled':''}>↓ Down</button><button data-op="copy" data-i="${i}">Duplicate</button></div>`)}<button class="danger" data-op="delete" data-i="${i}">Remove ${unit}</button></details>`
  }).join('')+`<button id="add">＋ Add a ${unit}</button>`
  h+=course?box('Quiz settings',field('pass','Pass mark (%)','number')+field('tries','How many attempts?','number')):field('heading','Heading above the '+unit+'s')
  if(shop)h+=field('delivery','How will customers get their items?')+field('payment','How can customers pay?')
  }else if(course&&tab===3){
+ h='<h2>Reading library</h2><p>Upload your main manual, required references and supplementary reading. These are separate from lessons. Each PDF can be viewed, searched, listened to and downloaded in the course reader.</p><label class="upload">＋ Add PDF manual (up to 25 MB each)<input id="libraryUpload" type="file" accept="application/pdf" multiple></label><p>Up to 40 MB of PDF files per draft. Larger collections can be hosted during project handover. Save a copy of your design before leaving this device.</p>'+ (p.library||[]).map((r,i)=>`<div class="box"><strong>${esc(r.filename||r.title)}</strong><label>Display title<input data-lib="${i}" data-lib-key="title" value="${esc(r.title)}" maxlength="160"></label><label>Reading type<select data-lib="${i}" data-lib-key="kind">${['Main manual','Required reading','Supplementary reading'].map(k=>`<option ${k===r.kind?'selected':''}>${k}</option>`).join('')}</select></label><label>Reading pages (optional)<input data-lib="${i}" data-lib-key="pages" value="${esc(r.pages||'')}" placeholder="e.g. 25–32"></label><label>Instructions<textarea data-lib="${i}" data-lib-key="note" rows="2" maxlength="1500">${esc(r.note||'')}</textarea></label><button data-remove-lib="${i}">Remove PDF</button></div>`).join('')+'<p>Open the learner preview to try the reading library.</p>'
+ }else if(course&&tab===4){
  h='<h2>Design a certificate</h2><p>Choose a style and add your details. Tap Preview to see the full sample.</p><div id="mini"></div>'+buttons('border',[['classic','Classic'],['modern','Modern'],['seal','Gold'],['night','Midnight'],['ribbon','Ribbon']])+field('cert','Certificate title')+field('wording','Words above the name')+field('learner','Sample learner name')+field('signer','Who signs it?')+pick('signature','a sample signature')
  }else{
  h=`<h2>Ready for a quote?</h2><p>Check your design and tell us what else you need. You can ask for changes later.</p><div class="box"><strong>${esc(p.brand)}</strong><p>${esc(p.title)}</p><button id="review">Preview my ${titles[kind]} ↗</button></div><h3>Optional extras</h3><p>We’ll price these separately before development.</p>`+options[kind].map((t,i)=>`<label class="check"><input type="checkbox" data-feature="${i}" ${p.features.includes(t)?'checked':''}>${t}</label>`).join('')+'<h3>Change something?</h3><div class="wrap">'+names.slice(0,-1).map((t,i)=>`<button data-jump="${i}">${t}</button>`).join('')+'</div><p>Get a quote to send your design to Beginning Concepts. No payment is required.</p>'
@@ -573,9 +575,10 @@ function draw(){
  $('controls').innerHTML=(tab===0?'<button id="direct">'+icon('edit')+' Edit on the design</button>':'')+(tab===1?'<button id="chooseStyle">'+icon('paint')+' Try a complete style</button>':'')+h
 }
 
+function pdfBytes(q){return [...(q.library||[]),...(q.items||[])].reduce((sum,r)=>sum+Math.floor(String(r.pdf||'').length*.75),0)}
 async function upload(file,pdf){
- if(file.size>(pdf?4000000:15000000))throw Error('Choose an image under 15 MB or PDF under 4 MB.')
- if(pdf){if(file.type!=='application/pdf'||await file.slice(0,5).text()!=='%PDF-')throw Error('Choose a PDF.');return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}
+ if(file.size>(pdf?25000000:15000000))throw Error('Choose an image under 15 MB or PDF under 25 MB.')
+ if(pdf){if(await file.slice(0,5).text()!=='%PDF-')throw Error('Choose a PDF.');return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}
  const b=await createImageBitmap(file),scale=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas')
  c.width=Math.max(1,b.width*scale);c.height=Math.max(1,b.height*scale);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close()
  return c.toDataURL(file.type==='image/png'&&(file.size<750000||!pdf&&file.size<1500000)?'image/png':'image/jpeg',.8)
@@ -583,6 +586,7 @@ async function upload(file,pdf){
 $('controls').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset,i=+d.i
+ if(d.removeLib!==undefined){record();const removed=p.library.splice(+d.removeLib,1)[0];p.items.forEach(r=>{if(r.readingId===removed.id){delete r.readingId;delete r.readingPages}});draw();update();return}
  if(b.id==='direct'){if(!document.body.classList.contains('wide'))expand();toggleEdits();return}
  if(b.id==='chooseStyle')return looksMenu()
  if(b.id==='review')return expand()
@@ -617,7 +621,9 @@ $('controls').onclick=e=>{
 }
 $('controls').oninput=async e=>{
  const t=e.target,d=t.dataset,i=+d.i
- if(d.feature!==undefined){record();const v=options[kind][+d.feature];p.features=t.checked?[...p.features,v]:p.features.filter(x=>x!==v)}
+ if(t.id==='libraryUpload'){const files=[...t.files];if(!files.length)return;const target=p;const prepared=[];let size=pdfBytes(p);$('next').disabled=true;try{for(const file of files){if(size+file.size>40000000)throw Error('PDF collection exceeds 40 MB. Use a smaller file or arrange large-document hosting with us.');const pdf=await upload(file,true);prepared.push({id:crypto.randomUUID(),title:file.name.replace(/\.pdf$/i,''),filename:file.name,kind:(p.library||[]).length+prepared.length===0?'Main manual':'Supplementary reading',pdf});size+=file.size}if(p!==target||!t.isConnected)throw Error('Draft changed; select the files again.');record();p.library=[...(p.library||[]),...prepared];draw();notify('Reading materials added');}catch(err){notify(err.message||'Could not add PDFs');return}finally{$('next').disabled=false}}
+ else if(d.lib!==undefined){record('library'+d.lib+d.libKey);p.library[+d.lib][d.libKey]=t.value}
+ else if(d.feature!==undefined){record();const v=options[kind][+d.feature];p.features=t.checked?[...p.features,v]:p.features.filter(x=>x!==v)}
  else if(d.game!==undefined){record();const title=games[+d.game];p.items=t.checked?[...p.items,{title,text:gameNotes[+d.game]}]:p.items.filter(x=>x.title!==title)}
  else if(d.answer!==undefined){record(i+'answer'+d.answer);const a=String(p.items[i].options||'').split('\n');a[+d.answer]=t.value;p.items[i].options=a.join('\n')}
  else if(d.key){
@@ -626,7 +632,7 @@ $('controls').oninput=async e=>{
  if(!t.files[0])return
  const rev=revision
  $('next').disabled=true;notify('Preparing file…')
- try{v=await upload(t.files[0],d.key==='pdf');if(rev!==revision||!t.isConnected)throw Error('The draft changed. Select your file again.')}catch(err){notify(err.message||'Could not open file');return}finally{$('next').disabled=false}
+ try{if(d.key==='pdf'&&pdfBytes(p)-Math.floor(String(p.items[i]?.pdf||'').length*0.75)+t.files[0].size>40000000)throw Error('PDF collection exceeds 40 MB.');v=await upload(t.files[0],d.key==='pdf');if(rev!==revision||!t.isConnected)throw Error('The draft changed. Select your file again.')}catch(err){notify(err.message||'Could not open file');return}finally{$('next').disabled=false}
  }
  record(i+d.key);(i<0?p:p.items[i])[d.key]=v
  if(d.key==='type'){selected=i;draw()}
@@ -637,7 +643,7 @@ $('controls').oninput=async e=>{
 }
 function mini(){
  if(!$('mini'))return
- $('mini').innerHTML=tab===3?`<div class="award ${['modern','seal','night','ribbon'].includes(p.border)?p.border:''}" style="--t:${safe(p.color)}"><small>${esc(p.brand)}</small><h3>${esc(p.cert)}</h3>${esc(p.wording)}<strong>${esc(p.learner)}</strong>${esc(p.title)}</div>`:scene(p,true)
+ $('mini').innerHTML=kind==='course'&&tab===4?`<div class="award ${['modern','seal','night','ribbon'].includes(p.border)?p.border:''}" style="--t:${safe(p.color)}"><small>${esc(p.brand)}</small><h3>${esc(p.cert)}</h3>${esc(p.wording)}<strong>${esc(p.learner)}</strong>${esc(p.title)}</div>`:scene(p,true)
 }
 
 function checkStep(){
@@ -730,7 +736,7 @@ let classicRequest=null
 function ask(q,asIs=false){
  project=q;quick=asIs
  $('dtitle').textContent=q.kind==='website'?'Request this website':q.kind==='shop'?'Request this store':'Request a quote'
- $('sitePlan').hidden=!['website','shop'].includes(q.kind)
+ $('sitePlan').hidden=!['website','shop','course'].includes(q.kind)
  $('domainPlan').onchange();$('designPlan').onchange()
  $('quickNote').textContent=q===classicRequest?'We’ll use the sample website as your starting point. Your demo photos stay on your device. You can send them later.':'We’ll use this example as a starting point. You can supply your own words and photos later.'
  form.hidden=false;$('close').textContent='Close';$('result').replaceChildren();$('message').textContent=''
@@ -750,7 +756,7 @@ $('dialog').oncancel=e=>{if($('send').disabled)e.preventDefault()}
 function receipt(ref,q){
  $('dtitle').textContent='Request saved ✓';$('close').textContent='Done'
  form.hidden=true
- $('message').textContent='Beginning Concepts has your design and contact details. You’re finished. No email is needed.'
+ $('message').textContent=q.kind==='course'&&pdfBytes(q)>5000000?'Your quote request and reading-library details were saved. Large PDFs remain in your design. Save your complete design below for secure transfer during handover.':'Beginning Concepts has your design and contact details. You’re finished. No email is needed.'
  $('result').innerHTML=`<div class="ticket">Your reference<strong>${esc(ref)}</strong><span>${esc(q.brand)}</span></div><p>Keep this number for questions about your quote. No payment has been taken.</p><button id="copyRef">Copy reference</button><button id="downloadRef">Save my design</button>`
  $('copyRef').onclick=async()=>{try{await navigator.clipboard.writeText(ref);$('copyRef').textContent='Copied ✓'}catch{$('copyRef').textContent='Press and hold the reference to copy'}}
  $('downloadRef').onclick=()=>saveFile({...project,ref},ref)
@@ -777,10 +783,15 @@ form.onsubmit=async e=>{
  }
  fields.notes=[...brief,fields.notes].filter(Boolean).join('\n')
  const q={...project,...fields}
- const raw=JSON.stringify(q)
+ // Quotes can carry reading metadata without trying to transfer large client manuals through the 12 MB intake.
+ let submitted=q;
+ if(q.kind==='course'&&pdfBytes(q)>5000000){
+ submitted={...q,library:(q.library||[]).map(({pdf,...m})=>({...m,pendingTransfer:!!pdf})),items:q.items.map(({pdf,...m})=>({...m,pendingPdfTransfer:!!pdf})),notes:[q.notes,'Large PDF files retained in the downloadable course design. Arrange secure transfer during handover.'].filter(Boolean).join('\n')};
+ }
+ const raw=JSON.stringify(submitted)
  if(lastBody===raw&&confirmed){receipt(confirmed,q);return}
  if(raw!==lastBody){lastBody=raw;lastToken=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');confirmed=''}
- const body=JSON.stringify({...q,requestToken:lastToken})
+ const body=JSON.stringify({...submitted,requestToken:lastToken})
  const size=new Blob([body]).size
  $('send').disabled=$('close').disabled=true;$('send').textContent='Sending…';$('message').textContent='Saving your request. Please keep this window open.';$('result').replaceChildren()
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000)
