@@ -45,3 +45,23 @@ header{padding:10px 5%}.logo b{font-size:23px}
 .design .cardActions button{flex:1 1 112px;padding:8px 4px;font-size:14px;margin:0;width:auto;gap:4px}
 #dialog #dtitle{font-size:clamp(21px,6.5vw,27px);margin-right:76px}
 #sitePlan [hidden]{display:none}
+
+/* Courses are learning dashboards, not marketing-site thumbnails. */
+.scene.course-scene{display:block;background:color-mix(in srgb,var(--t) 12%,#e8edf3);padding:5%;color:#172d41;aspect-ratio:1.58;isolation:isolate}
+.course-scene-shell{background:#fff;border-radius:8px;overflow:hidden;width:100%;height:100%;box-shadow:0 6px 18px #18364a24;border:1px solid #cad4df;text-align:left}
+.course-scene-top{display:flex;justify-content:space-between;align-items:center;gap:4px;background:var(--t);color:#fff;padding:3% 4%;font-size:3.5cqw}
+.course-scene-top b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.scene.course-scene .course-scene-top small{font:700 2.3cqw system-ui;margin:0;white-space:nowrap}
+.course-scene-body{display:grid;grid-template-columns:29% 71%;height:85%;min-height:0}
+.course-scene-rail{background:#edf2f6;padding:7% 6%;font-size:2.5cqw;overflow:hidden;line-height:1.4}
+.course-scene-rail b,.course-scene-rail div{display:block;padding:5px 2px;border-bottom:1px solid #dbe4eb}
+.course-scene-main{padding:6% 5%;min-width:0;overflow:hidden}
+.scene.course-scene .course-scene-main strong{font:750 5cqw/1.1 system-ui;letter-spacing:-.04em;color:#18354a;text-wrap:balance}
+.scene.course-scene .course-scene-main small{font:600 2.5cqw system-ui;color:#52677a;margin:5px 0}
+.course-scene-progress{height:5px;border-radius:10px;background:#dfe6ed;margin:7px 0 3px}
+.scene.course-scene .course-scene-progress i{margin:0;width:0;height:100%;background:var(--t)}
+.course-scene-modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:7px}
+.course-scene-modules div{background:#f2f5f8;border:1px solid #dce4ec;border-radius:5px;padding:5px 3px;min-width:0;overflow:hidden}
+.course-scene-modules b{font:800 3.1cqw system-ui;color:var(--t)}
+.scene.course-scene .course-scene-modules span{display:block;padding:0;font:600 2.4cqw/1.2 system-ui;color:#274052;overflow-wrap:anywhere}
+.course-scene-bottom{font:650 2.3cqw system-ui;color:#52677a;margin-top:6px}
