@@ -1,18 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design Studio · Beginning Concepts</title>
-<link rel="stylesheet" href="studio.css?v=2"></head><body>
+<link rel="stylesheet" href="studio.css?v=3"></head><body>
 <header><a href="/" class="logo"><img alt="" src="/assets/brand-logo-hd.avif"><span>Beginning Concepts<b>Design Studio</b></span></a>
 <div class="tools"><button id="undo" aria-label="Undo">↶ Undo</button><button id="redo" aria-label="Redo">↷ Redo</button><button id="menu" aria-expanded="false">Menu ☰</button></div>
 <div id="drawer" hidden><label>What are you making?<select id="kind"><option value="website">Website</option><option value="shop">Online store</option><option value="course">Course</option><option value="arcade">Arcade</option></select></label><button id="save">Download my design</button><button id="openFile">Open a saved design</button><input id="file" hidden type="file" accept=".json"><a id="demo">Try the sample ↗</a><button id="restart">Choose another template</button><a href="/">Back to Beginning Concepts</a></div></header>
 <main><div id="gallery"></div>
-<div id="work" hidden><aside><div class="track"><div id="progress"></div></div><div class="line"><b id="step"></b><span id="status" role="status"></span></div><div id="controls"></div></aside>
+<div id="work" hidden><aside><div class="track"><div id="progress"></div></div><div class="line"><b id="step"></b><span id="status" role="status"></span></div><div id="jump"></div><div id="controls"></div></aside>
 <section id="stage"><div class="line"><b>Live preview</b><select id="size" aria-label="Preview width"><option value="100%">Full width</option><option value="768px">Tablet</option><option value="390px">Phone</option></select><button id="expand">Expand ↗</button></div><iframe id="frame" title="Interactive design preview" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-modals"></iframe></section>
 <footer><button id="back">← Back</button><button id="preview">Preview</button><button id="next" class="primary">Next →</button></footer></div>
 </main>
 <div id="toast" hidden role="status"></div>
 <button hidden id="request"></button>
-<dialog id="dialog"><button style="float:right" id="close">Close</button><h2 id="dtitle">Get a quote</h2>
-<form id="form"><p id="price"></p><label>Your name<input required name="contact" maxlength="120"></label><label>Email<input required name="email" type="email" maxlength="180"></label><details><summary>Add a phone number or a note (optional)</summary><label>Phone or WhatsApp<input name="phone" maxlength="60"></label><label>Special requests, timeline or budget<textarea name="notes" maxlength="2000"></textarea></label>
-</details><label><input required type="checkbox">I have permission to share these files and agree to Beginning Concepts storing my design and contact details to prepare a quotation.</label><p>Do not upload sensitive documents or payment information. No payment is taken.</p><button class="primary" id="send">Send my request</button></form>
+<dialog id="sample"><div class="line"><b id="sampleTitle"></b><button id="cancelSample">← Designs</button></div><iframe id="sampleFrame" title="Try this design" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-modals"></iframe><div class="line"><button id="editSample">Personalise</button><button id="useAsIs" class="primary">Get a quote</button></div></dialog>
+<dialog id="dialog"><button style="float:right" id="close">Close</button><h2 id="dtitle">Request a quote</h2>
+<form id="form"><p id="price"></p><p id="quickNote">We’ll use this example as a starting point. You can supply your own words and photos later.</p>
+<label>Your name<input required name="contact" autocomplete="name" maxlength="120"></label>
+<b>How can we reach you?</b><p>Enter a phone number or an email address.</p>
+<label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="60" placeholder="876 555 0123"></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="180"></label>
+<details><summary>Anything else you need? (optional)</summary><label>Message<textarea name="notes" maxlength="1900" placeholder="What would you like us to change?"></textarea></label></details>
+<label class="check"><input required type="checkbox">I have permission to share these files and agree to Beginning Concepts storing my design and contact details for this quote.</label><p>Send directly to Beginning Concepts. No payment or separate email is needed.</p><button class="primary" id="send">Send my request</button></form>
 <p id="message" role="status"></p><div id="result"></div></dialog>
-<script src="render.js?v=2"></script><script src="studio.js?v=2"></script></body></html>
+<script src="render.js?v=3"></script><script src="studio.js?v=3"></script></body></html>

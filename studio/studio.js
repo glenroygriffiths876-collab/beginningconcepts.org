@@ -59,6 +59,45 @@ const gameSets=[['All games',games],['Sports & racing',[games[0],games[5],games[
 const titles={website:'website',shop:'store',course:'course',arcade:'arcade'}
 const palette=['#153758','#2256b4','#075e50','#682c92','#9a365d','#9c451d','#222222','#957124']
 function layout(q,l){q.design=2;q.layout=['split','cover','center','bold'].includes(l)?l:'split';q.look=q.layout===l?'':l}
+const additions=[
+['Barbershop','Kingston Cut','Sharp from every angle.','Fresh fades and beard care in the heart of town.','Haircuts|Beard care|Walk-ins','#34231a','magazine','Choose a cut and show us your inspiration.|Ask for a trim or a tidy line-up.|Call ahead to check the wait.'],
+['Airport transfers','Coastline Rides','Your ride is ready.','Private transfers and island tours from Montego Bay.','Airport pickup|Day trips|Group travel','#104879','Share your flight number and destination.|Choose a route for your day out.|Tell us how many passengers and bags.'],
+['Hotel','Ocean House','Wake up to sea views.','Come for a weekend and settle into island life.','Suites|Dining|Explore','#164e5a','cinema','A private balcony and space to unwind.|Start your day with a Jamaican breakfast.|Discover beaches and local attractions.'],
+['Juice bar','Sundown','Fresh fruit. Ocean air.','Meet us for tropical juice, mocktails and sunset views.','Juices|Sunset specials|Private events','#a23925','postcard','Try our passion fruit and mango blend.|See what is in season today.|Book the terrace for your group.'],
+['Florist','Bloom & Fern','Send a little joy.','Hand-tied bouquets for celebrations and everyday surprises.','Bouquets|Weddings|Delivery','#633747','arch','Choose bright tropical colours or soft pastels.|Plan your flowers with our team.|Share a date and delivery area.'],
+['Farm','Hilltop Harvest','Picked this morning.','A weekly basket of local fruit, herbs and vegetables.','Farm boxes|Market days|Wholesale','#285232','split','Choose a family box or a smaller selection.|Find us at the Saturday market.|Ask about supply for your restaurant.'],
+['Fashion','Cane & Cotton','Island colour, your way.','Breezy separates and statement prints made for warm days.','New arrivals|Size guide|Fittings','#7f3146','portrait','Explore the latest prints.|Ask us about measurements and fit.|Plan a visit to the studio.'],
+['Auto repair','Roadside Garage','Get back on the road.','Book your next service and tell us what needs attention.','Maintenance|Inspections|Book a visit','#132f57','stripe','Arrange a routine service.|Tell us your vehicle make and model.|Choose a preferred day and time.'],
+['Music','Echo Bay','Live from the island.','Discover our latest music and join the next show.','Music|Live dates|Bookings','#472061','cinema','Listen to our latest release.|Find the next performance.|Contact the band for your event.'],
+['Church','Grace Community','A place to belong.','Join us for worship, fellowship and service.','Sunday worship|Ministries|Visit us','#2b4074','arch','Visitors and families are welcome.|Find a group that shares your interests.|Ask about service times and directions.'],
+['Private chef','The Chef’s Table','Dinner at your place.','Custom menus for family gatherings and special evenings.','Menus|Celebrations|Enquiries','#503122','bold','Choose your favourite flavours.|Plan an intimate dinner or larger gathering.|Share the date and size of your group.'],
+['Spa','Still Waters','A little time for you.','Discover a quiet retreat surrounded by tropical greenery.','Treatments|Gift cards|Appointments','#305441','magazine','Choose your favourite way to unwind.|Surprise someone with a spa day.|Tell us when you would like to visit.'],
+['Home décor','Wood & Woven','Bring the outside in.','Furniture and finishing touches inspired by the Caribbean.','Furniture|Styling|Delivery','#784026','cover','Find a piece for your favourite room.|Get help choosing colours and textures.|Ask about delivery to your parish.'],
+['Jewellery','Luna Gold','Little pieces of light.','Discover jewellery for everyday wear and special gifts.','Rings|Earrings|Gifts','#714420','arch','Choose a statement piece or simple band.|Find hoops and drops for every day.|Ask us about gift wrapping.'],
+['Electrical services','Brightline','Power for your project.','Residential and commercial service appointments.','Homes|Businesses|Request a visit','#183f60','stripe','Plan your next home upgrade.|Discuss work for your premises.|Share your location and preferred date.'],
+['Bookkeeping','Harbour Books','Stay on top of the numbers.','Organised records for small businesses and independent professionals.','Monthly books|Reports|Consultations','#203c50','split','Keep a consistent monthly routine.|Review business activity at a glance.|Arrange an introductory conversation.']]
+additions[1].splice(6,0,'cover')
+presets.pop();tiles.pop();looks.pop()
+additions.forEach((a,i)=>{presets.push(a.slice(0,6));tiles.push(i+16);looks.push(a[6])})
+presets.push(blank);tiles.push(null);looks.push('split')
+stores.push([28,'Bouquets','Tropical bouquet|Birthday flowers|Wedding flowers',3200],[29,'Farm shop','Harvest basket|Family box|Market bundle',1800],[30,'Clothing','Summer dress|Island print|Linen set',5200],[37,'Jewellery','Gold hoops|Stacking rings|Gift set',2900],[36,'Home décor','Side table|Reading chair|Living room set',11500],[27,'Fresh drinks','Mango juice|Passion fruit|Tropical pitcher',550])
+subjects.push([24,'Barbering','Welcome a new client','Start the appointment with a clear plan.','Ask what style your client wants before beginning.','What comes first?','Agree on a style\nFinish the appointment'],[28,'Floristry','Design a bouquet','Choose colours for a special occasion.','Ask which colours the recipient loves.','What should guide your colour choice?','The recipient’s preferences\nThe size of the room'],[32,'Music','Keep the beat','Practise counting along to a song.','Clap along with a steady pulse and count to four.','What should you follow?','The pulse\nThe album cover'],[39,'Bookkeeping','Organise your records','Create a simple filing routine.','Sort receipts by date so they are easy to find.','How can you organise receipts?','By date\nLeave them in a pile'])
+const photos=['Beach','Cake','Beauty','Villa','Clinic','Consultant','Community','Student','Camera','Wedding','Construction','Food','Fitness','Handbag','Perfume','Arcade',...additions.map(x=>x[0])]
+const subjectsMedia={0:[0,11,19],1:[1,26,9],2:[27,2,20],3:[4,5,3],4:[3,18,28],5:[5,31,7],6:[6,21,20],7:[7,8,6],8:[8,9,24],9:[9,20,19],10:[10,28,30],11:[11,26,19],12:[12,5,7],13:[22,13,29],14:[14,20,13],15:[15,24,19],16:[18,0,3],17:[9,20,8],18:[7,5,31],19:[5,7,31],20:[6,21,20],21:[11,26,17],22:[8,24,22],23:[6,21,7],25:[17,0,18],26:[18,11,0],27:[19,21,9],28:[20,9,17],29:[21,6,26],30:[22,13,29],34:[11,9,26],35:[27,20,2],36:[28,3,18]}
+const gameNotes=['Race along the coast','Keep the ball in play','Collect mangoes','Jump between clouds','Swim through the reef','Play football','Stack the blocks','Match the pairs','Combine numbers','Race on sand','Dodge obstacles','Explore space','Match colours']
+function enrich(q,n){
+ q.edition=3;q.cards='grid'
+ if(kind==='website'&&n<40){
+ q.heading=presets[n][4].split('|')[0]===q.tag?'Discover more':(['Our tours','From the bakery','Our services','Plan your visit','Find your home','How we help','Get involved','Explore our school','Selected work','Plan your event','Our services','At the table'][n]||'Explore our services')
+ q.button=({0:'Find a tour',1:'See the menu',2:'Explore treatments',4:'View properties',8:'Browse my work',11:'See the menu',16:'Explore rooms',24:'See our services',25:'Plan your ride',26:'Explore the hotel',31:'Plan your visit',32:'Discover the music',33:'Plan a visit',35:'Explore treatments'})[n]||'Explore'
+ q.items.forEach((r,j)=>{if(n>=24)r.text=additions[n-24][7].split('|')[j];r.tile=subjectsMedia[n]?.[j]??null})
+ }
+ if(kind==='shop'){q.items.forEach((r,j)=>{r.text=['Our featured pick.','A customer favourite.','A choice for special occasions.'][j]});q.heading='Shop the collection'}
+ if(kind==='arcade')q.items.forEach(r=>r.text=gameNotes[games.indexOf(r.title)])
+ return q
+}
+
+
 function make(i){
  const n=kind==='course'?subjects[i][0]:kind==='shop'?stores[i][0]:kind==='arcade'?15:i
  const q=fresh(kind,n)
@@ -74,11 +113,11 @@ function make(i){
  Object.assign(q,{brand:presets[n][1],title:presets[n][2],description:presets[n][3],tag,items:items.split('|').map((title,j)=>({title,module:tag,price:price*(j+1),text:'',tile:j?null:tiles[n]}))})
  }
  if(kind==='arcade'){q.items=gameSets[i][1].map(title=>({title}));q.title=gameSets[i][0];q.color=['#38269c','#103b71','#6b277d','#16585d'][i];layout(q,['cinema','stripe','postcard','bold'][i])}
- return q
+ return enrich(q,n)
 }
 const chosen=q=>q.look||q.layout
 const safe=v=>/^#[a-f0-9]{6}$/i.test(v)?v:'#173956'
-const photo=q=>typeof q.photo==='string'&&/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(q.photo)?q.photo:Number.isInteger(q.tile)&&q.tile>=0&&q.tile<16?'photos/'+q.tile+'.webp':''
+const photo=q=>typeof q.photo==='string'&&/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(q.photo)?q.photo:Number.isInteger(q.tile)&&q.tile>=0&&q.tile<32?'photos/'+q.tile+'.webp':''
 function scene(q,small=false){
  return `<div class="scene ${Object.hasOwn(styles,chosen(q))?chosen(q):'split'} ${small?'compact':''}" style="--t:${safe(q.color)}">${photo(q)?`<img alt="" src="${photo(q)}">`:''}<span><small>${esc(String(q.brand||'Your name').slice(0,24))}</small><strong>${esc(String(q.title||'Your headline').slice(0,42))}</strong><i></i></span></div>`
 }
@@ -87,34 +126,122 @@ function notify(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout
 function menu(show){$('drawer').hidden=!show;$('menu').setAttribute('aria-expanded',show)}
 $('menu').onclick=()=>menu($('drawer').hidden)
 document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)})
+let query='',own='',trial=null,trialIndex=-1
 function gallery(){
  inGallery=true;menu(false);$('work').hidden=true;$('gallery').hidden=false;$('undo').hidden=$('redo').hidden=true;$('save').hidden=!saved;$('restart').hidden=true
- const groups=[['All',[]],['Food & shops',[1,11,13,14,21]],['Services',[2,4,5,8,10,12,19,20,22]],['Travel & events',[0,3,9,15,16,17]],['Community',[6,7,18,23]]]
- const choices={website:presets,course:subjects,shop:stores,arcade:gameSets}[kind]
  const name=titles[kind]
- $('gallery').innerHTML=`<div class="splash"><div><div class="eyebrow">${name} designer</div><h1>${kind==='arcade'?'Choose your games.':'Choose a starting design.'}</h1><p>Tap a picture, then add your own words and photos.</p></div><a class="button" href="/${samples[kind]}/" target="_blank" rel="noopener">${kind==='arcade'?'Play the games':kind==='course'?'Try a sample course':kind==='shop'?'Visit a sample store':'View a sample website'} ↗</a></div>
- ${saved?`<div class="resume"><span>Saved on this device<br><b>${esc(p.brand||p.title)}</b></span><button class="primary" id="resume">Continue →</button></div>`:''}
- ${kind==='website'?`<div class="wrap filters">${groups.map(([label],i)=>`<button data-group="${i}" aria-pressed="${i===group}">${label}</button>`).join('')}</div>`:''}
- <div class="cards">${choices.map((a,i)=>{if(group&&!groups[group][1].includes(i))return ''
- const q=make(i);return `<button class="template" data-start="${i}">${scene(q)}<div class="cardfoot">${esc(kind==='arcade'?a[0]:kind==='website'?a[0]:a[1])}<b>Use this →</b></div></button>`}).join('')}</div>`
+ $('gallery').innerHTML=`<div class="switcher">${Object.entries(titles).map(([v,t])=>`<button aria-pressed="${v===kind}" data-kind="${v}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+ ${saved?`<div class="resume"><span>Continue your design<br><b>${esc(p.brand||p.title)}</b></span><button class="primary" id="resume">Continue →</button></div>`:''}
+ <div class="introbox"><div><h1>${kind==='arcade'?'Pick your games.':kind==='course'?'What will you teach?':kind==='shop'?'What do you sell?':'Find your style.'}</h1><p>Tap a design to see it in full. Request it as it is or change any details first.</p><a href="/${samples[kind]}/" target="_blank" rel="noopener">${kind==='arcade'?'Play the games':'Try a sample '+name} ↗</a></div><div><label>See your name on the designs<input id="own" value="${esc(own)}" placeholder="Your business name (optional)" maxlength="120"></label></div></div>
+ ${kind!=='arcade'?`<input type="search" id="find" aria-label="Find a design" placeholder="${kind==='website'?'Search for bakery, taxi, hotel…':'Search designs…'}" value="${esc(query)}">`:''}
+ <div id="filters" class="wrap filters"></div><div class="cards" id="choices"></div><div id="lastRef"></div>`
+ cards()
+ try{const ref=localStorage.getItem(key()+'.receipt');if(/^BC-[A-Z]{3}-[A-F0-9]{12}$/.test(ref))$('lastRef').textContent='Last confirmed request on this device · '+ref}catch{}
 }
+function example(i){
+ const q=make(i)
+ if(own.trim())q.brand=own.trim()
+ return q
+}
+function cards(){
+ const groups=[['All',[]],['Food & shops',[1,11,13,14,21,27,28,29,30,34,36,37]],['Services',[2,3,5,8,10,12,19,20,22,24,31,35,38,39]],['Travel & events',[0,4,9,15,16,17,25,26,32]],['Community',[6,7,18,23,33]]]
+ const choices={website:presets,course:subjects,shop:stores,arcade:gameSets}[kind]
+ $('filters').innerHTML=kind==='website'?groups.map(([label],i)=>`<button data-group="${i}" aria-pressed="${i===group}">${label}</button>`).join(''):''
+ const hints={0:'excursion tourism',1:'pastry cakes cupcakes',2:'salon nails hair',3:'doctor clinic healthcare',4:'real estate rental',5:'business professional',6:'nonprofit',7:'school',8:'photographer',10:'builder contractor',11:'food jerk',12:'gym trainer',13:'shop bags',16:'airbnb rental villa',20:'gardener',24:'hair salon barber',25:'taxi bus transport driver cab',26:'travel accommodation',28:'flowers',30:'clothes boutique',31:'car mechanic garage',32:'band artist musician',33:'worship ministry pastor',35:'massage',37:'jewelry',38:'electrician',39:'accountant finance'}
+ $('choices').innerHTML=choices.map((a,i)=>{
+ if(group&&!groups[group][1].includes(i))return ''
+ if(query&&!(a.join(' ')+' '+(kind==='website'?hints[i]||'':'')).toLowerCase().includes(query.toLowerCase().trim()))return ''
+ const q=example(i),label=kind==='arcade'||kind==='website'?a[0]:a[1]
+ return `<article class="design"><button class="template" data-view="${i}" aria-label="Preview ${esc(label)}">${scene(q)}<div class="cardfoot">${esc(label)}<b>Preview ↗</b></div></button><button class="custom" data-start="${i}">Personalise →</button></article>`
+ }).join('')||'<div class="box"><h3>No matching designs yet</h3><p>You can change the pictures and wording on any design.</p><button id="resetSearch">Show all designs</button></div>'
+}
+$('gallery').oninput=e=>{
+ if(e.target.id==='find'){query=e.target.value;group=0;cards()}
+ if(e.target.id==='own'){own=e.target.value;cards()}
+}
+function frameHTML(q){
+ const data=JSON.stringify(q).replaceAll('<','\\u003c')
+ return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body><script>(${render.toString()})(${data})<\/script>`
+}
+function showTrial(i){
+ trialIndex=i;trial=example(i)
+ $('sampleFrame').srcdoc=frameHTML(trial)
+ $('sampleTitle').textContent=trial.brand||'Blank canvas'
+ $('useAsIs').hidden=!trial.title
+ if(!$('sample').open)$('sample').showModal()
+}
+function choose(i){
+ if(saved&&!confirm('Replace your current '+titles[kind]+' draft? Use Undo to restore it during this visit.'))return
+ if(saved)record()
+ p=example(i);saved=true;$('sample').close();go(0)
+}
+$('cancelSample').onclick=()=>$('sample').close()
+$('editSample').onclick=()=>choose(trialIndex)
+$('useAsIs').onclick=()=>ask(trial,true)
 $('gallery').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
- if(b.dataset.group!==undefined){group=+b.dataset.group;gallery();return}
- if(b.dataset.start!==undefined){
- if(saved&&!confirm('Start a new design in place of your saved draft? You can use Undo to bring it back while editing.'))return
- if(saved)record();p=make(+b.dataset.start);saved=true
- }
- go(0)
+ const d=b.dataset
+ if(d.kind){if(d.kind!==kind){persist();kind=d.kind;loadDraft();window.scrollTo(0,0)}return}
+ if(d.view!==undefined)return showTrial(+d.view)
+ if(d.start!==undefined)return choose(+d.start)
+ if(d.group!==undefined||b.id==='resetSearch'){group=+d.group||0;query='';$('find').value='';cards();return}
+ if(b.id==='resume')go(0)
 }
-function loadDraft(){
+
+const pendingDrafts=new Map()
+let vault
+function disk(action,k,value){
+ if(!vault)vault=new Promise((resolve,reject)=>{
+ const req=indexedDB.open('bc-designer',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('drafts')
+ req.onsuccess=()=>resolve(req.result)
+ req.onerror=()=>reject(req.error)
+ req.onblocked=()=>reject(Error('Busy'))
+ })
+ return vault.then(db=>new Promise((resolve,reject)=>{
+ const tx=db.transaction('drafts',action==='get'?'readonly':'readwrite'),store=tx.objectStore('drafts')
+ const op=action==='get'?store.get(k):store.put(value,k)
+ tx.oncomplete=()=>resolve(op.result)
+ tx.onabort=tx.onerror=()=>reject(tx.error)
+ }))
+}
+function persist(){
+ if(!saved)return
+ const k=key(),current=p
+ try{
+ const raw=JSON.stringify(p)
+ if(raw.length>1800000)throw Error('Large draft')
+ localStorage.setItem(k,raw);pendingDrafts.delete(k)
+ $('status').textContent='Saved on device'
+ }catch{
+ if(pendingDrafts.get(k)===p)return
+ pendingDrafts.set(k,p);$('status').textContent='Saving…'
+ disk('put',k,p).then(()=>{
+ if(pendingDrafts.get(k)!==current)return
+ try{localStorage.setItem(k,'disk')}catch{throw Error('Could not mark draft')}
+ if(p===current)$('status').textContent='Saved on device'
+ }).catch(()=>{if(p===current)$('status').textContent='Use Menu → Download to save'})
+ }
+}
+async function loadDraft(){
+ query='';own='';clearTimeout(timer)
+ const k=key()
  p=fresh(kind);saved=false;group=0
- try{const q=JSON.parse(localStorage.getItem(key()));if(valid(q)&&q.kind===kind){saved=!!q.design||JSON.stringify(q)!==JSON.stringify(p);p=q}}catch{}
+ let q=pendingDrafts.get(k)
+ if(!q){
+ let raw
+ try{raw=localStorage.getItem(k)}catch{}
+ if(raw&&raw!=='disk'){try{q=JSON.parse(raw)}catch{}}
+ else if(raw==='disk'){try{q=await disk('get',k)}catch{notify('Could not reopen the large draft on this device.')}}
+ }
+ if(k!==key())return
+ if(valid(q)&&q.kind===kind){saved=!!q.design||JSON.stringify(q)!==JSON.stringify(p);p=q}
  reset(false)
 }
+
 function reset(edit=true){
  menu(false);historyBack=[];future=[];tab=0;last='';$('kind').value=kind;$('demo').href='/'+samples[kind]+'/';$('demo').target='_blank'
- history.replaceState(null,'','?type='+kind)
+ history.replaceState(null,'','?v=3&type='+kind)
  if(edit){saved=true;go(0)}else gallery()
 }
 function steps(){return ['Name','Look',{shop:'Products',course:'Lessons',arcade:'Games',website:'Sections'}[kind],...(kind==='course'?['Certificate']:[]),'Review']}
@@ -129,6 +256,7 @@ $('next').onclick=()=>{if(tab===steps().length-1)return $('request').click()
  if(tab===0)for(const k of ['brand','title'])if(!String(p[k]||'').trim()){notify('Please fill in the highlighted box first.');$('controls').querySelector('[data-key='+k+']').focus();return}
  if(!checkStep())return; if(tab===2&&!p.items.length){notify('Please add at least one item first.');return}
  go(tab+1)}
+$('jump').onclick=e=>{const n=e.target.dataset.step;if(n!==undefined&&(+n<=tab||checkStep()))go(+n)}
 function expand(){const wide=document.body.classList.toggle('wide');$('expand').textContent=wide?'← Keep editing':'Expand ↗';update()}
 $('expand').onclick=$('preview').onclick=expand
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);if(document.body.classList.contains('wide'))expand()}})
@@ -141,9 +269,6 @@ function record(id=''){
 function move(a,b){if(!a.length)return;b.push(p);p=a.pop();last='';draw();update()}
 $('undo').onclick=()=>move(historyBack,future)
 $('redo').onclick=()=>move(future,historyBack)
-function persist(){if(!saved)return;
- try{localStorage.setItem(key(),JSON.stringify(p));$('status').textContent='Saved on device'}catch{$('status').textContent='Use Save file · storage full'}
-}
 function update(){
  mini();revision++;$('undo').disabled=!historyBack.length;$('redo').disabled=!future.length
  clearTimeout(timer);timer=setTimeout(persist,350)
@@ -170,6 +295,7 @@ function buttons(k,values){
 }
 function box(label,inside){return `<details><summary>${label}</summary>${inside}</details>`}
 function draw(){
+ $('jump').innerHTML=steps().map((t,i)=>`<button data-step="${i}" aria-pressed="${i===tab}">${t}</button>`).join('')
  const course=kind==='course',shop=kind==='shop',arc=kind==='arcade',unit=course?'lesson':shop?'product':'section'
  const names=steps()
  $('progress').style.width=(tab+1)*100/names.length+'%'
@@ -177,9 +303,9 @@ function draw(){
  $('next').textContent=tab===names.length-1?'Get a quote':'Next →'
  let h=''
  if(tab===0){
- h=`<h2>Make it yours</h2><p>Tap a box and type your own words. Scroll down to add photos.</p><div id="mini"></div>`+field('brand',course?'Who is teaching this course?':'What is your business called?')+field('title',course?'What is the course called?':'What should visitors see first?')+field('description',course?'What will people learn?':'Introduce yourself in a few words','area')+pick('logo','your logo')+pick('photo','a cover photo')+box('More things you can change',field('tag','Small heading')+field('button','Words on the button')+(kind==='website'?field('url','Link for your button (https://)','url'):'')+field('footer','Message at the bottom')+(!course?field('publicEmail','Public email address','email')+field('whatsapp','WhatsApp number with country code (digits only)','tel'):''))
+ h=`<h2>Make it yours</h2><p>Replace the example words or keep them for now. Add your photos below.</p><div id="mini"></div>`+field('brand',course?'Who is teaching this course?':'What is your business called?')+field('title',course?'What is the course called?':'What should visitors see first?')+field('description',course?'What will people learn?':'Introduce yourself in a few words','area')+pick('logo','your logo')+pick('photo','a cover photo')+box('More things you can change',field('tag','Small heading')+field('button','Words on the button')+(kind==='website'?field('url','Link for your button (https://)','url'):'')+field('announcement','Announcement at the top')+field('footer','Message at the bottom')+(!course?field('publicEmail','Public email address','email')+field('whatsapp','WhatsApp with country code, e.g. 18765550123','tel')+(kind==='website'?field('buttonMode','When visitors tap the main button',[['normal','Show services or open my link'],['whatsapp','Open WhatsApp']]):''):''))
  }else if(tab===1){
- h=`<h2>Choose your look</h2><p>Try different colours and layouts. Your words and photos stay in place.</p><div id="mini"></div><h3>Main colour</h3><div class="wrap palette">${palette.map((v,j)=>`<button aria-label="${['Navy','Blue','Green','Purple','Berry','Rust','Black','Gold'][j]}" data-choice="color" data-value="${v}" aria-pressed="${p.color===v}" style="--t:${v}"></button>`).join('')}</div>`+box('Mix your own colour',field('color','Choose a colour','color'))+`<h3>Layout</h3><div class="styles">${Object.entries(styles).map(([l,t])=>{const sample={...p,brand:'',title:'Your story',photo:'',tile:p.tile??0};layout(sample,l);return `<button data-choice="layout" data-value="${l}" aria-pressed="${chosen(p)===l}">${scene(sample)}${t}</button>`}).join('')}</div>`+box('Choose another picture',`<div class="photos">${Array.from({length:16},(_,i)=>`<button aria-label="${presets[i][0]}" data-choice="tile" data-value="${i}"><img alt="" src="photos/${i}.webp"></button>`).join('')}</div>`+pick('photo','your own photo'))+box('Lettering, buttons and photos','<p>Lettering</p>'+buttons('font',[[0,'Classic'],[1,'Modern'],[2,'Friendly']])+'<p>Headline size</p>'+buttons('scale',[[0,'Small'],[1,'Medium'],[2,'Large']])+'<p>Button shape</p>'+buttons('curve',[[0,'Square'],[1,'Soft'],[2,'Round']])+'<p>Focus of the picture</p>'+buttons('crop',[['top','Top'],['center','Middle'],['bottom','Bottom']])+(!course?'<p>How to display your content</p>'+buttons('cards',[['grid','Cards'],['plain','Simple'],['list','List']]):''))
+ h=`<h2>Choose your look</h2><p>Try different colours and layouts. Your words and photos stay in place.</p><div id="mini"></div><h3>Main colour</h3><div class="wrap palette">${palette.map((v,j)=>`<button aria-label="${['Navy','Blue','Green','Purple','Berry','Rust','Black','Gold'][j]}" data-choice="color" data-value="${v}" aria-pressed="${p.color===v}" style="--t:${v}"></button>`).join('')}</div>`+box('Mix your own colour',field('color','Choose a colour','color'))+`<h3>Layout</h3><div class="styles">${Object.entries(styles).map(([l,t])=>{const sample={...p,brand:'',title:'Your story',photo:'',tile:p.tile??0};layout(sample,l);return `<button data-choice="layout" data-value="${l}" aria-pressed="${chosen(p)===l}">${scene(sample)}${t}</button>`}).join('')}</div>`+box('Choose another picture',`<div class="photos">${Array.from({length:32},(_,i)=>`<button aria-label="${photos[i]}" data-choice="tile" data-value="${i}"><img alt="" src="photos/${i}.webp"></button>`).join('')}</div>`+pick('photo','your own photo'))+box('Lettering, buttons and photos','<p>Lettering</p>'+buttons('font',[[0,'Classic'],[1,'Modern'],[2,'Friendly']])+'<p>Headline size</p>'+buttons('scale',[[0,'Small'],[1,'Medium'],[2,'Large']])+'<p>Button shape</p>'+buttons('curve',[[0,'Square'],[1,'Soft'],[2,'Round']])+'<p>Focus of the picture</p>'+buttons('crop',[['top','Top'],['center','Middle'],['bottom','Bottom']])+(!course?'<p>How to display your content</p>'+buttons('cards',[['grid','Cards'],['plain','Simple'],['list','List']]):''))
  }else if(tab===2&&arc){
  h=`<h2>Pick your games</h2><p>Tick the games you want. Your preview is a list of choices for our team.</p><a href="/arcade/" target="_blank">Try the games ↗</a><div class="wrap"><button id="all">Select all</button><button id="none">Clear selection</button></div>`+games.map((t,i)=>`<label class="check"><input type="checkbox" data-game="${i}" ${p.items.some(x=>x.title===t)?'checked':''}>${t}</label>`).join('')
  }else if(tab===2){
@@ -188,7 +314,7 @@ function draw(){
  h+=p.items.map((r,i)=>{
  const f=(k,t,y)=>field(k,t,y,i),ans=String(r.options||'').split('\n')
  const quiz=course?`<details ${r.question?'open':''}><summary>Quiz question (optional)</summary>${f('question','Ask a question')}<p>Tick the correct answer.</p>${Array.from({length:Math.max(2,ans.length)},(_,j)=>`<div class="line"><input type="radio" aria-label="Mark answer ${j+1} correct" name="right${i}" data-key="correct" data-i="${i}" value="${j+1}" ${r.correct==j+1?'checked':''}><input style="width:90%" aria-label="Answer ${j+1}" placeholder="Answer ${j+1}" value="${esc(ans[j])}" data-answer="${j}" data-i="${i}"></div>`).join('')}<div class="wrap"><button data-op="answer" data-i="${i}">+ Answer</button><button data-op="true" data-i="${i}">True / False</button><button data-op="clearQuiz" data-i="${i}">Clear quiz</button></div></details>`:''
- return `<details data-row="${i}" class="rowedit" ${selected===i?'open':''}><summary>${i+1}. ${esc(r.title||'New '+unit)}</summary>${f('title',shop?'Product name':course?'Lesson name':'Section name')}${shop?f('price','Price in Jamaican dollars','number'):''}${f('text',course?'What should the learner read?':'Description','area')}${pick('photo','a picture',i)}${quiz}${box('More options',f('module',course?'Module name':shop?'Category':'Small heading')+f('video','Video link (https://)','url')+(course?pick('pdf','a PDF',i):'')+`<div class="wrap"><button data-op="up" data-i="${i}" ${i?'':'disabled'}>↑ Up</button><button data-op="down" data-i="${i}" ${i===p.items.length-1?'disabled':''}>↓ Down</button><button data-op="copy" data-i="${i}">Duplicate</button></div>`)}<button class="danger" data-op="delete" data-i="${i}">Remove ${unit}</button></details>`
+ return `<details data-row="${i}" class="rowedit" ${selected===i?'open':''}><summary>${i+1}. ${esc(r.title||'New '+unit)}</summary>${kind==='website'?f('type','What is this section for?', [['text','Service or information'],['faq','Frequently asked question'],['quote','Customer review']]):''}${f('title',shop?'Product name':course?'Lesson name':r.type==='faq'?'Question':r.type==='quote'?'Customer name':'Section name')}${shop?f('price','Price in Jamaican dollars','number'):''}${f('text',course?'What should the learner read?':r.type==='faq'?'Answer':r.type==='quote'?'What did they say?':'Description','area')}${pick('photo','a picture',i)}${Number.isInteger(r.tile)&&!r.photo?`<button class="removeStock" data-op="stock" data-i="${i}">Remove sample picture</button>`:''}${kind==='website'?box('Add a price or link',f('amount','Price or short note')+f('action','Link text')+f('link','Web address (https://)','url')):''}${quiz}${box('More options',f('module',course?'Module name':shop?'Category':'Small heading')+f('video','Video link (https://)','url')+(course?pick('pdf','a PDF',i):'')+`<div class="wrap"><button data-op="up" data-i="${i}" ${i?'':'disabled'}>↑ Up</button><button data-op="down" data-i="${i}" ${i===p.items.length-1?'disabled':''}>↓ Down</button><button data-op="copy" data-i="${i}">Duplicate</button></div>`)}<button class="danger" data-op="delete" data-i="${i}">Remove ${unit}</button></details>`
  }).join('')+`<button id="add">＋ Add a ${unit}</button>`
  h+=course?box('Quiz settings',field('pass','Pass mark (%)','number')+field('tries','How many attempts?','number')):field('heading','Heading above the '+unit+'s')
  if(shop)h+=field('delivery','How will customers get their items?')+field('payment','How can customers pay?')
@@ -201,11 +327,11 @@ function draw(){
 }
 
 async function upload(file,pdf){
- if(file.size>(pdf?2000000:15000000))throw Error('Choose an image under 15 MB or PDF under 2 MB.')
+ if(file.size>(pdf?4000000:15000000))throw Error('Choose an image under 15 MB or PDF under 4 MB.')
  if(pdf){if(file.type!=='application/pdf'||await file.slice(0,5).text()!=='%PDF-')throw Error('Choose a PDF.');return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}
- const b=await createImageBitmap(file),scale=Math.min(1,1440/Math.max(b.width,b.height)),c=document.createElement('canvas')
+ const b=await createImageBitmap(file),scale=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas')
  c.width=Math.max(1,b.width*scale);c.height=Math.max(1,b.height*scale);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close()
- return c.toDataURL(file.type==='image/png'?'image/png':'image/jpeg',.83)
+ return c.toDataURL(file.type==='image/png'&&(file.size<750000||!pdf&&file.size<1500000)?'image/png':'image/jpeg',.8)
 }
 $('controls').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
@@ -222,12 +348,13 @@ $('controls').onclick=e=>{
  update();return
  }
  if(d.clear){record();delete (i<0?p:p.items[i])[d.clear];if(i>=0)selected=i}
- else if(b.id==='all'||b.id==='none'){record();p.items=b.id==='all'?games.map(title=>({title})):[]}
+ else if(b.id==='all'||b.id==='none'){record();p.items=b.id==='all'?games.map((title,i)=>({title,text:gameNotes[i]})):[]}
  else if(d.op||b.id==='add'){
  if((b.id==='add'||d.op==='copy')&&p.items.length>=100)return notify('You have reached 100 items.')
  record();selected=i
  const r=p.items[i]
- if(b.id==='add'){p.items.push({title:'',text:'',correct:1,price:0});selected=p.items.length-1}
+ if(d.op==='stock'){delete r.tile}
+ else if(b.id==='add'){p.items.push({title:'',text:'',correct:1,price:0});selected=p.items.length-1}
  else if(d.op==='delete'){p.items.splice(i,1);selected=-1;notify('Removed. Tap Undo to bring it back.')}
  else if(d.op==='copy'){selected=i+1;p.items.splice(selected,0,{...r})}
  else if(d.op==='answer'){r.options=(r.options||'\n')+'\n'}
@@ -242,16 +369,18 @@ $('controls').onclick=e=>{
 $('controls').oninput=async e=>{
  const t=e.target,d=t.dataset,i=+d.i
  if(d.feature!==undefined){record();const v=options[kind][+d.feature];p.features=t.checked?[...p.features,v]:p.features.filter(x=>x!==v)}
- else if(d.game!==undefined){record();const title=games[+d.game];p.items=t.checked?[...p.items,{title}]:p.items.filter(x=>x.title!==title)}
+ else if(d.game!==undefined){record();const title=games[+d.game];p.items=t.checked?[...p.items,{title,text:gameNotes[+d.game]}]:p.items.filter(x=>x.title!==title)}
  else if(d.answer!==undefined){record(i+'answer'+d.answer);const a=String(p.items[i].options||'').split('\n');a[+d.answer]=t.value;p.items[i].options=a.join('\n')}
  else if(d.key){
  let v=t.value
  if(t.type==='file'){
  if(!t.files[0])return
  const rev=revision
- try{v=await upload(t.files[0],d.key==='pdf');if(rev!==revision||!t.isConnected)throw Error('The draft changed. Select your file again.')}catch(err){notify(err.message||'Could not open file');return}
+ $('next').disabled=true;notify('Preparing file…')
+ try{v=await upload(t.files[0],d.key==='pdf');if(rev!==revision||!t.isConnected)throw Error('The draft changed. Select your file again.')}catch(err){notify(err.message||'Could not open file');return}finally{$('next').disabled=false}
  }
  record(i+d.key);(i<0?p:p.items[i])[d.key]=v
+ if(d.key==='type'){selected=i;draw()}
  if(i>=0&&d.key==='title')t.closest('[data-row]').querySelector('summary').textContent=(i+1)+'. '+v
  if(t.type==='file'){if(i>=0)selected=i;draw();if(d.key==='pdf')$('controls').querySelector('[data-row="'+i+'"] details:last-of-type').open=true;notify('File added')}
  }else return
@@ -334,42 +463,79 @@ $('file').onchange=async e=>{
  try{
  if(f.size>24000000)throw Error()
  const q=JSON.parse(await f.text());if(!valid(q))throw Error()
- if(localStorage.getItem('bc.studio.v1.'+q.kind)&&!confirm('Replace your saved '+q.kind+' draft with this project?'))return
+ if(!confirm('Replace your saved '+q.kind+' draft with this project?'))return
  persist();kind=q.kind;for(const k of ['contact','phone','email','notes','ref','showCert'])delete q[k]
  p=q;reset()
  }catch{alert('Choose a valid Beginning Concepts project JSON file under 24 MB.')}
 }
+let project=null,quick=false,lastBody='',lastToken='',confirmed=''
+const form=$('form')
+function ask(q,asIs=false){
+ project=q;quick=asIs
+ $('dtitle').textContent='Request a quote'
+ form.hidden=false;$('close').textContent='Close';$('result').replaceChildren();$('message').textContent=''
+ $('price').textContent=q.brand+' · '+titles[q.kind]+(q.kind==='website'?' · Basic one-page design from J$10,000. Extras and hosting quoted separately.':'')+(q.features.length?' · '+q.features.join(', '):'')
+ $('quickNote').hidden=!asIs
+ $('dialog').showModal();$('dialog').scrollTop=0
+}
 $('request').onclick=()=>{
- if(!String(p.brand||'').trim()||!String(p.title||'').trim()||!p.items.length)return notify('Check your name, title and list of items.')
- if(kind==='course'&&(+p.pass<0||+p.pass>100||!p.pass||+p.tries<1||p.items.some(r=>r.question&&(!Number.isInteger(+r.correct)||+r.correct<1||+r.correct>String(r.options||'').split('\n').length||!String(r.options||'').includes('\n')||String(r.options||'').split('\n').some(x=>!x.trim())))))return alert('Check the pass mark, attempts and quiz answers. Include two or more options and the correct answer number.')
- if(kind==='shop'&&p.items.some(r=>r.price===''||!Number.isFinite(+r.price)||+r.price<0))return alert('Enter a valid price for every product.')
- $('form').hidden=false;$('result').replaceChildren();$('message').textContent=''
- $('price').textContent=p.brand+' · '+kind+' · '+(JSON.stringify(p).length/1e6).toFixed(2)+' MB of 6 MB. '+(kind==='website'?'Basic one-page design starts at J$10,000. Extras and hosting are quoted separately. ':'')+'Requested extras: '+(p.features.join(', ')||'None')
- $('dialog').showModal()
+ if(!String(p.brand||'').trim()||!String(p.title||'').trim()){go(0);notify('Add a name and headline first.');return}
+ if(!p.items.length){go(2);notify('Choose at least one item.');return}
+ const prev=tab;tab=2
+ if(!checkStep()){go(2);checkStep();return}
+ tab=prev;ask(p)
 }
 $('close').onclick=()=>$('dialog').close()
 $('dialog').oncancel=e=>{if($('send').disabled)e.preventDefault()}
-$('form').onsubmit=async e=>{
- e.preventDefault()
- const q={...p,...Object.fromEntries(new FormData(e.target))},body=JSON.stringify(q)
- const size=new Blob([body]).size
- $('send').disabled=$('close').disabled=true;$('message').textContent='Saving your design… Please wait.';$('result').replaceChildren()
- let ref=''
- try{
- if(size>6000000)throw Error('Project exceeds 6 MB. Remove some uploads or use the file option.')
- const response=await fetch('https://bc-converter-production.up.railway.app/studio/submit',{method:'POST',body,signal:AbortSignal.timeout(55000)})
- if(response.status===429)throw Error('Too many requests. Try again in ten minutes.')
- if(!response.ok)throw Error('The server could not save this project.')
- ref=(await response.json()).ref
- if(!/^BC-[A-Z]{3}-[A-F0-9]{12}$/.test(ref)){ref='';throw Error()}
- $('form').hidden=true;$('message').textContent='Project received · '+ref+'\nKeep this reference. You can also send us an email with the reference below.'
- }catch(err){$('message').textContent='Submission unconfirmed. '+(err.name==='Error'?err.message:'')+'\nDownload your project and attach it manually to an email to beginningconcepts.org@gmail.com.'}
- finally{$('send').disabled=$('close').disabled=false}
- const email=document.createElement('a');email.className='btn primary';email.textContent=ref?'Open email with reference':'Open email draft'
- const summary=['Please quote for my '+kind+' project.',ref||'I will attach my design file.',q.brand,q.contact,q.email,q.phone,q.features.join(', '),q.notes].join('\n')
- email.href='mailto:beginningconcepts.org@gmail.com?subject='+encodeURIComponent('Design request · '+(ref||kind))+'&body='+encodeURIComponent(Array.from(summary).slice(0,950).join(''))
- const download=document.createElement('button');download.textContent='Download project';download.onclick=()=>saveFile({...q,ref},ref||'BC-'+kind)
- $('result').append(download,email)
+function receipt(ref,q){
+ $('dtitle').textContent='Request saved ✓';$('close').textContent='Done'
+ form.hidden=true
+ $('message').textContent='Beginning Concepts has your design and contact details. You’re finished. No email is needed.'
+ $('result').innerHTML=`<div class="ticket">Your reference<strong>${esc(ref)}</strong><span>${esc(q.brand)}</span></div><p>Keep this number for questions about your quote. No payment has been taken.</p><button id="copyRef">Copy reference</button><button id="downloadRef">Save my design</button>`
+ $('copyRef').onclick=async()=>{try{await navigator.clipboard.writeText(ref);$('copyRef').textContent='Copied ✓'}catch{$('copyRef').textContent='Press and hold the reference to copy'}}
+ $('downloadRef').onclick=()=>saveFile({...project,ref},ref)
+ try{localStorage.setItem(key()+'.receipt',ref)}catch{}
+ $('dialog').scrollTop=0
 }
+form.onsubmit=async e=>{
+ e.preventDefault()
+ if($('send').disabled)return
+ const fields=Object.fromEntries(new FormData(form))
+ for(const k of Object.keys(fields))fields[k]=fields[k].trim()
+ const phone=fields.phone.replace(/[\s()+.-]/g,'')
+ const fail=(k,msg)=>{form.elements[k].focus();form.elements[k].setCustomValidity(msg);form.elements[k].reportValidity()}
+ if(!fields.contact)return fail('contact','Enter your name.')
+ if(!fields.email&&!phone)return fail('phone','Please enter a phone number or email so we can reply.')
+ if(fields.phone&&!/^\d{7,15}$/.test(phone))return fail('phone','Check your phone number, including the area code.')
+ if(fields.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.email))return fail('email','Check the email address.')
+ if(quick)fields.notes=('Template request. Sample content may need replacing. '+fields.notes).slice(0,2000)
+ const q={...project,...fields}
+ const raw=JSON.stringify(q)
+ if(lastBody===raw&&confirmed){receipt(confirmed,q);return}
+ if(raw!==lastBody){lastBody=raw;lastToken=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');confirmed=''}
+ const body=JSON.stringify({...q,requestToken:lastToken})
+ const size=new Blob([body]).size
+ $('send').disabled=$('close').disabled=true;$('send').textContent='Sending…';$('message').textContent='Saving your request. Please keep this window open.';$('result').replaceChildren()
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000)
+ try{
+ if(size>12000000)throw Error('This design is over 12 MB. Remove a large file or use the email option below.')
+ const response=await fetch('https://bc-converter-production.up.railway.app/studio/submit',{method:'POST',body,signal:controller.signal})
+ if(response.status===429)throw Error('Please wait ten minutes before trying again.')
+ if(response.status===400)throw Error('Check your contact details and try again.')
+ if(!response.ok)throw Error('The server could not save your design. Please try again.')
+ const ref=(await response.json()).ref
+ if(!/^BC-[A-Z]{3}-[A-F0-9]{12}$/.test(ref))throw Error('Please try again.')
+ confirmed=ref;receipt(ref,q)
+ }catch(err){
+ $('dtitle').textContent='Request unconfirmed'
+ $('message').textContent='We couldn’t confirm delivery. '+(err.name==='Error'&&err.message?err.message:'Check your connection and try again.')
+ $('result').innerHTML='<details open><summary>Send by email instead</summary><p>1. Download the design below.<br>2. Open your email, attach the downloaded file and press Send. Opening the draft alone does not send it.</p><button id="backup">1. Download design</button><a class="button" id="mail">2. Open email draft</a><p>beginningconcepts.org@gmail.com</p></details>'
+ $('backup').onclick=()=>saveFile(q,'BC-'+kind)
+ $('mail').href='mailto:beginningconcepts.org@gmail.com?subject='+encodeURIComponent('Quote request · '+q.brand)+'&body='+encodeURIComponent(['Please quote for my '+titles[kind]+' design. I have attached my project.',q.contact,q.phone,q.email].join('\n'))
+ $('message').scrollIntoView({block:'center'})
+ }finally{clearTimeout(timeout);$('send').disabled=$('close').disabled=false;$('send').textContent=confirmed?'Send my request':'Try again'}
+}
+form.oninput=()=>{form.elements.phone.setCustomValidity('');form.elements.email.setCustomValidity('');form.elements.contact.setCustomValidity('')}
+$('dialog').onclose=()=>{if(form.hidden){form.reset();if($('sample').open)$('sample').close();if(inGallery)gallery()}}
 loadDraft()
 
