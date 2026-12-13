@@ -80,6 +80,7 @@ async function handler(req,env){
  if(!l||!same(computed,l.password_hash))return error('Invalid credentials',401);
  return json({name:l.name},200,{'Set-Cookie':await session(env,l.id)})
  }
+ if(method==='GET'&&!['me','courses','admin','verify','health'].includes(parts[0]))return env.ASSETS?env.ASSETS.fetch(req):error('Learner application not configured',404);
  const person=await learner(req,env);if(!person)return error('Sign in required',401);
  if(method==='POST'&&url.pathname==='/logout'){await run(env,'DELETE FROM sessions WHERE hash=?',await digest(cookie(req)));return json({ok:true},200,{'Set-Cookie':'bc_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict'})}
  if(method==='GET'&&url.pathname==='/me')return json({name:person.name,courses:await all(env,'SELECT c.id,c.revision FROM courses c JOIN enrollments e ON c.id=e.course_id AND c.revision=e.revision WHERE e.learner_id=?',person.id)});
@@ -91,6 +92,10 @@ async function handler(req,env){
  if(!q.library.some(d=>d.id===parts[3]))return error('Unknown document',404);
  const obj=await env.PRIVATE_DOCS.get(c.id+'/'+parts[3]);if(!obj)return error('Document not available',404);
  return new Response(obj.body,{headers:{'Content-Type':'application/pdf','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}})}
+ if(method==='POST'&&parts[2]==='pretest'){
+ const x=await body(req,20000);
+ if(!Array.isArray(x.answers)||x.answers.length!==questions.length||x.answers.some((v,j)=>!Number.isInteger(v)||v<1||v>questions[j].options.split('\n').length))return error('Invalid answers');
+ return json({score:questions.length?Math.round(questions.filter((r,j)=>+r.correct===x.answers[j]).length*100/questions.length):100})}
  if(method==='POST'&&parts[2]==='assessment'){
  const x=await body(req,20000),i=x.unit;
  if(!Number.isInteger(i)||i<-1||i>=q.items.length)return error('Invalid assessment');
