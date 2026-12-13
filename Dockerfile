@@ -3,5 +3,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libreoff
 RUN pip install --no-cache-dir flask gunicorn
 WORKDIR /app
 COPY conversion_server.py render.js .
+COPY photos/ ./photos/
 CMD ["sh","-c","gunicorn -w 1 --threads 2 --timeout 900 -b 0.0.0.0:${PORT:-8080} conversion_server:app"]
 

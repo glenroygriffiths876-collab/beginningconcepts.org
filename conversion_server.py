@@ -317,6 +317,9 @@ def studio_submit():
         if k not in kinds or p['version']!=1 or not isinstance(p['items'],list) or len(p['items'])>100: abort(400)
         fields=[p[a].strip() for a in ('brand','contact','email','phone','notes')]
         if not fields[1] or not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+',fields[2]) or any(len(t)>200 for t in fields[:4]) or len(fields[4])>2000: abort(400)
+        extras=p.get('features',[])
+        if not isinstance(extras,list) or len(extras)>50 or not all(isinstance(x,str) and len(x)<=150 for x in extras): abort(400)
+        if extras: fields[4]+=' · Requested features: '+', '.join(extras)
         ref='BC-'+kinds[k]+'-'+secrets.token_hex(6).upper()
         p['ref']=ref
         raw=json.dumps(p,allow_nan=False,ensure_ascii=False).encode()
@@ -363,6 +366,12 @@ def project_file(ref,fmt):
     p=json.loads(raw)
     if fmt=='html':
         for name in ['contact','email','phone','notes','features','ref']: p.pop(name,None)
+        for item in [p]+p['items']:
+            if not isinstance(item,dict): continue
+            tile=item.get('tile')
+            if type(tile) is int and 0<=tile<16 and not item.get('photo'):
+                image=Path(__file__).with_name('photos')/f'{tile}.webp'
+                if image.exists(): item['photo']='data:image/webp;base64,'+base64.b64encode(image.read_bytes()).decode()
         payload=base64.b64encode(json.dumps(p).encode()).decode()
         raw=('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beginning Concepts</title><body><script>'+Path(__file__).with_name('render.js').read_text()+'\nrender(JSON.parse(atob("'+payload+'")));</script></body></html>').encode()
     elif fmt=='assets':
