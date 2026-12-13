@@ -87,7 +87,7 @@ async function handler(req,env){
  if(!l||!same(computed,l.password_hash))return error('Invalid credentials',401);
  return json({name:l.name},200,{'Set-Cookie':await session(env,l.id)})
  }
- if(method==='GET'&&!['me','courses','admin','verify','health'].includes(parts[0]))return env.ASSETS?env.ASSETS.fetch(req):error('Learner application not configured',404);
+ if(method==='GET'&&!['me','courses','admin','verify','health'].includes(parts[0]))return env.ASSETS?env.ASSETS.fetch(url.pathname==='/'?new Request(new URL('/index.html',url),{headers:req.headers}):req):error('Learner application not configured',404);
  const person=await learner(req,env);if(!person)return error('Sign in required',401);
  if(method==='POST'&&url.pathname==='/logout'){await run(env,'DELETE FROM sessions WHERE hash=?',await digest(cookie(req)));return json({ok:true},200,{'Set-Cookie':'bc_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict'})}
  if(method==='GET'&&url.pathname==='/me')return json({name:person.name,courses:(await all(env,'SELECT c.id,c.revision,c.config FROM courses c JOIN enrollments e ON c.id=e.course_id AND c.revision=e.revision WHERE e.learner_id=?',person.id)).map(c=>({id:c.id,revision:c.revision,title:JSON.parse(c.config).title}))});
