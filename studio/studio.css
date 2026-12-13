@@ -30,3 +30,18 @@ header{padding:10px 5%}.logo b{font-size:23px}
 @media(max-width:540px){.welcome h1{font-size:31px}.welcome{padding:16px;border-radius:20px}.welcome small{display:none}.welcome p{margin-bottom:4px}.personal{margin-top:12px}.personal label{margin-bottom:5px}.switcher{gap:2px;margin:0 0 8px;padding:0}.switcher button{padding:6px 5px}#gallery .filters{padding-bottom:0}.shelf{margin:12px 0}.catalogue h2{font-size:22px}.shelf button{font-size:13px}.cards{gap:18px}#compare .line button{white-space:nowrap}#look h2{font-size:22px}.line #stageQuote{display:none}.wide .line #stageQuote{display:block}.design .love{top:7px;right:7px}#sampleTitle{max-width:47vw}#sample .line:last-child .primary{font-size:13px}.tools button{padding:6px}.logo span{letter-spacing:0}}
 @media(max-width:380px){#gallery .shelf button{font-size:12px;gap:4px;padding:6px}#gallery .shelf svg{width:16px}.tools button{font-size:12px;padding:5px}.line #tapEdit,.line #styleNow,.line #stageQuote,.line #expand{font-size:12px;padding:6px}.logo img{display:none}#stage .line{gap:4px}#sample .line:last-child button{font-size:12px}.cardfoot b{font-size:13px}}
 
+
+.domainLink{display:block;width:fit-content;padding:8px 0;border:0;background:transparent;color:#12568b;font:600 15px/1.4 system-ui;text-decoration:underline;text-underline-offset:4px;text-align:left;white-space:normal}
+.welcome .domainLink{color:#fff}.welcome .domainLink:hover,.domainLink:hover{background:transparent;opacity:.9}
+#siteOffer{font-size:15px;text-align:center;color:#193f60;line-height:1.4}
+#siteOffer .domainLink{display:inline;min-height:0;padding:0;font-size:inherit}
+#domainGuide ol{padding-left:21px}#domainGuide li{margin:16px 0}#domainGuide li::marker{color:#145589;font-weight:bold}
+#domainGuide a{white-space:normal;max-width:100%;height:auto}
+#sitePlan{background:#eff5fb;border-radius:16px;padding:14px;margin:12px 0}
+#sitePlan label{margin:8px 0 5px}#sitePlan select{width:100%;max-width:100%;font-size:16px;min-height:46px}
+#sitePlan .domainLink{margin-top:6px}
+@media(max-width:500px){#siteOffer{font-size:14px}#sitePlan{padding:10px}#sitePlan select{font-size:15px;padding:8px}#domainGuide a{font-size:14px}}
+.cardActions{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 12px}
+.design .cardActions button{flex:1 1 112px;padding:8px 4px;font-size:14px;margin:0;width:auto;gap:4px}
+#dialog #dtitle{font-size:clamp(21px,6.5vw,27px);margin-right:76px}
+#sitePlan [hidden]{display:none}

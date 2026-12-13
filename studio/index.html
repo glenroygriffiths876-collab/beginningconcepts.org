@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design Studio · Beginning Concepts</title>
-<link rel="stylesheet" href="studio.css?v=4"></head><body>
+<link rel="stylesheet" href="studio.css?v=5"></head><body>
 <header><a href="/" class="logo"><img alt="" src="/assets/brand-logo-hd.avif"><span>Beginning Concepts<b>Design Studio</b></span></a>
 <div class="tools"><button id="undo" aria-label="Undo">↶ Undo</button><button id="redo" aria-label="Redo">↷ Redo</button><button id="menu" aria-expanded="false">Menu ☰</button></div>
 <div id="drawer" hidden><label>What are you making?<select id="kind"><option value="website">Website</option><option value="shop">Online store</option><option value="course">Course</option><option value="arcade">Arcade</option></select></label><button id="library">My designs</button><button id="keep">Save a copy</button><button id="save">Download my design</button><button id="openFile">Open a saved design</button><input id="file" hidden type="file" accept=".json"><a id="demo">Try the sample ↗</a><button id="restart">Choose another template</button><a href="/">Back to Beginning Concepts</a></div></header>
@@ -15,13 +15,34 @@
 <dialog id="sheet"><div class="line"><h2 id="sheetTitle"></h2><button data-dismiss>Cancel</button></div><form id="smallEdit"><div id="fields"></div><p id="editNote" role="status"></p><button class="primary" id="apply">Save change</button></form></dialog>
 <dialog id="compare"><div class="line"><b>Compare designs</b><button data-dismiss>Close</button></div><div id="pair"></div></dialog>
 <dialog id="palette"><div class="line"><h2>Try a new look</h2><button data-dismiss>Close</button></div><p>Your pictures and words stay in place. Use Undo to go back.</p><div id="looks"></div></dialog>
-<dialog id="sample"><div class="line"><b id="sampleTitle"></b><button id="favTry" aria-label="Save favourite">♡</button><button id="cancelSample">← Designs</button></div><iframe id="sampleFrame" title="Try this design" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-modals"></iframe><div class="line"><button id="prevTry" aria-label="Previous design">‹</button><button id="editSample">Personalise</button><button id="useAsIs" class="primary">Get a quote</button><button id="nextTry" aria-label="Next design">›</button></div></dialog>
+<dialog id="sample"><div class="line"><b id="sampleTitle"></b><button id="favTry" aria-label="Save favourite">♡</button><button id="cancelSample">← Designs</button></div><div id="siteOffer" hidden>We can build this with your branding, add features and connect <button type="button" class="domainLink" data-guide>your own domain</button>.</div><iframe id="sampleFrame" title="Try this design" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-modals"></iframe><div class="line"><button id="prevTry" aria-label="Previous design">‹</button><button id="editSample">Personalise</button><button id="useAsIs" class="primary">Get a quote</button><button id="nextTry" aria-label="Next design">›</button></div></dialog>
+<dialog id="domainGuide" aria-labelledby="guideTitle">
+<div class="line"><b>Beginning Concepts</b><button data-dismiss>Close</button></div>
+<h2 id="guideTitle">Your own web address</h2>
+<p>A domain is the address people type to find you, like <strong>yourbusiness.com</strong>.</p>
+<ol>
+<li><strong>Check a name you like.</strong><p>Type it into Cloudflare’s search box. If it’s taken, try a shorter name or another ending like .org.</p>
+<a class="button primary" href="https://www.cloudflare.com/domains/" target="_blank" rel="noopener noreferrer">Search Cloudflare ↗</a>
+<a class="domainLink" href="https://pricing.registrar.cloudflare.com/" target="_blank" rel="noopener noreferrer">Registration & renewal prices ↗</a>
+<p>Both links open a new tab. Return here when you’re ready. Searching does not reserve a name.</p></li>
+<li><strong>Request a quote.</strong><p>Choose a design and tell us which name you like. Already own one? We can connect it. You can also ask us to help you choose.</p></li>
+<li><strong>Approve your plan.</strong><p>We’ll confirm the changes, hosting and costs with you. We’ll guide you through registering in your own account, then connect and test your site before launch.</p></li></ol>
+<p class="box">Domain registration and renewals cost extra. You don’t need to buy anything now or share your password.</p>
+<button data-dismiss class="primary">Back to the studio</button></dialog>
 <dialog id="dialog"><button style="float:right" id="close">Close</button><h2 id="dtitle">Request a quote</h2>
 <form id="form"><p id="price"></p><p id="quickNote">We’ll use this example as a starting point. You can supply your own words and photos later.</p>
+<div id="sitePlan" hidden>
+<label for="designPlan">What would you like us to build?</label>
+<select id="designPlan"><option>Use my branding</option><option>Improve this design</option><option>Help me decide</option></select><label hidden id="improveRow">What should we change? (optional)<textarea id="improve" maxlength="350" rows="2" placeholder="For example, add online bookings"></textarea></label>
+<label for="domainPlan">Your web address (domain)</label>
+<select id="domainPlan"><option>Decide later</option><option>I want a new domain</option><option>I already own a domain</option><option>Help me choose a name</option></select>
+<label id="addressRow" hidden>Domain name (optional)<input id="address" placeholder="yourbusiness.com" maxlength="150" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
+<button type="button" data-guide class="domainLink">Domain prices & setup guide</button>
+</div>
 <label>Your name<input required name="contact" autocomplete="name" maxlength="120"></label>
 <b>How can we reach you?</b><p>Enter a phone number or an email address.</p>
 <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="60" placeholder="876 555 0123"></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="180"></label>
-<details><summary>Anything else you need? (optional)</summary><label>Message<textarea name="notes" maxlength="1900" placeholder="What would you like us to change?"></textarea></label></details>
+<details id="extraNote"><summary>Anything else you need? (optional)</summary><label>Message<textarea name="notes" maxlength="1300" placeholder="What would you like us to change?"></textarea></label></details>
 <label class="check"><input required type="checkbox">I have permission to share these files and agree to Beginning Concepts storing my design and contact details for this quote.</label><p>Send directly to Beginning Concepts. No payment or separate email is needed.</p><button class="primary" id="send">Send my request</button></form>
 <p id="message" role="status"></p><div id="result"></div></dialog>
-<script src="render.js?v=3"></script><script src="studio.js?v=4"></script></body></html>
+<script src="render.js?v=3"></script><script src="studio.js?v=5"></script></body></html>

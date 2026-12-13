@@ -358,7 +358,7 @@ function gallery(){
  const name=titles[kind]
  $('gallery').innerHTML=`<div class="switcher">${Object.entries(titles).map(([v,t])=>`<button aria-pressed="${v===kind}" data-kind="${v}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
  ${saved?`<div class="resume"><span>Continue your design<br><b>${esc(p.brand||p.title)}</b></span><button class="primary" id="resume">Continue →</button></div>`:''}
- <div class="welcome"><div><small>BEGINNING CONCEPTS &nbsp; / &nbsp; DESIGN STUDIO</small><h1>${kind==='website'?'Your business, online.':kind==='course'?'Share what you know.':kind==='shop'?'Open your storefront.':'Build your arcade.'}</h1><p>Pick a design. Make it yours or ask us to finish it.</p><a href="/${samples[kind]}/" target="_blank" rel="noopener">${kind==='arcade'?'Play the games':'Try a sample '+name} ↗</a></div><div class="personal"><label for="own">Try your name on every design</label><input id="own" value="${esc(own)}" placeholder="Enter a business name" maxlength="120"></div></div>
+ <div class="welcome"><div><small>BEGINNING CONCEPTS &nbsp; / &nbsp; DESIGN STUDIO</small><h1>${kind==='website'?'Your business, online.':kind==='course'?'Share what you know.':kind==='shop'?'Open your storefront.':'Build your arcade.'}</h1><p>${['website','shop'].includes(kind)?'Request any design as shown or ask us to improve it. We’ll use your branding and can connect your own domain.':'Pick a design. Make it yours or ask us to finish it.'}</p><a href="/${samples[kind]}/" target="_blank" rel="noopener">${kind==='arcade'?'Play the games':'Try a sample '+name} ↗</a>${['website','shop'].includes(kind)?'<button class="domainLink" data-guide>Check domain names & prices →</button>':''}</div><div class="personal"><label for="own">Try your name on every design</label><input id="own" value="${esc(own)}" placeholder="Enter a business name" maxlength="120"></div></div>
  <div class="shelf"><div class="search">${icon('search')}<input type="search" id="find" aria-label="Find a design" placeholder="${kind==='website'?'Search bakery, taxi, hotel…':'Search '+name+' designs'}" value="${esc(query)}"></div><button id="starred"></button><button id="compareBtn" class="primary">Compare</button><button id="mine">${icon('folder')} My designs</button></div>
   <div id="filters" class="wrap filters"></div><div class="line catalogue"><h2 id="headingList"></h2><small id="found"></small></div><div class="cards" id="choices"></div><div id="lastRef"></div>`
  cards()
@@ -379,7 +379,7 @@ function cards(){
  if(group&&!groups[group][1].includes(i))return ''
  if(query&&!(a.join(' ')+' '+(kind==='website'?hints[i]||'':'')).toLowerCase().includes(query.toLowerCase().trim()))return ''
  const q=example(i),label=kind==='arcade'||kind==='website'?a[0]:a[1]
- return `<article class="design"><button class="love" aria-label="Favourite ${esc(label)}" data-fav="${i}" aria-pressed="${fav().has(i)}">${icon('heart')}</button><button class="template" data-view="${i}" aria-label="Preview ${esc(label)}">${scene(q)}<div class="cardfoot">${esc(label)}<b>${icon('eye')} Preview</b></div></button><button class="custom" data-start="${i}">${icon('edit')} Personalise</button></article>`
+ return `<article class="design"><button class="love" aria-label="Favourite ${esc(label)}" data-fav="${i}" aria-pressed="${fav().has(i)}">${icon('heart')}</button><button class="template" data-view="${i}" aria-label="Preview ${esc(label)}">${scene(q)}<div class="cardfoot">${esc(label)}<b>${icon('eye')} Preview</b></div></button><div class="cardActions"><button class="custom" data-start="${i}">${icon('edit')} Personalise</button>${q.title&&['website','shop'].includes(kind)?`<button class="primary" data-order="${i}">Request ${kind==='website'?'site':'store'}</button>`:''}</div></article>`
  }).join('')||'<div class="box"><h3>No matching designs yet</h3><p>You can change the pictures and wording on any design.</p><button id="resetSearch">Show all designs</button></div>'
  updateShortlist()
 }
@@ -397,6 +397,8 @@ function showTrial(i){
  $('favTry').innerHTML=icon('heart');$('favTry').setAttribute('aria-pressed',fav().has(i))
  $('sampleFrame').srcdoc=frameHTML(trial)
  $('sampleTitle').textContent=trial.brand||'Blank canvas'
+ $('siteOffer').hidden=!['website','shop'].includes(kind)||!trial.title
+ $('useAsIs').textContent=kind==='website'?'Request site':kind==='shop'?'Request store':'Get a quote'
  $('useAsIs').hidden=!trial.title
  if(!$('sample').open)$('sample').showModal()
 }
@@ -418,6 +420,7 @@ $('gallery').onclick=e=>{
  if(!fav().size){notify('Tap the heart on a design to save it here.');return}
  query='';$('find').value='';group=0;heartOnly=!heartOnly;cards();return}
  if(d.kind){if(d.kind!==kind){persist();kind=d.kind;loadDraft();window.scrollTo(0,0)}return}
+ if(d.order!==undefined)return ask(example(+d.order),true)
  if(d.view!==undefined)return showTrial(+d.view)
  if(d.start!==undefined)return choose(+d.start)
  if(d.group!==undefined||b.id==='resetSearch'){heartOnly=false;group=+d.group||0;query='';$('find').value='';cards();return}
@@ -477,7 +480,7 @@ async function loadDraft(){
 
 function reset(edit=true){
  menu(false);historyBack=[];future=[];tab=0;last='';$('kind').value=kind;$('demo').href='/'+samples[kind]+'/';$('demo').target='_blank'
- history.replaceState(null,'','?v=4&type='+kind)
+ history.replaceState(null,'','?v=5&type='+kind)
  editing=false;heartOnly=false;if(edit){saved=true;go(0)}else gallery()
 }
 function steps(){return ['Name','Look',{shop:'Products',course:'Lessons',arcade:'Games',website:'Sections'}[kind],...(kind==='course'?['Certificate']:[]),'Review']}
@@ -713,11 +716,22 @@ $('file').onchange=async e=>{
 }
 let project=null,quick=false,lastBody='',lastToken='',confirmed=''
 const form=$('form')
+document.addEventListener('click',e=>{
+ if(!e.target.closest('[data-guide]'))return
+ $('domainGuide').showModal();$('domainGuide').scrollTop=0
+})
+$('domainPlan').onchange=()=>{$('addressRow').hidden=!['1','2','3'].includes(String($('domainPlan').selectedIndex))}
+$('designPlan').onchange=()=>{$('improveRow').hidden=$('designPlan').selectedIndex!==1}
+let classicRequest=null
+
 function ask(q,asIs=false){
  project=q;quick=asIs
- $('dtitle').textContent='Request a quote'
+ $('dtitle').textContent=q.kind==='website'?'Request this website':q.kind==='shop'?'Request this store':'Request a quote'
+ $('sitePlan').hidden=!['website','shop'].includes(q.kind)
+ $('domainPlan').onchange();$('designPlan').onchange()
+ $('quickNote').textContent=q===classicRequest?'We’ll use the sample website as your starting point. Your demo photos stay on your device. You can send them later.':'We’ll use this example as a starting point. You can supply your own words and photos later.'
  form.hidden=false;$('close').textContent='Close';$('result').replaceChildren();$('message').textContent=''
- $('price').textContent=q.brand+' · '+titles[q.kind]+(q.kind==='website'?' · Basic one-page design from J$10,000. Extras and hosting quoted separately.':'')+(q.features.length?' · '+q.features.join(', '):'')
+ $('price').textContent=q.brand+' · '+titles[q.kind]+(q.kind==='website'?' · Basic one-page design from J$10,000. Domain fees, hosting and extra features are separate.':'')+(q.features.length?' · '+q.features.join(', '):'')
  $('quickNote').hidden=!asIs
  $('dialog').showModal();$('dialog').scrollTop=0
 }
@@ -751,7 +765,14 @@ form.onsubmit=async e=>{
  if(!fields.email&&!phone)return fail('phone','Please enter a phone number or email so we can reply.')
  if(fields.phone&&!/^\d{7,15}$/.test(phone))return fail('phone','Check your phone number, including the area code.')
  if(fields.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.email))return fail('email','Check the email address.')
- if(quick)fields.notes=('Template request. Sample content may need replacing. '+fields.notes).slice(0,2000)
+ const brief=[]
+ if(quick)brief.push(project===classicRequest?'Reference: beginningconcepts.org/website-demo/':'Template request. Sample content may need replacing.')
+ if(!$('sitePlan').hidden){
+ brief.push($('designPlan').value,$('domainPlan').value)
+ if(!$('improveRow').hidden&&$('improve').value.trim())brief.push('Changes: '+$('improve').value.trim())
+ if(!$('addressRow').hidden&&$('address').value.trim())brief.push('Domain: '+$('address').value.trim())
+ }
+ fields.notes=[...brief,fields.notes].filter(Boolean).join('\n')
  const q={...project,...fields}
  const raw=JSON.stringify(q)
  if(lastBody===raw&&confirmed){receipt(confirmed,q);return}
@@ -780,5 +801,9 @@ form.onsubmit=async e=>{
 }
 form.oninput=()=>{form.elements.phone.setCustomValidity('');form.elements.email.setCustomValidity('');form.elements.contact.setCustomValidity('')}
 $('dialog').onclose=()=>{if(form.hidden){form.reset();if($('sample').open)$('sample').close();if(inGallery)gallery()}}
-loadDraft()
-
+const classicEntry=kind==='website'&&new URLSearchParams(location.search).get('sample')==='classic'
+loadDraft().then(()=>{
+ if(!classicEntry||kind!=='website')return
+ classicRequest=Object.assign(fresh('website'),{brand:'Website demo',tag:'Your brand. Your story.',title:'Make your business stand out.',description:'Introduce your business with a powerful headline, a compelling message and a beautiful online presence.',button:'Explore our services',heading:'Our services',color:'#102b46',items:['Your first service','Your second service','Your third service'].map(title=>({title,text:''}))})
+ ask(classicRequest,true)
+})
