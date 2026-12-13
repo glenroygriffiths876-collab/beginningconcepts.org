@@ -4,7 +4,7 @@ const enc=new TextEncoder(), now=()=>Math.floor(Date.now()/1000);
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
 const digest=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));
-const passwordHash=async (p,s)=>hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(s),iterations:210000},await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveBits']),256));
+const passwordHash=async (p,s)=>{let bytes=enc.encode(p);for(let i=0;i<6;i++){bytes=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(s+':'+i),iterations:100000},await crypto.subtle.importKey('raw',bytes,'PBKDF2',false,['deriveBits']),256))}return hex(bytes)};
 const same=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let n=0;for(let i=0;i<a.length;i++)n|=a.charCodeAt(i)^b.charCodeAt(i);return n===0};
 const json=(v,status=200,extra={})=>new Response(JSON.stringify(v),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extra}});
 const error=(msg,status=400)=>json({error:msg},status);
@@ -28,7 +28,7 @@ function validate(q){
 function safeConfig(q){
  // Store only fields intended for the published learner app. PDF bytes belong in private R2.
  const pick=(obj,keys)=>Object.fromEntries(keys.filter(k=>obj[k]!==undefined).map(k=>[k,obj[k]]));
- return {...pick(q,['title','brand','description','color','pass','tries','cert','wording','signer','border','logo','signature']),items:q.items.map(r=>pick(r,['title','module','text','question','options','correct','readingId','readingPages','video','photo'])),library:(q.library||[]).map(d=>pick(d,['id','title','kind','pages','note','filename']))};
+ return {...pick(q,['title','brand','description','color','pass','tries','cert','wording','signer','border','logo','signature']),items:q.items.map(r=>pick(r,['title','module','text','question','options','correct','readingId','readingPages','lessonPdfId','video','photo'])),library:(q.library||[]).map(d=>pick(d,['id','title','kind','pages','note','filename']))};
 }
 async function courseFor(env,id,person){const c=await one(env,'SELECT * FROM courses WHERE id=?',id);if(!c)return null;const enrolled=await one(env,'SELECT 1 AS ok FROM enrollments WHERE learner_id=? AND course_id=? AND revision=?',person.id,id,c.revision);return enrolled?{...c,q:JSON.parse(c.config)}:null}
 async function grades(env,c,person){return all(env,'SELECT unit,MAX(score) AS score,COUNT(*) AS attempts FROM attempts WHERE learner_id=? AND course_id=? AND revision=? GROUP BY unit',person.id,c.id,c.revision)}
@@ -57,8 +57,14 @@ async function handler(req,env){
  }
  if(method==='GET'&&parts[0]==='verify'&&idOK(parts[1])){
  const c=await one(env,'SELECT id,course_title,issuer,issued_at,revoked FROM certificates WHERE id=?',parts[1]);
+ if(req.headers.get('Accept')?.includes('text/html')&&env.ASSETS)return env.ASSETS.fetch(new Request(new URL('/verify.html',url),req));
  return c?json({valid:!c.revoked,reference:c.id,course:c.course_title,issuer:c.issuer,issued:c.issued_at}):json({valid:false},404)
  }
+ if(method==='POST'&&parts[0]==='verify'&&idOK(parts[1])){
+ const x=await body(req,2000);if(typeof x.name!=='string'||x.name.length>120)return error('Invalid name');
+ const c=await one(env,'SELECT learner_name,revoked FROM certificates WHERE id=?',parts[1]);
+ const norm=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('en');
+ return json({matches:!!c&&!c.revoked&&norm(c.learner_name)===norm(x.name)})}
  if(method==='POST'&&url.pathname==='/register'){
  const x=await body(req,10000),email=String(x.email||'').trim().toLowerCase(),name=String(x.name||'').trim(),pass=x.password;
  if(!emailOK(email)||!name||name.length>120||typeof pass!=='string'||pass.length<12||pass.length>256||!/^[a-f0-9]{64}$/.test(x.invitation||''))return error('Invalid registration details');
@@ -83,7 +89,7 @@ async function handler(req,env){
  if(method==='GET'&&!['me','courses','admin','verify','health'].includes(parts[0]))return env.ASSETS?env.ASSETS.fetch(req):error('Learner application not configured',404);
  const person=await learner(req,env);if(!person)return error('Sign in required',401);
  if(method==='POST'&&url.pathname==='/logout'){await run(env,'DELETE FROM sessions WHERE hash=?',await digest(cookie(req)));return json({ok:true},200,{'Set-Cookie':'bc_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict'})}
- if(method==='GET'&&url.pathname==='/me')return json({name:person.name,courses:await all(env,'SELECT c.id,c.revision FROM courses c JOIN enrollments e ON c.id=e.course_id AND c.revision=e.revision WHERE e.learner_id=?',person.id)});
+ if(method==='GET'&&url.pathname==='/me')return json({name:person.name,courses:(await all(env,'SELECT c.id,c.revision,c.config FROM courses c JOIN enrollments e ON c.id=e.course_id AND c.revision=e.revision WHERE e.learner_id=?',person.id)).map(c=>({id:c.id,revision:c.revision,title:JSON.parse(c.config).title}))});
  if(parts[0]!=='courses'||!idOK(parts[1]))return error('Unknown route',404);
  const c=await courseFor(env,parts[1],person);if(!c)return error('Course not available',404);
  const q=c.q,g=await grades(env,c,person),p=+q.pass,done=q.items.every((_,i)=>passed(g,i,p)),questions=q.items.filter(r=>r.question);
