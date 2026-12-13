@@ -15,7 +15,7 @@ const presets=[
 ['Events','The Garden','Celebrate with us.','A tropical setting for your special occasion.','Venue|Packages|Availability','#875368'],
 ['Construction','Stone Works','Built for island life.','From first drawings to final finishes.','Our work|Services|Contact','#85481d'],
 ['Blank canvas','','','','','#283953']]
-const options={website:['WhatsApp','Booking calendar','Card payments','Enquiry form','Domain & hosting','Additional pages'],shop:['Card payments','Bank transfer receipt','WhatsApp checkout','Stock management','Delivery tracking'],course:['Learner accounts','Progress tracking','Verified certificates with QR','Paid enrolment','Offline lessons'],arcade:['Custom branding','Music & sound effects','Leaderboard','New game design','Embed on my site']}
+const options={website:['WhatsApp','Booking calendar','Card payments','Enquiry form','Domain & hosting','Additional pages'],shop:['Card payments','Bank transfer receipt','WhatsApp checkout','Stock management','Delivery tracking'],course:['Learner accounts','Progress tracking','Verified certificates with QR','Paid enrolment','Offline lessons','Private document hosting','Custom domain and handover'],arcade:['Custom branding','Music & sound effects','Leaderboard','New game design','Embed on my site']}
 function fresh(kind,i=0){
  const [tag,brand,title,description,titles,color]=presets[i]
  const base={version:1,kind,brand,title,tag,description,color,layout:['split','cover','center','bold'][i%4],font:'0',button:'Explore',heading:'Discover more',footer:'Get in touch',features:[],items:titles.split('|').map((title,j)=>({title,text:i?'':['Take a bamboo raft down the river with a local guide.','Visit the market and share a traditional lunch.','End your day on the water in Negril.'][j]}))}
@@ -28,7 +28,7 @@ let kind=new URLSearchParams(location.search).get('type')
 if(!Object.hasOwn(samples,kind))kind='website'
 let p,tab=0,historyBack=[],future=[],timer,last='',lastTime=0,revision=0
 const key=()=> 'bc.studio.v1.'+kind
-function valid(q){return q&&q.version===1&&Object.hasOwn(samples,q.kind)&&Array.isArray(q.items)&&q.items.length<=100&&q.items.every(r=>r&&typeof r==='object'&&!Array.isArray(r))&&Array.isArray(q.features)}
+function valid(q){return q&&(!q.library||Array.isArray(q.library)&&q.library.length<=100&&q.library.every(d=>d&&typeof d==='object'&&typeof d.id==='string'&&typeof d.pdf==='string'))&&q.version===1&&Object.hasOwn(samples,q.kind)&&Array.isArray(q.items)&&q.items.length<=100&&q.items.every(r=>r&&typeof r==='object'&&!Array.isArray(r))&&Array.isArray(q.features)}
 const add=[
 ['Restaurant','Island Table','A taste of home.','Join us for jerk chicken, garden sides and Sunday lunch.','Our menu|Reservations|Catering','#773620'],
 ['Fitness','Move Club','Find your rhythm.','Small group workouts and personal coaching in Montego Bay.','Classes|Coaching|Membership','#142937'],
@@ -527,7 +527,7 @@ $('kind').onchange=e=>{persist();kind=e.target.value;loadDraft()}
 $('size').onchange=e=>$('frame').style.maxWidth=e.target.value
 function field(k,label,type='',i=-1){
  let value=(i<0?p:p.items[i])[k]??'',data=`data-key="${k}" data-i="${i}"`
- let html=Array.isArray(type)?`<select ${data}>${type.map(([v,t])=>`<option value="${v}" ${v==value?'selected':''}>${t}</option>`).join('')}</select>`:
+ let html=Array.isArray(type)?`<select ${data}>${type.map(([v,t])=>`<option value="${esc(v)}" ${v==value?'selected':''}>${esc(t)}</option>`).join('')}</select>`:
  type==='area'?`<textarea rows="4" maxlength="15000" ${data}>${esc(value)}</textarea>`:
  type==='image'||type==='pdf'?`<input type="file" accept="${type==='pdf'?'application/pdf':'image/*'}" ${data}>${value?`<button data-clear="${k}" data-i="${i}">Remove upload</button>`:''}`:
  `<input ${data} type="${type||'text'}" maxlength="200" min="${k==='tries'||k==='correct'?1:0}" ${k==='pass'?'max="100"':''} value="${esc(value)}">`
@@ -578,7 +578,7 @@ function draw(){
 function pdfBytes(q){return [...(q.library||[]),...(q.items||[])].reduce((sum,r)=>sum+Math.floor(String(r.pdf||'').length*.75),0)}
 async function upload(file,pdf){
  if(file.size>(pdf?25000000:15000000))throw Error('Choose an image under 15 MB or PDF under 25 MB.')
- if(pdf){if(await file.slice(0,5).text()!=='%PDF-')throw Error('Choose a PDF.');return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}
+ if(pdf){if(await file.slice(0,5).text()!=='%PDF-')throw Error('Choose a PDF.');return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(new Blob([file],{type:'application/pdf'}))})}
  const b=await createImageBitmap(file),scale=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas')
  c.width=Math.max(1,b.width*scale);c.height=Math.max(1,b.height*scale);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close()
  return c.toDataURL(file.type==='image/png'&&(file.size<750000||!pdf&&file.size<1500000)?'image/png':'image/jpeg',.8)
