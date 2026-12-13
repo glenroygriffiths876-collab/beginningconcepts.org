@@ -104,6 +104,72 @@ body.home{background:#f7f5ef;color:#102c40}
 }
 @media(max-width:350px){.bc-h-inner,.bc-home-inner{width:92%}.bc-h-copy h1{font-size:38px}.bc-h-actions a{font-size:12px}.bc-invite{flex-wrap:wrap}.bc-feature h2{font-size:26px}.bc-all{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.bc-h-copy,.bc-h-visual{animation:none}.bc-case:hover,.bc-primary:hover,.bc-outline:hover{transform:none}}
+
+/* Refined editorial composition and independently floating controls. */
+body.home:after{content:none!important;display:none!important}
+body.home .bc-float-tools{left:max(14px,env(safe-area-inset-left))!important;bottom:calc(19px + env(safe-area-inset-bottom))!important;gap:8px!important}
+body.home .bc-float-tools #bc-more{width:58px!important;min-width:58px!important;height:58px!important;min-height:58px!important;border-radius:50%!important;display:flex!important;flex-direction:column!important;gap:2px!important;padding:0!important;background:#102c40!important;color:#fff!important;border:1px solid #c6a56d!important;box-shadow:0 6px 22px #09233842!important;font-size:0!important;line-height:1!important}
+body.home .bc-float-tools #bc-more:before{content:"•••";font-size:21px;letter-spacing:2px;color:#f1d29d;line-height:.8}
+body.home .bc-float-tools #bc-more:after{content:"More";font-size:11px;letter-spacing:.03em;color:white}
+body.home .bc-float-tools.expanded #bc-more:before{content:"×";font-size:25px;letter-spacing:0}
+body.home .bc-float-tools.expanded #bc-more:after{content:"Close"}
+body.home .bc-float-tools.expanded>button:not(#bc-more),body.home .bc-float-tools.expanded>a.bc-whatsapp{box-shadow:0 7px 22px #102c4030!important;border-radius:11px!important}
+body.home .gia-launch{right:max(14px,env(safe-area-inset-right));bottom:calc(19px + env(safe-area-inset-bottom));padding:0;display:flex;flex-direction:column;gap:0;filter:none}
+body.home .gia-launch .gia-face{width:58px;height:58px;border:2px solid #c6a56d;box-shadow:0 6px 22px #09233845}
+body.home .gia-launch .gia-label{position:absolute;right:0;left:auto;bottom:64px;background:#102c40;color:#fff;border:1px solid #c6a56d;border-radius:99px;font-size:11px;padding:5px 10px;opacity:0;pointer-events:none}
+body.home .gia-launch:is(:hover,:focus-visible) .gia-label{opacity:1}
+body.home .gia-panel{bottom:calc(88px + env(safe-area-inset-bottom));max-height:calc(100dvh - 105px - env(safe-area-inset-bottom))}
+body.home footer.wrap{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+.home .bc-hero{background:radial-gradient(ellipse at 84% 18%,#244b56 0%,transparent 48%),radial-gradient(ellipse at 9% 99%,#183849 0%,transparent 42%),#0a1f2c}
+.home .bc-hero:before{background:repeating-linear-gradient(115deg,transparent 0 94px,#a4c3cb0b 95px 96px)}
+.home .bc-h-copy h1{font-size:clamp(45px,5.3vw,84px);letter-spacing:-.065em;line-height:1.02}
+.home .bc-h-copy h1 em{font-size:.89em;letter-spacing:-.05em;line-height:1.14}
+.home .bc-h-actions .bc-primary,.home .bc-h-actions .bc-outline{border-radius:999px;gap:11px}
+.home .bc-h-visual .bc-cinema{border-radius:15px;box-shadow:0 24px 65px #0004,0 0 0 6px #ffffff09}
+.home .bc-h-visual .bc-cinema .bc-play{max-width:52%}
+.home .bc-caption{margin-top:14px}
+.bc-discover{padding:clamp(20px,3vw,34px) 0 0}
+.bc-discover-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.bc-discover-head h2{font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:clamp(16px,1.7vw,24px);letter-spacing:-.035em;margin:0}
+.bc-discover-head>span{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#80591f;font-weight:800;white-space:nowrap}
+.bc-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid #dcd5c9;border-radius:16px;background:#fffdf9;overflow:hidden}
+.bc-product{display:flex;align-items:center;min-width:0;gap:12px;min-height:94px;padding:16px 14px;position:relative;transition:background .2s}
+.bc-product+.bc-product{border-left:1px solid #e5ded2}
+.bc-product:hover{background:#f0e8da}
+.bc-product:focus-visible{outline-offset:-3px}
+.bc-product-icon{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:13px;background:#183e52;color:#fff;box-shadow:0 4px 9px #163f4d20}
+.bc-product-icon svg{width:25px;height:25px;stroke-width:1.6}
+.bc-product-icon.bc-p-tv{background:linear-gradient(145deg,#334d69,#182a43)}
+.bc-product-icon.bc-p-tools{background:linear-gradient(145deg,#3a7776,#155254)}
+.bc-product-icon.bc-p-game{background:linear-gradient(145deg,#685782,#443353)}
+.bc-product-icon.bc-p-book{background:linear-gradient(145deg,#8a693f,#624b31)}
+.bc-product strong,.bc-product small{display:block;line-height:1.25}
+.bc-product strong{font-size:14px;letter-spacing:-.025em;color:#102e43}
+.bc-product small{font-size:11px;margin-top:5px;color:#526475}
+.bc-p-arrow{margin-left:auto;flex:none;color:#8a642e;font-size:15px;transition:transform .2s}
+.bc-product:hover .bc-p-arrow{transform:translate(2px,-2px)}
+.home .bc-feature{padding-top:clamp(27px,4vw,55px)}
+.home .bc-feature-head h2{font-size:clamp(29px,4vw,49px)}
+.home .bc-case-art{border-radius:14px}
+.home .bc-showcase{gap:20px}
+.bc-health{background:radial-gradient(ellipse at 76% 18%,#bfd5d5,#8fb3b9 48%,#48717d)}
+.bc-health .bc-device{background:#f7faf9;border-color:#183340;transform:rotate(3deg)}
+.bc-health-ui{padding:clamp(9px,1.6vw,20px)}
+.bc-health-brand{display:flex;align-items:center;gap:7px;color:#245666;font-size:clamp(10px,1.3vw,16px);font-weight:800;line-height:1}
+.bc-health-brand img{width:clamp(23px,4vw,47px);height:clamp(23px,4vw,47px);object-fit:contain;border-radius:5px}
+.bc-health-brand small{font-size:7px;letter-spacing:.08em}
+.bc-health .bc-ui-title{font-size:clamp(14px,2.1vw,28px);margin:8px 0}
+.bc-search-art{display:flex;align-items:center;gap:5px;border:1px solid #d3e1e1;border-radius:5px;background:white;padding:5px 8px;color:#42616a;font-size:9px}
+.bc-search-art svg{width:12px;height:12px}
+.bc-docs-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+.bc-docs-art span{padding:7px 2px;background:#e1efec;border:1px solid #cadfda;border-radius:5px;font-size:8px;text-align:center;color:#245666}
+.home .bc-invite{border:0;background:#eae4d8;border-radius:16px;padding:clamp(20px,3vw,32px);margin-bottom:8px}
+.home .bc-invite .bc-primary{border-radius:999px}
+@media(max-width:900px){.bc-products{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-product:nth-child(3){border-left:0}.bc-product:nth-child(n+3){border-top:1px solid #e5ded2}}
+@media(max-width:760px){.home .bc-h-copy h1{font-size:clamp(39px,10.6vw,61px);margin:12px 0;line-height:1.02}.home .bc-h-inner{gap:18px;padding:22px 0 18px}.home .bc-h-copy p{font-size:15px;max-width:37ch}.home .bc-h-actions .bc-primary,.home .bc-h-actions .bc-outline{gap:5px}.home .bc-h-visual .bc-cinema{border-radius:11px}.home .bc-caption{margin-top:10px}.bc-discover{padding-top:19px}.bc-discover-head{margin-bottom:9px}.bc-discover-head h2{font-size:17px}.bc-discover-head>span{font-size:9px}.bc-products{border-radius:13px}.bc-product{padding:12px 9px;min-height:75px;gap:8px}.bc-product-icon{width:35px;height:35px;border-radius:10px}.bc-product-icon svg{width:20px;height:20px}.bc-product strong{font-size:12px;line-height:1.2}.bc-product small{font-size:10px;margin-top:4px}.bc-p-arrow{font-size:13px}.home .bc-showcase{gap:11px}.home .bc-case-art{border-radius:10px;height:clamp(128px,39vw,230px)}.bc-health-ui{padding:6px}.bc-health-brand{font-size:8px;gap:3px}.bc-health-brand img{width:20px;height:20px}.bc-health-brand small{font-size:5px}.bc-health .bc-ui-title{font-size:12px;margin:5px 0}.bc-search-art{padding:3px 4px;font-size:6px}.bc-search-art svg{width:8px;height:8px}.bc-docs-art span{font-size:5px;padding:4px 1px}.home .bc-invite{padding:19px 16px;flex-wrap:wrap;gap:13px}.home .bc-invite h2{font-size:25px}}
+@media(max-width:350px){.bc-product{gap:5px;padding:10px 6px}.bc-product-icon{width:30px;height:30px}.bc-product strong{font-size:11px}.bc-product small{font-size:9px}.bc-p-arrow{display:none}.home .bc-h-copy h1{font-size:37px}}
+@media(prefers-reduced-motion:reduce){.bc-product:hover .bc-p-arrow{transform:none}}
+
 </style>
 <link rel="icon" type="image/avif" href="/assets/brand-logo-hd.avif">
 </head><body class="home">
@@ -129,7 +195,7 @@ body.home{background:#f7f5ef;color:#102c40}
 </div></header>
 <main id="main" tabindex="-1" class="wrap">
 <section class="bc-hero" aria-label="Beginning Concepts digital studio"><div class="bc-h-inner">
-<div class="bc-h-copy"><div class="bc-label">Creative digital studio · Jamaica</div><h1>Ideas into <em>digital reality.</em></h1><p>Distinctive websites, intelligent apps and digital experiences built for your vision.</p><div class="bc-h-actions"><a class="bc-primary" href="/design-studio/">Create a website <span aria-hidden="true">↗</span></a><a class="bc-outline" href="/our-work/">See our work <span aria-hidden="true">→</span></a></div></div>
+<div class="bc-h-copy"><div class="bc-label">Independent digital studio · Jamaica</div><h1>Where ideas begin.<em>Potential grows.</em></h1><p>Beautiful websites, intelligent apps and digital experiences. Designed around you.</p><div class="bc-h-actions"><a class="bc-primary" href="/design-studio/">Create a website <span aria-hidden="true">↗</span></a><a class="bc-outline" href="/services/">Explore services <span aria-hidden="true">→</span></a></div></div>
 <div class="bc-h-visual"><section class="bc-cinema" id="brandCinema" aria-label="Beginning Concepts cinematic showcase featuring Gia">
 <div class="bc-film-fallback"><img src="/assets/gia-avatar.jpg" alt="Gia, the Beginning Concepts virtual guide"></div>
 <video id="brandVideo" class="bc-film" autoplay muted playsinline preload="auto" poster="/assets/gia-avatar.jpg" aria-label="Beginning Concepts cinematic introduction featuring Gia"><source src="/assets/beginning-concepts-gia.mp4?v=2" type="video/mp4">Your browser does not support HTML5 video.</video>
@@ -140,14 +206,20 @@ body.home{background:#f7f5ef;color:#102c40}
 </section><div class="bc-caption"><b>Meet Gia · Your digital guide</b><span>Where potential grows</span></div></div>
 </div></section>
 <div class="bc-home-inner">
-<nav class="bc-capabilities" aria-label="Explore our services"><a href="/services/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#laptop"/></svg>Web &amp; commerce</a><a href="/services/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>Apps &amp; AI</a><a href="/design-studio/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#book"/></svg>Digital learning</a></nav>
-<section class="bc-feature" aria-labelledby="bc-selected"><div class="bc-feature-head"><div><div class="bc-label">Selected work</div><h2 id="bc-selected">Built to make a difference.</h2></div><a class="bc-all" href="/our-work/">All projects <span aria-hidden="true">↗</span></a></div>
+<section class="bc-discover" aria-labelledby="bc-discover-title"><div class="bc-discover-head"><h2 id="bc-discover-title">Explore our digital world.</h2><span>Ready to use</span></div>
+<nav class="bc-products" aria-label="Open a Beginning Concepts product">
+<a class="bc-product" href="https://velora.beginningconcepts.org/"><span class="bc-product-icon bc-p-tv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="m10 9 5 2.5-5 2.5ZM9 21h6m-3-3v3"/></svg></span><span><strong>Live TV</strong><small>Watch VELORA</small></span><span class="bc-p-arrow" aria-hidden="true">↗</span></a>
+<a class="bc-product" href="/tools/"><span class="bc-product-icon bc-p-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="4"/></svg></span><span><strong>Free Tools</strong><small>Create &amp; convert</small></span><span class="bc-p-arrow" aria-hidden="true">↗</span></a>
+<a class="bc-product" href="/arcade/"><span class="bc-product-icon bc-p-game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10c3 0 4 3 5 8 1 4-2 5-4 3l-3-3H9l-3 3c-2 2-5 1-4-3 1-5 2-8 5-8Zm-1 4h4m-2-2v4m7-2h.1m3 2h.1"/></svg></span><span><strong>Gaming Arcade</strong><small>Play &amp; unwind</small></span><span class="bc-p-arrow" aria-hidden="true">↗</span></a>
+<a class="bc-product" href="/programmes/"><span class="bc-product-icon bc-p-book"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#book"/></svg></span><span><strong>Event Programmes</strong><small>Digital experiences</small></span><span class="bc-p-arrow" aria-hidden="true">↗</span></a>
+</nav></section>
+<section class="bc-feature" aria-labelledby="bc-selected"><div class="bc-feature-head"><div><div class="bc-label">Selected work</div><h2 id="bc-selected">Design with purpose.</h2></div><a class="bc-all" href="/our-work/">All projects <span aria-hidden="true">↗</span></a></div>
 <div class="bc-showcase">
 <a class="bc-case" href="https://waps.beginningconcepts.org/"><div class="bc-case-art" aria-hidden="true"><span class="bc-art-label">01 · Learning</span><div class="bc-device"><div class="bc-device-bar"><i></i><i></i><i></i><b>WAPS COMMUNICATION</b></div><div class="bc-ui"><div><span class="bc-ui-brand">WAPS</span><b class="bc-ui-title">Every voice matters.</b><span class="bc-ui-sub">Learn. Connect. Communicate.</span><span class="bc-ui-pill">Explore activities</span></div><div class="bc-symbols"><span><b>☺</b>Feelings</span><span><b>▣</b>Choices</span><span><b>✋</b>Help</span><span><b>★</b>Play</span></div></div></div><div class="bc-phone"><strong>My choices</strong><span>☺ Happy</span><span>★ Play</span><span>✋ Help</span></div></div><div class="bc-case-caption"><div><strong>WAPS Communication</strong><small>Accessible learning &amp; communication</small></div><span class="bc-case-arrow" aria-hidden="true">↗</span></div></a>
-<a class="bc-case" href="https://velora.beginningconcepts.org/"><div class="bc-case-art bc-tv" aria-hidden="true"><span class="bc-art-label">02 · Entertainment</span><div class="bc-device"><div class="bc-device-bar"><i></i><i></i><i></i><b>VELORA TV</b></div><div class="bc-ui"><span class="bc-ui-brand">VELORA</span><b class="bc-ui-title">Your world of live TV.</b><div class="bc-tv-grid"><span>LIVE</span><span>SPORT</span><span>NEWS</span><span>MUSIC</span><span>WORLD</span><span>TV</span></div></div></div></div><div class="bc-case-caption"><div><strong>VELORA-TV</strong><small>TV-friendly entertainment</small></div><span class="bc-case-arrow" aria-hidden="true">↗</span></div></a>
+<a class="bc-case" href="https://hstu-repository.moh.gov.jm/"><div class="bc-case-art bc-health" aria-hidden="true"><span class="bc-art-label">02 · Public health</span><div class="bc-device"><div class="bc-device-bar"><i></i><i></i><i></i><b>HSTU RESOURCE REPOSITORY</b></div><div class="bc-health-ui"><div class="bc-health-brand"><img src="/assets/portfolio-hstu.png" alt="" width="192" height="192" loading="lazy"><span>HSTU<br><small>RESOURCE LIBRARY</small></span></div><b class="bc-ui-title">Knowledge within reach.</b><div class="bc-search-art"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>Explore resources</span></div><div class="bc-docs-art"><span>▤<br>Guidelines</span><span>▤<br>Reports</span><span>▤<br>Resources</span></div></div></div></div><div class="bc-case-caption"><div><strong>HSTU Repository</strong><small>Public-health information &amp; resources</small></div><span class="bc-case-arrow" aria-hidden="true">↗</span></div></a>
 </div><p class="bc-visual-note">Illustrative project previews · Select to explore the live apps.</p></section>
-<section class="bc-invite" aria-labelledby="bc-invite-title"><div><h2 id="bc-invite-title">Your idea. Your own domain.</h2><p>Tell us what you imagine. We'll help bring it to life.</p></div><a class="bc-primary" href="/contact/">Start a project <span aria-hidden="true">↗</span></a></section>
-<div class="quick"><a href="/tools/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#laptop"/></svg>Free Tools</a><a href="/programmes/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#book"/></svg>Event Programmes</a><a href="https://velora.beginningconcepts.org/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg>Live TV</a><a href="/arcade/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10q3 0 4 6l1 6q-1 4-6-2H8q-5 6-6 2l1-6q1-6 4-6ZM6 11h4m-2-2v4m7-2h.1m2.9-2h.1"/></svg>Gaming Arcade</a></div></div></main>
+<section class="bc-invite" aria-labelledby="bc-invite-title"><div><h2 id="bc-invite-title">Make your next idea extraordinary.</h2><p>Your brand, your vision, your own domain.</p></div><a class="bc-primary" href="/contact/">Start a project <span aria-hidden="true">↗</span></a></section>
+</div></main>
 <footer class="wrap"><span>© <span id="year">2026</span> Beginning Concepts</span>
 <a href="/contact/">Contact</a><button data-gia-open>Ask Gia</button><button id="share">Share website</button>
 <a class="bc-owner-admin" href="https://bc-converter-production.up.railway.app/admin/">Admin</a></footer>
