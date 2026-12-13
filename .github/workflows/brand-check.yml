@@ -11,3 +11,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify official logo on every HTML page
         run: python3 scripts/check_branding.py
+      - name: Verify shared floating controls and programme admin placement
+        run: python3 scripts/check_floating.py

@@ -1,0 +1,16 @@
+/* Site-wide BC controls: reuse functional controls already installed; supply missing controls only. */
+(()=>{"use strict";
+const origin="https://beginningconcepts.org";
+const script=src=>{const el=document.createElement("script");el.src=src;document.head.append(el)};
+const init=()=>{
+  if(location.pathname!=="/programmes/"&&location.pathname!=="/programmes/index.html")document.querySelectorAll('a.bc-owner-admin,a[href="https://bc-converter-production.up.railway.app/admin/"]').forEach(el=>el.remove());
+  if(!document.getElementById("giaExperience"))script(origin+"/assets/gia-business.js?v=14");
+  if(!document.getElementById("bc-more")&&!document.getElementById("bc-tool-toggle")){
+    if(!document.querySelector(".bc-float-tools")){
+      document.body.insertAdjacentHTML("beforeend","<a aria-label=\"Chat with Beginning Concepts on WhatsApp\" class=\"bc-whatsapp\" href=\"https://wa.me/18768910226?text=Hello%2C%20I%27m%20interested%20in%20Beginning%20Concepts%27%20services.\" rel=\"noopener noreferrer\" target=\"_blank\"><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-4.5A8.5 8.5 0 1 1 20.5 11.5Z\"></path><path d=\"M8 7.5c-2 2 3 8 6 8l2-2-3-1.5-1 1c-2-1-3-2-3-3l1-1-1.5-2Z\"></path></svg>WhatsApp</a><aside aria-label=\"Website quick actions\" class=\"bc-float-tools\"><button aria-label=\"Install Beginning Concepts\" id=\"bc-install\" type=\"button\"><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4\"></path></svg><span>Install</span></button><button aria-label=\"Share Beginning Concepts\" id=\"bc-share-open\" type=\"button\"><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><circle cx=\"18\" cy=\"5\" r=\"3\"></circle><circle cx=\"6\" cy=\"12\" r=\"3\"></circle><circle cx=\"18\" cy=\"19\" r=\"3\"></circle><path d=\"m8.5 10.5 7-4m-7 7 7 4\"></path></svg><span>Share</span></button><p hidden=\"\" id=\"bc-install-help\" role=\"status\"></p></aside><dialog aria-labelledby=\"bc-share-title\" id=\"bc-share-dialog\"><button aria-label=\"Close share dialog\" id=\"bc-share-close\" type=\"button\">×</button><h2 id=\"bc-share-title\">Share Beginning Concepts</h2><p>Scan the QR code or share our website with someone.</p><img alt=\"QR code linking to beginningconcepts.org\" height=\"200\" src=\"/assets/beginning-concepts-qr.svg\" width=\"200\"/><p class=\"bc-share-url\">https://beginningconcepts.org/</p><div class=\"bc-app-actions\"><button id=\"bc-share-link\" type=\"button\">Share link</button><button id=\"bc-copy-link\" type=\"button\">Copy link</button><button id=\"bc-share-qr\" type=\"button\">Share QR code</button><a download=\"Beginning-Concepts-QR.svg\" href=\"/assets/beginning-concepts-qr.svg\">Save QR code</a></div><p aria-live=\"polite\" id=\"bc-share-status\" role=\"status\"></p></dialog>");
+    }
+    script(origin+"/assets/site-actions.js");
+  }
+};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();

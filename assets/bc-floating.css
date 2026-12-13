@@ -1,0 +1,56 @@
+@import url("/assets/site-actions.css");
+.gia-launch{position:fixed;bottom:max(19px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));z-index:60;border:0;background:transparent;display:flex;align-items:center;gap:8px;cursor:pointer;filter:drop-shadow(0 10px 14px #001b2d55)}
+.gia-launch .gia-face{position:relative;display:block;width:79px;height:79px;background:#eae8e7;border:3px solid #d9ac66;border-radius:50%;overflow:hidden;box-shadow:0 2px 0 #fff9,0 0 0 5px #06283d18}
+.gia-launch img{width:100%;height:100%;object-fit:cover;object-position:center 17%}
+.gia-launch .gia-ping{position:absolute;right:6px;bottom:8px;border:2px solid #fff;background:#dca44f;border-radius:50%;height:13px;width:13px;box-shadow:0 0 0 5px #d9ac6638}
+.gia-launch .gia-label{color:#fff;background:linear-gradient(135deg,#063a53,#02283e);border:1px solid #d4a75d;border-radius:99px;padding:11px 17px;font-weight:800;white-space:nowrap;font-size:13px}
+.gia-launch:hover .gia-face{transform:translateY(-3px)}
+.gia-panel{position:fixed;right:16px;bottom:max(112px,env(safe-area-inset-bottom) + 106px);z-index:61;width:min(410px,calc(100vw - 24px));max-height:min(665px,calc(100dvh - 135px));height:min(625px,calc(100dvh - 135px));display:flex;flex-direction:column;background:#fffdf8;border:1px solid #d1a467;border-radius:26px;overflow:hidden;box-shadow:0 28px 90px #001c2d66,0 3px 18px #08283c29}
+.gia-head{background:linear-gradient(125deg,#0a4a63,#04283e);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:2px solid #c89e60}
+.gia-head img{width:54px;height:54px;object-fit:cover;object-position:center 15%;border-radius:50%;border:2px solid #e3bd7c;background:#fff}
+.gia-head-copy{flex:1;min-width:0}
+.gia-head h2{font-size:19px;line-height:1.1;margin:0 0 4px}
+.gia-head p{font-size:11px;color:#e5d8c0;margin:0}
+.gia-close{height:34px;width:34px;background:#ffffff17;border:1px solid #ffffff59;border-radius:50%;font-size:25px;line-height:1;color:#fff;cursor:pointer}
+.gia-chat{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 15px;background:radial-gradient(circle at 40% 0%,#fffdf6,#f5f0e8);display:flex;flex-direction:column;gap:12px}
+.gia-line{display:flex;align-items:flex-end;gap:8px;max-width:95%}
+.gia-line.gia-user{align-self:flex-end;flex-direction:row-reverse}
+.gia-mini{height:28px;width:28px;flex-shrink:0;border-radius:50%;object-fit:cover;object-position:center 14%;border:1px solid #d1a05c}
+.gia-msg{padding:11px 13px;border-radius:15px 15px 15px 4px;font-size:13px;line-height:1.55;color:#17354a;background:#fff;box-shadow:0 3px 13px #002c3611;border:1px solid #e7d9c3;white-space:pre-line;overflow-wrap:anywhere}
+.gia-user .gia-msg{background:#06394e;color:#fff;border-color:#06394e;border-radius:15px 15px 4px 15px}
+.gia-tools{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;border-top:1px solid #ede1ce;background:#fffdf8}
+.gia-chip{border:1px solid #d2a05e;color:#18374b;border-radius:99px;background:#fff9ed;padding:8px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.gia-chip:hover{background:#f5e7cd}
+.gia-input{padding:10px 12px 12px;background:#fff;border-top:1px solid #efe0cf}
+.gia-input form{display:flex;align-items:center;gap:7px;border:1px solid #b7c6c8;border-radius:15px;background:#fbfbfb;padding:6px}
+.gia-input input{flex:1;min-width:0;border:0;outline:none;padding:10px 8px;background:transparent;font-size:13px;color:#123749}
+.gia-input form:focus-within{outline:2px solid #d0a360}
+.gia-send{border:0;border-radius:11px;background:linear-gradient(130deg,#07556e,#052d45);color:#fff;font-size:18px;font-weight:800;width:43px;height:42px}
+.gia-footnote{font-size:10px;text-align:center;color:#69777d;line-height:1.35;margin:8px 4px 0}
+.gia-email{display:inline-block;margin-top:10px;border-radius:99px;padding:9px 13px;background:#06394f;color:#fff!important;font-size:12px;font-weight:800;text-decoration:none}
+.gia-email:hover{background:#0b5672}
+.gia-launch:focus-visible,.gia-chip:focus-visible,.gia-close:focus-visible{outline:3px solid #d6a359;outline-offset:3px}
+.gia-mic{display:grid;place-items:center;flex:0 0 36px;width:36px;height:40px;border:0;border-radius:10px;background:transparent;color:#07556e;cursor:pointer;padding:0}.gia-mic:hover,.gia-mic:focus-visible{background:#e7eff1}.gia-mic.is-listening{background:#fbe8e8;color:#b42318;animation:giaMicPulse 1.4s ease-in-out infinite}.gia-dictation-status{font-size:12px;color:#425b65;margin:5px 4px 0}.gia-send{flex-shrink:0}@keyframes giaMicPulse{50%{opacity:.65}}@media(prefers-reduced-motion:reduce){.gia-mic.is-listening{animation:none}}
+/* Independent circular launchers. No fixed bottom bar or full-width wrapper. */
+html body #giaExperience{display:contents!important;position:static!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;backdrop-filter:none!important}
+html body #giaExperience [hidden],html body .bc-float-tools [hidden],html body #bc-tool-more [hidden]{display:none!important}
+html body .bc-float-tools,html body #bc-tool-more{position:fixed!important;inset:auto auto calc(16px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))!important;width:max-content!important;min-width:0!important;max-width:calc(100vw - 28px)!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;backdrop-filter:none!important;z-index:2147483000!important;overflow:visible!important}
+html body .bc-float-tools:not(.expanded)>:not(#bc-more){display:none!important}
+html body #bc-more,html body #bc-tool-toggle{box-sizing:border-box!important;width:58px!important;min-width:58px!important;max-width:58px!important;height:58px!important;min-height:58px!important;max-height:58px!important;border-radius:50%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:0!important;margin:0!important;background:#102c40!important;color:#fff!important;border:1px solid #c6a56d!important;box-shadow:0 5px 18px #09233842!important;font-size:0!important;line-height:1!important;cursor:pointer}
+html body #bc-more:before,html body #bc-tool-toggle:before{content:"•••"!important;font:700 19px/1 system-ui!important;letter-spacing:1px!important;color:#f1d29d!important}
+html body #bc-more:after,html body #bc-tool-toggle:after{content:"More"!important;font:700 10px/1 system-ui!important;color:#fff!important}
+html body #bc-more[aria-expanded="true"]:before,html body #bc-tool-toggle[aria-expanded="true"]:before{content:"×"!important;font-size:25px!important}
+html body #bc-more[aria-expanded="true"]:after,html body #bc-tool-toggle[aria-expanded="true"]:after{content:"Close"!important}
+html body #giaExperience #giaLaunch{position:fixed!important;inset:auto max(14px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) auto!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;width:58px!important;min-width:58px!important;height:58px!important;min-height:58px!important;max-width:58px!important;max-height:58px!important;padding:0!important;margin:0!important;gap:0!important;background:transparent!important;border:0!important;box-shadow:none!important;filter:none!important;border-radius:50%!important;z-index:2147483001!important;cursor:pointer}
+html body #giaExperience #giaLaunch .gia-face{box-sizing:border-box!important;display:block!important;flex:none!important;width:58px!important;height:58px!important;border-radius:50%!important;overflow:hidden!important;border:2px solid #c6a56d!important;box-shadow:0 5px 18px #09233845!important;margin:0!important}
+html body #giaExperience #giaLaunch .gia-face img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 17%!important;border-radius:50%!important}
+html body #giaExperience #giaLaunch .gia-label{display:none!important}
+html body #giaExperience #giaPanel{box-sizing:border-box!important;position:fixed!important;inset:auto max(12px,env(safe-area-inset-right,0px)) calc(84px + env(safe-area-inset-bottom,0px)) auto!important;width:min(410px,calc(100vw - 24px))!important;height:min(625px,calc(100dvh - 100px))!important;max-height:calc(100dvh - 100px)!important;margin:0!important;z-index:2147483002!important;font:14px/1.4 system-ui,sans-serif;color:#17354a}
+html body #giaExperience .sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+html body #giaExperience button{cursor:pointer;box-sizing:border-box}
+html body #giaExperience .gia-input form{display:flex;margin:0;max-width:none}
+html body #giaExperience .gia-input input{min-width:0;width:auto;margin:0}
+html body #giaExperience .gia-head img{flex:none}
+html body #giaExperience .gia-chat{min-height:0}
+html body .bc-float-tools button[hidden],html body #bc-tool-more button[hidden]{display:none!important}
+@media print{html body #giaExperience,html body .bc-float-tools,html body #bc-tool-more,html body #bc-share-dialog,html body .bc-whatsapp{display:none!important}}
