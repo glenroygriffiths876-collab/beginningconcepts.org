@@ -4,7 +4,7 @@ const enc=new TextEncoder(), now=()=>Math.floor(Date.now()/1000);
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
 const digest=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));
-const passwordHash=async (p,s)=>{let bytes=enc.encode(p);for(let i=0;i<6;i++){bytes=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(s+':'+i),iterations:100000},await crypto.subtle.importKey('raw',bytes,'PBKDF2',false,['deriveBits']),256))}return hex(bytes)};
+const passwordHash=async (p,s,env)=>{const key=await crypto.subtle.importKey('raw',enc.encode(env.PASSWORD_PEPPER),{name:'HMAC',hash:'SHA-256'},false,['sign']);const input=await crypto.subtle.sign('HMAC',key,enc.encode(p));return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(s),iterations:100000},await crypto.subtle.importKey('raw',input,'PBKDF2',false,['deriveBits']),256))};
 const same=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let n=0;for(let i=0;i<a.length;i++)n|=a.charCodeAt(i)^b.charCodeAt(i);return n===0};
 const json=(v,status=200,extra={})=>new Response(JSON.stringify(v),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extra}});
 const error=(msg,status=400)=>json({error:msg},status);
@@ -36,7 +36,8 @@ const passed=(g,i,p)=>g.some(x=>x.unit===i&&x.score>=p);
 async function handler(req,env){
  const url=new URL(req.url),parts=url.pathname.split('/').filter(Boolean),method=req.method;
  if(method!=='GET'&&method!=='HEAD'&&req.headers.get('Origin')&&req.headers.get('Origin')!==url.origin)return error('Cross-origin request denied',403);
- if(method==='GET'&&url.pathname==='/health')return json({service:'Beginning Concepts Learning Studio',ready:!!env.DB&&!!env.PRIVATE_DOCS});
+ if(method==='GET'&&url.pathname==='/health')return json({service:'Beginning Concepts Learning Studio',ready:!!env.DB&&!!env.PRIVATE_DOCS&&!!env.ADMIN_TOKEN&&!!env.PASSWORD_PEPPER&&!!env.AUTH_LIMIT});
+ if(method==='POST'&&(['/login','/register'].includes(url.pathname)||parts[0]==='verify')){if(!env.AUTH_LIMIT||!env.PASSWORD_PEPPER)return error('Authentication service not configured',503);const ip=req.headers.get('CF-Connecting-IP')||'unknown';const result=await env.AUTH_LIMIT.limit({key:ip});if(!result.success)return error('Too many requests. Try again shortly.',429)}
  if(parts[0]==='admin'){
  if(!admin(req,env))return error('Unauthorized',401);
  if(method==='POST'&&parts[1]==='courses'&&idOK(parts[2])){
@@ -57,7 +58,7 @@ async function handler(req,env){
  }
  if(method==='GET'&&parts[0]==='verify'&&idOK(parts[1])){
  const c=await one(env,'SELECT id,course_title,issuer,issued_at,revoked FROM certificates WHERE id=?',parts[1]);
- if(req.headers.get('Accept')?.includes('text/html')&&env.ASSETS)return env.ASSETS.fetch(new Request(new URL('/verify.html',url),req));
+ if(req.headers.get('Accept')?.includes('text/html')&&env.ASSETS)return env.ASSETS.fetch(new Request(new URL('/verify.html',url),{headers:req.headers}));
  return c?json({valid:!c.revoked,reference:c.id,course:c.course_title,issuer:c.issuer,issued:c.issued_at}):json({valid:false},404)
  }
  if(method==='POST'&&parts[0]==='verify'&&idOK(parts[1])){
@@ -71,8 +72,8 @@ async function handler(req,env){
  const hash=await digest(x.invitation),invite=await one(env,'SELECT * FROM invites WHERE hash=? AND email=? AND expires_at>? AND redeemed_at IS NULL',hash,email,now());if(!invite)return error('Invitation invalid or expired',403);
  const c=await one(env,'SELECT revision FROM courses WHERE id=?',invite.course_id);if(!c)return error('Course unavailable',404);
  let l=await one(env,'SELECT * FROM learners WHERE email=?',email);
- if(l){if(!same(l.password_hash,await passwordHash(pass,l.salt)))return error('Registration not authorized',403)}
- else{const salt=random(),id=crypto.randomUUID();await run(env,'INSERT INTO learners(id,email,name,password_hash,salt) VALUES(?,?,?,?,?)',id,email,name,await passwordHash(pass,salt),salt);l={id}}
+ if(l){if(!same(l.password_hash,await passwordHash(pass,l.salt,env)))return error('Registration not authorized',403)}
+ else{const salt=random(),id=crypto.randomUUID();await run(env,'INSERT INTO learners(id,email,name,password_hash,salt) VALUES(?,?,?,?,?)',id,email,name,await passwordHash(pass,salt,env),salt);l={id}}
  // Conditional claim prevents duplicate redemption. A failed enrollment can be re-invited by the administrator.
  const claimed=await run(env,'UPDATE invites SET redeemed_at=? WHERE hash=? AND redeemed_at IS NULL AND expires_at>?',now(),hash,now());if(!claimed.meta.changes)return error('Invitation already used',409);
  await run(env,'INSERT OR IGNORE INTO enrollments(learner_id,course_id,revision) VALUES(?,?,?)',l.id,invite.course_id,c.revision);
@@ -82,7 +83,7 @@ async function handler(req,env){
  const x=await body(req,10000),email=String(x.email||'').trim().toLowerCase(),p=x.password;
  if(!emailOK(email)||typeof p!=='string'||p.length>256)return error('Invalid credentials',401);
  const l=await one(env,'SELECT * FROM learners WHERE email=?',email);
- const computed=await passwordHash(p,l?.salt||'dummy-salt-for-timing');
+ const computed=await passwordHash(p,l?.salt||'dummy-salt-for-timing',env);
  if(!l||!same(computed,l.password_hash))return error('Invalid credentials',401);
  return json({name:l.name},200,{'Set-Cookie':await session(env,l.id)})
  }
